@@ -1,0 +1,53 @@
+{
+ "workers_0": {
+  "train": {
+   "teselas_por_s": 12.39,
+   "s_lectura_por_lote": 0.3168,
+   "s_gpu_por_lote": 0.3291,
+   "n_teselas": 12396
+  },
+  "val": {
+   "teselas_por_s": 19.1,
+   "s_lectura_por_lote": 0.3068,
+   "s_gpu_por_lote": 0.1121,
+   "n_teselas": 1830
+  },
+  "min_por_epoca": 18.3,
+  "h_50_epocas": 15.2,
+  "gpu_mem_GB": 5.41
+ },
+ "workers_4": {
+  "train": {
+   "teselas_por_s": 23.94,
+   "s_lectura_por_lote": 0.0003,
+   "s_gpu_por_lote": 0.3338,
+   "n_teselas": 12396
+  },
+  "val": {
+   "teselas_por_s": 52.41,
+   "s_lectura_por_lote": 0.0311,
+   "s_gpu_por_lote": 0.1216,
+   "n_teselas": 1830
+  },
+  "min_por_epoca": 9.2,
+  "h_50_epocas": 7.7,
+  "gpu_mem_GB": 5.41
+ },
+ "workers_8": {
+  "train": {
+   "teselas_por_s": 22.34,
+   "s_lectura_por_lote": 0.0004,
+   "s_gpu_por_lote": 0.3577,
+   "n_teselas": 12396
+  },
+  "val": {
+   "teselas_por_s": 64.99,
+   "s_lectura_por_lote": 0.0009,
+   "s_gpu_por_lote": 0.1222,
+   "n_teselas": 1830
+  },
+  "min_por_epoca": 9.7,
+  "h_50_epocas": 8.1,
+  "gpu_mem_GB": 5.41
+ }
+}

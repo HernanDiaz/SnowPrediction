@@ -1,0 +1,71 @@
+data:
+  augmentation: false
+  channel_indices:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  csv_file: dataset_davos_1m_v1_espacial.csv
+  extra_channels_dir: sat_v2
+  images_dir: images
+  masks_dir: masks_fac
+  norm_version: v3_davos_1m
+  root: dataset_davos_1m_v1
+  source: davos
+  split_type: temporal
+  use_sce: false
+evaluation:
+  save_predictions: true
+experiment:
+  name: resunetpp_davos_esp_Bfac_1m_s123
+model:
+  architecture: resunetpp
+  dropout_p: 0.077
+  features:
+  - 64
+  - 128
+  - 256
+  - 512
+  in_channels: 26
+  num_groups: 8
+  out_channels: 1
+output:
+  models_dir: results/davos_1m_esp/weights
+  results_dir: results/davos_1m_esp/resunetpp_davos_esp_Bfac_1m_s123
+  model_name: resunetpp_davos_esp_Bfac_1m_s123
+training:
+  batch_size: 8
+  device: auto
+  early_stopping: false
+  epochs: 50
+  grad_clip: 1.0
+  lambda_pearson: 0.0
+  learning_rate: 0.0001287
+  loss: spatial_mse
+  masked_loss: true
+  num_workers: 4
+  optimizer: adamw
+  seed: 123
+  weight_decay: 0.0001239

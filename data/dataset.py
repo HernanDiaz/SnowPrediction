@@ -1,9 +1,46 @@
 import os
+import re
 import random
 import numpy as np
 import pandas as pd
 import torch
 from torch.utils.data import Dataset
+
+
+_TILE_RE = re.compile(r'^(.*_tile_)(\d+)_(\d+)\.npy$')
+
+
+def load_tile(folder: str, tile_id: str, tile: int = 256) -> np.ndarray:
+    """Lee una tesela. Si el fichero no existe y su fila o columna no es
+    multiplo del tamano de tesela (teselas de entrenamiento con solape del
+    50 %, scripts/davos_solape_train.py), la compone con los trozos de las 2 o
+    4 teselas sin solape que la cubren, sin duplicar datos en disco. Si falta
+    alguna vecina lanza FileNotFoundError."""
+    path = os.path.join(folder, tile_id)
+    if os.path.exists(path):
+        return np.load(path)
+    m = _TILE_RE.match(tile_id)
+    if m is None:
+        raise FileNotFoundError(path)
+    pref, r, c = m.group(1), int(m.group(2)), int(m.group(3))
+    dr, dc = r % tile, c % tile
+    if dr == 0 and dc == 0:
+        raise FileNotFoundError(path)
+    r0, c0 = r - dr, c - dc
+    filas = [(r0, slice(dr, tile), slice(0, tile - dr))]
+    if dr:
+        filas.append((r0 + tile, slice(0, dr), slice(tile - dr, tile)))
+    cols = [(c0, slice(dc, tile), slice(0, tile - dc))]
+    if dc:
+        cols.append((c0 + tile, slice(0, dc), slice(tile - dc, tile)))
+    out = None
+    for rr, rs, rd in filas:
+        for cc, cs, cd in cols:
+            a = np.load(os.path.join(folder, f'{pref}{rr}_{cc}.npy'), mmap_mode='r')
+            if out is None:
+                out = np.empty(a.shape, dtype=a.dtype)
+            out[..., rd, cd] = a[..., rs, cs]
+    return out
 
 
 class SnowDataset(Dataset):
@@ -67,6 +104,37 @@ class SnowDataset(Dataset):
         'tpi1_max_valid':  50.0,
         'tpi5_scale':      15.0,
         'tpi5_max_valid': 100.0,
+        'clip':             3.0,
+    }
+
+    # Constantes para DAVOS (dataset_davos_v1, data/davos/): derivadas de las
+    # posiciones de entrenamiento (dataset_davos_v1/norm_stats_*.json). Fino =
+    # 2 m, grueso = 10 m. MDE: media 2380 m, std 285 m (rango 1085-3229).
+    # TPI 2 m: |p99.5| ~ 11 m; TPI 10 m: |p99.5| ~ 58 m. Los umbrales
+    # *_valid quedan muy por fuera del rango real (el MDE no tiene huecos).
+    NORM_V3_DAVOS = {
+        'dem_mean':      2380.0,
+        'dem_std':        285.0,
+        'dem_min_valid': 1000.0,
+        'tpi1_scale':      10.0,
+        'tpi1_max_valid': 200.0,
+        'tpi5_scale':      50.0,
+        'tpi5_max_valid': 400.0,
+        'clip':             3.0,
+    }
+
+    # DAVOS a 1 m (dataset_davos_1m_v1): fino = 1 m, grueso = 5 m, como en
+    # Izas. Posiciones de entrenamiento 2017-2021
+    # (dataset_davos_1m_v1/norm_stats_exp_temporal_split.json): MDE media
+    # 2367 m, std 284 m; TPI 1 m |p99.5| ~ 6 m; TPI 5 m |p99.5| ~ 30 m.
+    NORM_V3_DAVOS_1M = {
+        'dem_mean':      2367.0,
+        'dem_std':        284.0,
+        'dem_min_valid': 1000.0,
+        'tpi1_scale':       5.0,
+        'tpi1_max_valid': 100.0,
+        'tpi5_scale':      30.0,
+        'tpi5_max_valid': 300.0,
         'clip':             3.0,
     }
 
@@ -269,8 +337,8 @@ class SnowDataset(Dataset):
         msk_path = os.path.join(self.masks_dir,  tile_id)
 
         try:
-            image = self._add_extra(np.load(img_path).astype(np.float32), tile_id)
-            mask  = np.load(msk_path).astype(np.float32)
+            image = self._add_extra(load_tile(self.images_dir, tile_id).astype(np.float32), tile_id)
+            mask  = load_tile(self.masks_dir, tile_id).astype(np.float32)
         except Exception as e:
             print(f"Error cargando {tile_id}: {e}")
             if self.return_valid:
@@ -328,7 +396,7 @@ class SnowDataset(Dataset):
         dirs = self.extra_channels_dir
         if isinstance(dirs, str):
             dirs = [dirs]
-        extra = [np.load(os.path.join(d, tile_id)).astype(np.float32) for d in dirs]
+        extra = [load_tile(d, tile_id).astype(np.float32) for d in dirs]
         return np.concatenate([image] + extra, axis=0)
 
     def _clim_mask(self, image: np.ndarray, train: bool) -> np.ndarray:
@@ -355,9 +423,10 @@ class SnowDataset(Dataset):
         return image, mask
 
     def _normalize(self, image: np.ndarray) -> np.ndarray:
-        if self.norm_version in ('v3', 'v3_spatial'):
-            const = (self.NORM_V3_SPATIAL if self.norm_version == 'v3_spatial'
-                     else self.NORM_V3)
+        if self.norm_version in ('v3', 'v3_spatial', 'v3_davos', 'v3_davos_1m'):
+            const = {'v3': self.NORM_V3, 'v3_spatial': self.NORM_V3_SPATIAL,
+                     'v3_davos': self.NORM_V3_DAVOS,
+                     'v3_davos_1m': self.NORM_V3_DAVOS_1M}[self.norm_version]
             return self._normalize_v3(image, const)
         n = image.shape[0]  # usar tamano real, no self.n_channels
 
@@ -549,8 +618,8 @@ class SnowDatasetEval(SnowDataset):
         msk_path = os.path.join(self.masks_dir,  tile_id)
 
         try:
-            image = self._add_extra(np.load(img_path).astype(np.float32), tile_id)
-            mask  = np.load(msk_path).astype(np.float32)
+            image = self._add_extra(load_tile(self.images_dir, tile_id).astype(np.float32), tile_id)
+            mask  = load_tile(self.masks_dir, tile_id).astype(np.float32)
         except Exception as e:
             print(f"Error cargando {tile_id}: {e}")
             if self.return_valid:

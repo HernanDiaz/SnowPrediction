@@ -187,6 +187,9 @@ def run_train(config: dict):
         shuffle=True,
         num_workers=cfg_tr['num_workers'],
         pin_memory=True,
+        # los procesos de carga se crean una sola vez; recrearlos en cada
+        # epoca hacia caer entrenamientos largos en Windows (nov 2026)
+        persistent_workers=cfg_tr['num_workers'] > 0,
     )
     val_loader = DataLoader(
         val_ds,
@@ -194,6 +197,9 @@ def run_train(config: dict):
         shuffle=False,
         num_workers=cfg_tr['num_workers'],
         pin_memory=True,
+        # los procesos de carga se crean una sola vez; recrearlos en cada
+        # epoca hacia caer entrenamientos largos en Windows (nov 2026)
+        persistent_workers=cfg_tr['num_workers'] > 0,
     )
 
     # Re-fijar semilla justo antes de inicializar el modelo para
