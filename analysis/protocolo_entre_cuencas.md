@@ -211,6 +211,44 @@ conjuntos (comprobado). Normalización `v3_spatial` sin cambios (MDE 1945 /
 106 m; el entrenamiento del reparto nuevo da 1953 / 111 m). Decidido por
 Hernán Díaz sin haber visto ninguna métrica.
 
+**02-12-2026, antes de entrenar. Concreción de cálculos que el texto deja
+abiertos** (fijada por Claude por delegación de Hernán Díaz, sin ningún
+resultado entrenado):
+
+1. *Qué red decide.* Los criterios del apartado 9 (H1, H2 y el veredicto
+   positivo) se aplican a la red B del paso 1. Las redes del paso 2 (relativa
+   y conjunta) se evalúan con los mismos cálculos y se informan, pero no
+   cambian el veredicto. Así no se elige a posteriori la mejor de varias.
+2. *Media de la fecha (red relativa).* Media de la HS observada (negativas a
+   0) sobre los píxeles con dato de todas las teselas de esa fecha en el
+   dataset de origen; solo fechas de entrenamiento y validación (no se lee
+   ninguna máscara de test de Davos).
+3. *Píxeles de las métricas.* Correlación y SPAEF por tesela: píxeles con
+   dato y HS observada > 0,01 m, teselas con 100 o más. R² y MAE: los mismos
+   píxeles, por fecha y en conjunto, con la predicción (negativas a 0)
+   reescalada por fecha para que su media sobre esos píxeles sea la media
+   observada (σ = 0) o la media con error (sensibilidad).
+4. *5 y 10 m.* Medias por bloques de 5 × 5 y 10 × 10 píxeles con al menos la
+   mitad con dato; correlación por tesela en los bloques con HS observada
+   media > 0,01 m, teselas con 10 bloques o más.
+5. *Mejor canal (H2).* De los 26 canales de entrada normalizados y con signo
+   (+ o −), el de mayor correlación media por tesela en las teselas de
+   entrenamiento de la cuenca de origen; se aplica tal cual en destino.
+6. *Red conjunta.* Entrenamiento con la unión de los dos conjuntos de
+   entrenamiento, cada cuenca con su normalización; mejor época = mínima
+   suma de las dos pérdidas de validación (cada una, media de sus lotes).
+7. *Zona común de Izas.* Píxeles de la malla del MDE con dato LiDAR en los 27
+   vuelos de 2021 a 2025 según las máscaras de las teselas (solo huella, no
+   valores).
+8. *Sensibilidad a la normalización.* Las entradas de destino normalizadas
+   con las constantes de la cuenca de origen.
+9. *Control de reproducción en Davos.* Sin abrir el test: la red B nueva se
+   evalúa en la validación (`dataset_davos_1m_v1_sub_valcomotest.csv`, solo
+   2022 y 2023) y se compara con la evaluación registrada del modelo anterior
+   en esa misma validación (R² −0,098, SPAEF 0,606, semilla 42). En Izas, con
+   el test de 2025 (descriptivo) frente a `results/regen2024` (R² 0,231 de
+   media).
+
 ## Registro de controles — 1-12-2026 (sin GPU, sin métricas de transferencia)
 
 **Datos.** Envío de Moisés del 1-12-2026 incorporado a `dataset_v4_ms_sx200`

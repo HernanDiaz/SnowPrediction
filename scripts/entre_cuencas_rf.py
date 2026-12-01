@@ -34,7 +34,7 @@ from entre_cuencas_control_carga import construir  # noqa: E402
 
 N_PIX, SEMILLA = 150, 42
 PARAMS = dict(n_estimators=300, max_depth=15, max_features='log2', min_samples_leaf=1,
-              min_samples_split=2, random_state=SEMILLA, n_jobs=-1)
+              min_samples_split=2, random_state=SEMILLA, n_jobs=4)  # 4 hilos: no frena la GPU; no cambia el resultado
 
 
 def main(cfg_path, cuenca):
