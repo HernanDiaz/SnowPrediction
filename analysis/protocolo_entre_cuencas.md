@@ -250,3 +250,27 @@ la franja evaluada, media de las 4 franjas.
    da en las dos cuencas, se mantiene V1 (la más cercana al índice usado en
    el primer artículo).
 3. El resultado se registra aquí tal cual, sea cual sea.
+
+**Resultado (01-12-2026, aplicado sin cambios al criterio).** Salidas en
+`analysis/sx_eleccion/` (`resultado_izas.json`, `resultado_davos.json`,
+`decision.json`; script `scripts/sx_eleccion.py`).
+
+| | Izas | Davos | Media de las dos |
+|---|---|---|---|
+| Píxeles / fechas | 599 998 / 15 | 600 000 / 5 | |
+| R² de la base (media de franjas) | 0,086 | 0,385 | |
+| Ganancia V1 | 0,112 | 0,018 | **0,065** |
+| Ganancia V2 | 0,108 | 0,017 | 0,063 |
+| Ganancia V3 | 0,102 | 0,006 | 0,054 |
+| Ganancia V0 (descriptiva) | 0,100 | — | |
+
+**Elegida: V1.** Es la de mayor ganancia en las dos cuencas, así que la regla
+no llega al paso 2. Es la versión ya calculada para los dos conjuntos
+(`sx_maxus/`, se carga con `data.sx_dir: sx_maxus`).
+
+Observaciones, sin consecuencias para la elección: la diferencia entre V1 y V2
+es pequeña; la agregación a 5 m es la que menos aporta, sobre todo en Davos;
+en Izas V1 explica algo más que los rásteres de Jesús (V0). El Sx aporta mucho
+más en Izas que en Davos, donde el resto del terreno ya explica más (R² de la
+base 0,39 frente a 0,09) y todos los vuelos son del pico de acumulación. Se
+tendrá en cuenta al interpretar la transferencia.
