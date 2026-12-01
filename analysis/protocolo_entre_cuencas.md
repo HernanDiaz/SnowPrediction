@@ -1,9 +1,12 @@
 # Protocolo del experimento entre cuencas (Davos e Izas)
 
-BORRADOR del 30-11-2026, pendiente de la revisión de Hernán Díaz. Se fija
-**antes de entrenar o evaluar ningún modelo de una cuenca sobre la otra**. Una
-vez aprobado y comiteado no se cambia; cualquier desviación se anota en el
+VERSIÓN FINAL del 02-12-2026 (borrador inicial del 30-11-2026), para la
+aprobación de Hernán Díaz. Se fija **antes de entrenar o evaluar ningún modelo
+de una cuenca sobre la otra**. Queda congelada con el commit que registra la
+aprobación; desde entonces no se cambia y cualquier desviación se anota en el
 apartado 11 con su motivo y su fecha.
+
+**APROBADO por Hernán Díaz el 02-12-2026.** Congelado desde este commit.
 
 ## 1. Pregunta
 
@@ -42,6 +45,10 @@ de 0,61 (2021) a 1,20 (2025) sin causa conocida (`scripts/izas_nivel_che.py`).
 Las conclusiones sobre el nivel a partir de estaciones se limitan a Davos, y
 así se dirá en el artículo.
 
+El nivel entra solo como **análisis de sensibilidad** (apartado 7): cuánto
+empeoran las métricas absolutas si el nivel de la fecha, en vez de exacto,
+tiene un error como el de una estación. No hay criterio sobre él.
+
 ## 4. Datos
 
 - **Davos:** `dataset_davos_1m_v1` (1 m, 10 fechas, 2017 a 2026).
@@ -52,15 +59,22 @@ así se dirá en el artículo.
 - **Entradas:** los 26 canales de la red B, los mismos índices en las dos
   cuencas (0-4, 6-13, 17-21 y 22-29). Sin climatología: en una cuenca no
   volada no existe.
+- **Sx (canales 6-13):** en las dos cuencas, la variante V1 elegida el
+  01-12-2026 con el criterio fijado antes de calcularla (apartado "Elección
+  del Sx"): método de `maxus`, un acimut, 200 m, MDE de 1 m con decimales,
+  mismo código (`data/sx_maxus.py`, `data/patch_sx_maxus.py`). Está en
+  `<dataset>/sx_maxus/` y sustituye a los canales 6-13 al cargar
+  (`data.sx_dir: sx_maxus`); las teselas originales no se tocan. Sustituye al
+  Sx de Jesús en Izas y al de 7 rayos en Davos.
 - **Normalización:** cada cuenca con los estadísticos de sus propias
   entradas (`v3` en Izas, `v3_davos_1m` en Davos). Solo usa las entradas, que
   están disponibles sin haber volado. Como análisis de sensibilidad se repite
   la evaluación con los estadísticos de la cuenca de origen.
 
-**Pendiente antes de empezar:** en la máquina de Hernán el dataset de Izas es
-la versión anterior (4892 teselas, marzo de 2024 duplicado, sin satélite v2).
-Hay que traer la versión regenerada o regenerarla aquí con el mismo código y
-el control de reproducción de 8.9.
+**Estado (01-12-2026):** la versión regenerada de Izas (4926 teselas, con
+`sat_v2`) ya está en la máquina de Hernán y verificada (registro de controles
+del 1-12-2026). La temporada 2025-26 recibida en el mismo envío solo se ha
+comprobado por huella MD5; no se ha abierto.
 
 ## 5. Lo ya visto (para no presentarlo como independiente)
 
@@ -76,18 +90,21 @@ el control de reproducción de 8.9.
 
 ## 6. Modelos
 
-Paso 1, modelos del diseño ya establecido en cada cuenca, sin cambiar nada:
+Paso 1, la red B de cada cuenca con su configuración ya establecida, cambiando
+solo el Sx (V1):
 
 | Dirección | Red | Referencia |
 |---|---|---|
-| Davos → Izas | Red B de Davos, reparto temporal (`results/davos_1m`), mejor época, semillas 7, 42 y 123 | RF de Davos, mismas entradas y mismo entrenamiento |
-| Izas → Davos | Red B de Izas (`results/regen2024`), mejor época, semillas 7, 42 y 123 | RF de Izas, mismas entradas y mismo entrenamiento |
+| Davos → Izas | Red B de Davos, reparto temporal (configuración de `configs/davos/resunetpp_davos_B_1m_s*.yaml`), mejor época, semillas 7, 42 y 123 | RF de Davos, mismas entradas y mismo entrenamiento |
+| Izas → Davos | Red B de Izas (configuración de `results/regen2024`, satélite v2), mejor época, semillas 7, 42 y 123 | RF de Izas, mismas entradas y mismo entrenamiento |
 
-Estado el 30-11-2026 en la máquina de Hernán: de la red B de Davos solo
-existe la semilla 42; las semillas 7 y 123 se entrenan con la misma
-configuración. Los pesos de la red B de Izas (`results/regen2024`) no están
-aquí: se traen con su huella MD5 o se reentrenan con la misma configuración
-tras regenerar el dataset. Los dos RF se entrenan de nuevo.
+Todos se entrenan de nuevo en la máquina de Hernán con el Sx V1: las 3
+semillas de cada red y los dos RF. Los modelos anteriores (red B de Davos,
+semilla 42, en `results/davos_1m`; red B de Izas en `results/regen2024`,
+cuyos pesos no están aquí) no se usan para la transferencia; solo sirven de
+referencia en el control de reproducción (apartado 10). Las configuraciones
+nuevas son copias de las anteriores que solo cambian `data.sx_dir` y las
+carpetas de salida.
 
 La mejor época se elige con la validación de la cuenca de origen. Ningún dato
 de nieve de la cuenca de destino interviene en el entrenamiento ni en la
@@ -111,7 +128,9 @@ origen.
 
 Referencia dentro de la cuenca (H3): en Davos, la red del reparto por
 franjas; en Izas, la red B evaluada en su validación temporal y la del
-reparto espacial regenerado. Ya existen; no se reentrenan.
+reparto espacial regenerado. Se reentrenan con el Sx V1 y su configuración
+ya establecida (3 semillas), para que la comparación con la transferencia no
+mezcle dos Sx distintos.
 
 ## 7. Métricas
 
@@ -123,6 +142,12 @@ reparto espacial regenerado. Ya existen; no se reentrenan.
 - En Izas, además, sobre la zona común a todos los vuelos, porque la zona
   volada cambia de una fecha a otra (`scripts/izas_media_zona_comun.py`).
 - Incertidumbre: por semilla (desviación con n − 1) y por fecha.
+- **Sensibilidad al nivel (descriptiva, sin criterio):** R² y MAE con el
+  patrón predicho reescalado a un nivel con error, nivel = media observada de
+  la fecha × (1 + ε), ε normal de media 0 y desviación σ ∈ {0; 0,1; 0,2;
+  0,3; 0,4}, 100 repeticiones por fecha con semilla fija (0). Se calcula en
+  las dos cuencas de destino. σ = 0 es la métrica con nivel exacto de la
+  línea anterior.
 
 ## 8. Dónde se evalúa
 
@@ -152,15 +177,22 @@ o no.
 
 ## 10. Controles antes de evaluar (sin mirar métricas de transferencia)
 
-- Sx calculado igual en las dos cuencas: sentido del azimut, distancia de
-  búsqueda (200 m), paso del rayo y signo, contrastado con la descripción de
-  Winstral (documento de `maxus`). Si difieren, se recalcula uno de los dos y
-  se declara.
+- Sx calculado igual en las dos cuencas: hecho. Se recalculó en las dos con
+  el mismo código (V1; registro y elección del 01-12-2026).
 - Canal a canal: mismas unidades y mismo orden de operaciones; se comparan
   las distribuciones de las entradas (no de la nieve) entre cuencas y se
   anotan los canales que quedan fuera del rango de la cuenca de origen.
-- Reproducción: cada modelo congelado, evaluado con el código nuevo en su
-  propia cuenca, da las cifras ya registradas.
+  Hecho para las entradas originales (registro del 01-12-2026); se repite
+  para los canales Sx V1 antes de entrenar.
+- Carga: antes de entrenar, una época de prueba por cuenca para comprobar
+  que los canales 6-13 son los de `sx_maxus` y que todo es finito.
+- Reproducción: cada red B nueva, evaluada en su propia cuenca, se compara
+  con las cifras registradas del modelo anterior (Izas:
+  `results/regen2024/resumen_antes_despues.json`; Davos: semilla 42 de
+  `results/davos_1m`). Diferencias del orden de la repetición del mismo
+  entrenamiento (0,0125 de R² en Izas) se esperan. Si la media de R² cae más
+  de 0,05, se para y se revisa la carga antes de cualquier evaluación de
+  transferencia. Se informa la diferencia, sea cual sea.
 - Ningún píxel sin dato llega a las métricas.
 
 ## 11. Desviaciones
