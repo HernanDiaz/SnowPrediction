@@ -195,6 +195,13 @@ class SnowDataset(Dataset):
         # (una carpeta o una lista de carpetas, que se anaden en ese orden).
         self.extra_channels_dir = None
 
+        # Sx alternativo (data/sx_maxus.py, experimento entre cuencas): carpeta
+        # con un .npy de 8 canales por tesela, mismo nombre. Si se fija,
+        # SUSTITUYE a los canales 6-13 antes de limpiar y normalizar, de modo
+        # que reciben exactamente el mismo tratamiento que el Sx original.
+        # None = Sx original. Lo fija main.py via data.sx_dir.
+        self.sx_dir = None
+
         # Climatologia (data/patch_clim_channels.py, paso 2). clim_channels:
         # indices de clim y clim_disp en la pila COMPLETA (antes de
         # channel_indices). clim_dropout: probabilidad, por tesela y en cada
@@ -338,6 +345,8 @@ class SnowDataset(Dataset):
 
         try:
             image = self._add_extra(load_tile(self.images_dir, tile_id).astype(np.float32), tile_id)
+            if self.sx_dir:
+                image[6:14] = load_tile(self.sx_dir, tile_id).astype(np.float32)
             mask  = load_tile(self.masks_dir, tile_id).astype(np.float32)
         except Exception as e:
             print(f"Error cargando {tile_id}: {e}")
@@ -619,6 +628,8 @@ class SnowDatasetEval(SnowDataset):
 
         try:
             image = self._add_extra(load_tile(self.images_dir, tile_id).astype(np.float32), tile_id)
+            if self.sx_dir:
+                image[6:14] = load_tile(self.sx_dir, tile_id).astype(np.float32)
             mask  = load_tile(self.masks_dir, tile_id).astype(np.float32)
         except Exception as e:
             print(f"Error cargando {tile_id}: {e}")

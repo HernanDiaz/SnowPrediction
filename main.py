@@ -74,6 +74,13 @@ def _extra_dir(config: dict):
     return os.path.join(config['data']['root'], sub)
 
 
+def _sx_dir(config: dict):
+    """Carpeta del Sx alternativo (data.sx_dir), relativa a data.root, que
+    sustituye a los canales 6-13. None si no hay (Sx original)."""
+    sub = config['data'].get('sx_dir')
+    return os.path.join(config['data']['root'], sub) if sub else None
+
+
 def _set_clim(ds, config: dict, dropout: float = 0.0):
     """Canales de climatologia (paso 2): indices en la pila completa y
     probabilidad de apagado (solo para el dataset de entrenamiento)."""
@@ -151,6 +158,8 @@ def run_train(config: dict):
     extra_dir = _extra_dir(config)
     train_ds.extra_channels_dir = extra_dir
     val_ds.extra_channels_dir   = extra_dir
+    # Sx alternativo (data/sx_maxus.py): sustituye a los canales 6-13
+    train_ds.sx_dir = val_ds.sx_dir = _sx_dir(config)
     # Climatologia: apagado aleatorio solo en entrenamiento; validacion completa
     _set_clim(train_ds, config, float(cfg_data.get('clim_dropout', 0.0)))
     _set_clim(val_ds, config)
@@ -239,6 +248,7 @@ def run_evaluate(config: dict):
     test_ds.norm_extended   = cfg_data.get('norm_extended', True)
     test_ds.norm_version    = cfg_data.get('norm_version', None)
     test_ds.extra_channels_dir = _extra_dir(config)
+    test_ds.sx_dir = _sx_dir(config)
     _set_clim(test_ds, config)
     # Devolver la mascara de validez para calcular metricas full-domain y de
     # deteccion (falsos positivos) ademas de las snow-only.

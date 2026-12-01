@@ -1,0 +1,252 @@
+# Protocolo del experimento entre cuencas (Davos e Izas)
+
+BORRADOR del 30-11-2026, pendiente de la revisión de Hernán Díaz. Se fija
+**antes de entrenar o evaluar ningún modelo de una cuenca sobre la otra**. Una
+vez aprobado y comiteado no se cambia; cualquier desviación se anota en el
+apartado 11 con su motivo y su fecha.
+
+## 1. Pregunta
+
+Lo aprendido hasta ahora, dentro de cada cuenca:
+
+- En terreno ya volado, la climatología (media de vuelos anteriores) con el
+  nivel de la fecha no la supera ninguna red (tres intentos en Davos).
+- En terreno nunca volado de la misma cuenca, la red supera a Random Forest.
+- El nivel de la fecha (cuánta nieve hay en conjunto) no lo da bien la red;
+  en Davos lo dan las estaciones.
+
+Queda sin contrastar el caso que justifica una red: **una cuenca en la que no
+se ha volado nunca**. La pregunta es si el patrón espacial de la nieve que
+aprende una red en una cuenca se transfiere a otra cuenca distinta.
+
+## 2. Hipótesis
+
+- **H1 (principal).** Una red entrenada solo en la cuenca A reproduce el
+  patrón espacial de la nieve en la cuenca B mejor que un Random Forest
+  entrenado con los mismos datos de A.
+- **H2.** Esa red reproduce el patrón en B mejor que el mejor canal de entrada
+  tomado solo (sin ningún modelo).
+- **H3 (descriptiva).** Cuánto se pierde frente a una red entrenada en la
+  propia cuenca B y evaluada en terreno no visto de B.
+- **H4 (descriptiva).** Si entrenar con las dos cuencas a la vez cambia el
+  resultado en cada una frente a entrenar solo con ella.
+
+Se contrasta en las dos direcciones: Davos → Izas e Izas → Davos.
+
+## 3. Qué se evalúa y qué no
+
+Solo se evalúa el **patrón**, no el nivel. Motivo: en Izas no hay una
+referencia fiable del nivel para todos los años. La serie del telenivómetro
+de la CHE cubre 25 de 27 vuelos, pero su relación con la media del mapa pasa
+de 0,61 (2021) a 1,20 (2025) sin causa conocida (`scripts/izas_nivel_che.py`).
+Las conclusiones sobre el nivel a partir de estaciones se limitan a Davos, y
+así se dirá en el artículo.
+
+## 4. Datos
+
+- **Davos:** `dataset_davos_1m_v1` (1 m, 10 fechas, 2017 a 2026).
+  Entrenamiento 2017 a 2021, validación 2022 y 2023, test 2024 a 2026.
+- **Izas:** `dataset_v4_ms_sx200` regenerado con los mapas corregidos de marzo
+  de 2024 (4926 teselas; protocolo de 2026, apartado 8.9), con los canales de
+  satélite v2. Entrenamiento 2021 a 2023, validación 2024, test 2025.
+- **Entradas:** los 26 canales de la red B, los mismos índices en las dos
+  cuencas (0-4, 6-13, 17-21 y 22-29). Sin climatología: en una cuenca no
+  volada no existe.
+- **Normalización:** cada cuenca con los estadísticos de sus propias
+  entradas (`v3` en Izas, `v3_davos_1m` en Davos). Solo usa las entradas, que
+  están disponibles sin haber volado. Como análisis de sensibilidad se repite
+  la evaluación con los estadísticos de la cuenca de origen.
+
+**Pendiente antes de empezar:** en la máquina de Hernán el dataset de Izas es
+la versión anterior (4892 teselas, marzo de 2024 duplicado, sin satélite v2).
+Hay que traer la versión regenerada o regenerarla aquí con el mismo código y
+el control de reproducción de 8.9.
+
+## 5. Lo ya visto (para no presentarlo como independiente)
+
+- Validación de Davos (2022 y 2023) y de Izas (2024): usadas muchas veces
+  para elegir épocas y variantes dentro de cada cuenca.
+- Test de Izas 2025: mirado muchas veces; aquí es solo descriptivo.
+- Test de Davos (2024 a 2026) y temporada 2025-26 de Izas: sin abrir.
+- Ningún modelo de una cuenca se ha evaluado todavía sobre la otra.
+- El 30-11-2026 se consultaron las series de la CHE y de la torre de la
+  temporada 2025-26 (días con dato, medias y correlación entre ambas), sin
+  abrir ningún mapa de 2026. No ha influido en este diseño. Queda anotado
+  porque el protocolo de 2026 dice que esa temporada no se analiza.
+
+## 6. Modelos
+
+Paso 1, modelos del diseño ya establecido en cada cuenca, sin cambiar nada:
+
+| Dirección | Red | Referencia |
+|---|---|---|
+| Davos → Izas | Red B de Davos, reparto temporal (`results/davos_1m`), mejor época, semillas 7, 42 y 123 | RF de Davos, mismas entradas y mismo entrenamiento |
+| Izas → Davos | Red B de Izas (`results/regen2024`), mejor época, semillas 7, 42 y 123 | RF de Izas, mismas entradas y mismo entrenamiento |
+
+Estado el 30-11-2026 en la máquina de Hernán: de la red B de Davos solo
+existe la semilla 42; las semillas 7 y 123 se entrenan con la misma
+configuración. Los pesos de la red B de Izas (`results/regen2024`) no están
+aquí: se traen con su huella MD5 o se reentrenan con la misma configuración
+tras regenerar el dataset. Los dos RF se entrenan de nuevo.
+
+La mejor época se elige con la validación de la cuenca de origen. Ningún dato
+de nieve de la cuenca de destino interviene en el entrenamiento ni en la
+elección de época.
+
+Paso 2, modelos nuevos de este experimento:
+
+- **Red relativa:** la misma ResUNet++ de B, con objetivo HS dividida por la
+  media observada de la fecha, para que aprenda solo el patrón. Una por
+  cuenca, 3 semillas.
+- **Red conjunta:** la red relativa entrenada con las dos cuencas a la vez,
+  3 semillas. La mejor época se elige con la suma de las pérdidas de
+  validación de las dos cuencas.
+
+Mismos hiperparámetros que B (50 épocas, sin parada temprana, pérdida con
+máscara). No se prueban más variantes.
+
+Referencias sin modelo (H2): correlación por tesela de cada canal de entrada
+con la HS observada; se informa el mejor canal, elegido en la cuenca de
+origen.
+
+Referencia dentro de la cuenca (H3): en Davos, la red del reparto por
+franjas; en Izas, la red B evaluada en su validación temporal y la del
+reparto espacial regenerado. Ya existen; no se reentrenan.
+
+## 7. Métricas
+
+- **Principal: correlación por tesela** (Pearson entre HS observada y
+  predicha, píxeles con nieve > 0,01 m y dato válido, teselas con 100 píxeles
+  o más), media sin ponderar. No depende del nivel.
+- Secundarias: SPAEF por tesela; R² y MAE con el nivel corregido por fecha
+  (diagnóstico); las mismas a 5 y 10 m; todo por fecha.
+- En Izas, además, sobre la zona común a todos los vuelos, porque la zona
+  volada cambia de una fecha a otra (`scripts/izas_media_zona_comun.py`).
+- Incertidumbre: por semilla (desviación con n − 1) y por fecha.
+
+## 8. Dónde se evalúa
+
+- **Desarrollo:** validación de la cuenca de destino (Izas 2024 para
+  Davos → Izas; Davos 2022 y 2023 para Izas → Davos). Aquí se leen los pasos
+  1 y 2 y se comprueban los criterios.
+- **Confirmación, una sola vez y con todo congelado:** test de Davos (2024 a
+  2026) para Izas → Davos, e Izas 2025-26 para Davos → Izas. Añadir estos
+  modelos a la evaluación de 2025-26 exige una enmienda al protocolo de 2026
+  antes de abrir esos datos.
+- Izas 2025: se informa como descriptivo.
+
+## 9. Criterios, fijados de antemano
+
+Para cada dirección, en la validación de destino y después en la
+confirmación:
+
+1. **H1 cumplida** si la correlación por tesela de la red supera a la del RF
+   en las 3 semillas y la diferencia de medias es mayor que 2 veces la
+   desviación entre semillas de la red.
+2. **H2 cumplida** con el mismo criterio frente al mejor canal solo.
+3. H3 y H4 se informan sin criterio.
+
+El experimento se da por positivo solo si H1 se cumple en las dos
+direcciones. Si se cumple en una, se informa así. Se publica todo, se cumpla
+o no.
+
+## 10. Controles antes de evaluar (sin mirar métricas de transferencia)
+
+- Sx calculado igual en las dos cuencas: sentido del azimut, distancia de
+  búsqueda (200 m), paso del rayo y signo, contrastado con la descripción de
+  Winstral (documento de `maxus`). Si difieren, se recalcula uno de los dos y
+  se declara.
+- Canal a canal: mismas unidades y mismo orden de operaciones; se comparan
+  las distribuciones de las entradas (no de la nieve) entre cuencas y se
+  anotan los canales que quedan fuera del rango de la cuenca de origen.
+- Reproducción: cada modelo congelado, evaluado con el código nuevo en su
+  propia cuenca, da las cifras ya registradas.
+- Ningún píxel sin dato llega a las métricas.
+
+## 11. Desviaciones
+
+(vacío)
+
+## Registro de controles — 1-12-2026 (sin GPU, sin métricas de transferencia)
+
+**Datos.** Envío de Moisés del 1-12-2026 incorporado a `dataset_v4_ms_sx200`
+(4926 teselas). Huellas: 14 ficheros y 15 054 teselas, todas coinciden. Los
+10 mapas (marzo de 2024 y 2025-26) coinciden con las huellas del protocolo de
+2026. Las 138 teselas de marzo de 2024 reproducen el MDE en su posición
+(diferencia 0) y sus máscaras salen de los mapas corregidos (5·10⁻⁷ m).
+`sat_v2` (478 teselas) y `clim_v1` (500) regenerados aquí con el código del
+repositorio: idénticos bit a bit. Teselas antiguas en
+`_reemplazadas_mapas2024/`. De 2025-26 solo se calcularon huellas.
+
+**Lectura desde la rama `davos-prep`.** Uniones (junctions) a `images`,
+`masks`, `sat_v2` y `clim_v1` de Izas; las dos cuencas cargan con el código de
+entrenamiento, 26 canales, valores finitos, normalizados en [−3, 3].
+
+**Sx (no superado).** Los rásteres de Izas (calculados por Jesús) no se
+reproducen con la fórmula de Davos (`data/davos/sx.py`). Ventana de 700 × 700
+px con 250-320 m de margen, acimut 0 y 270:
+- 1 m, 1 rayo, paso 1 m: correlación 0,89 / 0,93, sesgo −1,5°.
+- 1 m, 7 rayos en 30°, paso 2 m (Davos): 0,90 / 0,93, sesgo −2,2°.
+- MDE de 5 m de Jesús (`izas5mextint.asc`, enteros) llevado a 1 m: 0,90 / 0,92.
+- Convenio de acimut correcto (0 = norte); 200 m es la distancia con mayor
+  correlación; desplazamiento óptimo de 2 px (correlación 0,91 / 0,94).
+- En la muestra de entrenamiento, el p99 del Sx de Davos es 52-60° y el de
+  Izas 35-47°, con valores cuantizados (35,26°, 36,87°, 45°); entre el 6 y el
+  22 % de los píxeles de Davos quedan fuera del rango de Izas según la
+  dirección.
+
+**Distribuciones de las entradas** (`analysis/entre_cuencas_canales.csv`,
+250 teselas de entrenamiento por cuenca):
+- Elevación absoluta: el 65 % de los píxeles de Davos queda fuera del rango
+  de Izas. Con la normalización de cada cuenca pasa a ser elevación relativa
+  dentro de la cuenca; se declara.
+- Persistencia de 30 y 60 días: en Davos casi siempre 1 (vuelos en el pico de
+  acumulación); en Izas cubre todo el rango. Diferencia real entre cuencas; se
+  declara.
+- TPI de 5 m de Izas: un 3,9 % de píxeles con artefactos (hasta ±10 000 m),
+  ya tratados como sin dato por la normalización v3.
+- Pendiente, orientación y TPI de 1 m: menos del 6 % fuera de rango.
+
+## Elección del Sx — criterio fijado el 01-12-2026, antes de calcularlo
+
+Motivo: el Sx de Izas (rásteres de Jesús) no se reproduce exactamente y hay
+que calcular el mismo índice en las dos cuencas. No hay un Sx "verdadero";
+se elige la variante que más explica la distribución de la nieve, usando
+**solo las temporadas de entrenamiento de cada cuenca** (Izas 2021-2023,
+Davos 2017-2021). Ninguna validación ni test interviene.
+
+**Variantes** (8 acimuts, 200 m, idéntico código en las dos cuencas):
+- V1: un acimut, celda a celda, MDE de 1 m con decimales
+  (`data/sx_maxus.py`, `entero=False`). Es la de `maxus` sin redondeo.
+- V2: media de 7 rayos en un sector de 30°, paso de 2 m, interpolación
+  bilineal (`data/davos/sx.py`), MDE de 1 m. Es la del dataset de Davos.
+- V3: como V1, sobre el MDE agregado a 5 m (media de 5 × 5 píxeles), llevado
+  a 1 m por interpolación bilineal.
+- V0 (solo Izas, descriptiva, no elegible): rásteres de Jesús.
+
+**Datos.** Muestra fija (semilla 0) de 600 teselas de entrenamiento por
+cuenca y hasta 1000 píxeles con dato por tesela. Objetivo: HS relativa a la
+media de su fecha (HS / media de la fecha en la muestra), para medir el
+patrón y no el nivel; se excluyen las fechas con media < 0,05 m. HS negativa
+a 0. Se excluyen píxeles con TPI de 5 m mayor de 100 m en valor absoluto
+(artefactos).
+
+**Modelo.** Random Forest (100 árboles, profundidad 14, hoja mínima 20,
+semilla 0). Base: los 10 canales de terreno sin Sx (MDE, pendiente,
+northness, eastness y TPI a 1 m y a 5 m). Con Sx: la base más los 8 canales
+de la variante.
+
+**Validación cruzada espacial.** 4 franjas por columna (este-oeste) con el
+mismo número de teselas; se entrena con 3 y se evalúa en la cuarta. Mide lo
+que importa en el experimento: lugares no vistos.
+
+**Métrica.** Ganancia de R² de cada variante = R²(base + Sx) − R²(base), en
+la franja evaluada, media de las 4 franjas.
+
+**Regla de decisión.**
+1. Se elige la variante con mayor ganancia media, promediando las dos
+   cuencas con el mismo peso.
+2. Si la ventaja de la ganadora sobre V1 es menor que 0,005 de R², o no se
+   da en las dos cuencas, se mantiene V1 (la más cercana al índice usado en
+   el primer artículo).
+3. El resultado se registra aquí tal cual, sea cual sea.
