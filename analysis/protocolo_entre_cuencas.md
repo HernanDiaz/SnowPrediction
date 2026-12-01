@@ -197,7 +197,19 @@ o no.
 
 ## 11. Desviaciones
 
-(vacío)
+**02-12-2026, antes de entrenar. Precisión del "reparto espacial regenerado"
+de Izas (referencia H3).** El reparto espacial del primer artículo asigna las
+franjas por el nombre de la tesela, que es relativo al recorte de cada vuelo
+(orígenes desplazados hasta 914 px, commit d5dcb21): 497 de las 883 teselas
+de validación y 28 de las 720 de test cubren terreno que el entrenamiento ve
+en otras fechas, y su CSV es de la versión de 4892 teselas. Se rehace con las
+mismas fronteras (columnas 768 y 1280, mismo margen) sobre la posición real
+(`data/tile_georef.csv`): `data/make_spatial_split_real.py` →
+`dataset_v4_ms_sx200_spatial_real.csv`. Entrenamiento 3070 teselas,
+validación 632, test 446, margen 778; ningún solape en terreno entre
+conjuntos (comprobado). Normalización `v3_spatial` sin cambios (MDE 1945 /
+106 m; el entrenamiento del reparto nuevo da 1953 / 111 m). Decidido por
+Hernán Díaz sin haber visto ninguna métrica.
 
 ## Registro de controles — 1-12-2026 (sin GPU, sin métricas de transferencia)
 
@@ -306,3 +318,28 @@ en Izas V1 explica algo más que los rásteres de Jesús (V0). El Sx aporta much
 más en Izas que en Davos, donde el resto del terreno ya explica más (R² de la
 base 0,39 frente a 0,09) y todos los vuelos son del pico de acumulación. Se
 tendrá en cuenta al interpretar la transferencia.
+
+## Registro de controles — 2-12-2026 (antes de entrenar, sin métricas de transferencia)
+
+- **Distribución del Sx V1** (`scripts/entre_cuencas_canales_sx.py` →
+  `analysis/entre_cuencas_canales_sx.csv`, 250 teselas de entrenamiento por
+  cuenca): p99 en Izas 33-46°, en Davos 55-62°. Fuera del rango [p1, p99] de
+  Izas queda entre el 8 y el 29 % de los píxeles de Davos según la dirección
+  (con el Sx anterior, 6-22 %); de Izas fuera del de Davos, menos del 0,5 %.
+  Diferencia real de relieve; se declara.
+- **Carga** (`scripts/entre_cuencas_control_carga.py`, 40 teselas de
+  entrenamiento y 40 de validación por configuración): en `ec_izas_B`,
+  `ec_davos_B`, `ec_davos_esp_B` y `ec_izas_esp_B` los canales 6-13 de la
+  entrada son exactamente `sx_maxus`/90 (diferencia 0), todo finito, y el
+  resto de canales idéntico a la carga sin `sx_dir`.
+- **Época de prueba** (semilla 42, solo entrenamiento, salidas fuera del
+  repositorio): Izas 4241 / 465 teselas, pérdida 0,243 / 0,606, 7 min por
+  época; Davos 12 396 / 1830 teselas, 0,611 / 0,611, 11 min por época
+  (RTX 5060 Ti). Ningún test abierto.
+- **Configuraciones** (`scripts/generate_entre_cuencas_configs.py` →
+  `configs/entre_cuencas/`): copias de las de origen; solo cambian
+  `sx_dir`, la semilla, las salidas y, en `ec_izas_esp_B`, el reparto
+  (apartado 11). Comprobado con diff.
+- **RF** (`scripts/entre_cuencas_rf.py`): hiperparámetros fijados antes de
+  entrenar (los del RF v6 de Izas, 150 píxeles por tesela, semilla 42),
+  mismas entradas normalizadas que la red.
