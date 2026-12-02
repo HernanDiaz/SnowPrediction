@@ -381,3 +381,24 @@ tendrá en cuenta al interpretar la transferencia.
 - **RF** (`scripts/entre_cuencas_rf.py`): hiperparámetros fijados antes de
   entrenar (los del RF v6 de Izas, 150 píxeles por tesela, semilla 42),
   mismas entradas normalizadas que la red.
+
+## Registro — 2-12-2026, referencias sin red y cola de evaluación (antes de ninguna red)
+
+- **Mejor canal** (`scripts/entre_cuencas_mejor_canal.py`): en las dos cuencas
+  el TPI de 1 m con signo − (r medio en entrenamiento 0,475 en Izas, 0,562 en
+  Davos). Al ser el mismo canal y la correlación invariante a la
+  normalización, su resultado en destino no cambia con la norma de origen.
+- **Referencias en validación** (`scripts/run_entre_cuencas_eval_ref.sh`,
+  correlación por tesela): Davos→Izas RF 0,415, canal 0,391; Izas→Davos RF
+  0,503, canal 0,500. Propia cuenca: RF Izas 0,504, RF Davos 0,577. Con la
+  norma de origen: RF Davos→Izas 0,380, RF Izas→Davos 0,482. Izas 2025
+  (descriptivo): RF Davos 0,573, canal 0,522. Son los umbrales de H1 y H2.
+- **Control de reproducción de Davos**: `configs/entre_cuencas/
+  ec_davos_B_valcomotest_s{7,42,123}.yaml` = `ec_davos_B` con el csv
+  `valcomotest` (validación 2022-23 como test) y salidas propias.
+- **Cola de evaluación** (`scripts/run_entre_cuencas_eval_redes.sh`): espera
+  a que acabe cada red y la evalúa con el peso best-val. Para las redes
+  relativa y conjunta no se reescala la salida: correlación, SPAEF y nivel
+  corregido por fecha son invariantes a multiplicar por una constante
+  positiva por fecha. La conjunta se carga con la arquitectura de
+  `ec_izas_rel` (idéntica en las dos cuencas, comprobado en el script).

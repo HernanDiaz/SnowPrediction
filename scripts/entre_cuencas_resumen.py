@@ -26,13 +26,13 @@ DATOS = {'izas': 'ec_izas_B_s42', 'davos': 'ec_davos_B_s42'}
 OTRA = {'izas': 'davos', 'davos': 'izas'}
 
 
-def lee(modelo, destino, split='val', extra=''):
-    p = os.path.join(EV, f'{modelo}__{destino}_{split}_{DATOS[destino]}{extra}', 'resumen.json')
+def lee(modelo, destino, split='val', extra='', datos=None):
+    p = os.path.join(EV, f'{modelo}__{destino}_{split}_{datos or DATOS[destino]}{extra}', 'resumen.json')
     return json.load(open(p)) if os.path.exists(p) else None
 
 
-def red(prefijo, destino, metrica='r_tesela', split='val', extra=''):
-    v = [lee(f'{prefijo}_s{s}', destino, split, extra) for s in SEEDS]
+def red(prefijo, destino, metrica='r_tesela', split='val', extra='', datos=None):
+    v = [lee(f'{prefijo}_s{s}', destino, split, extra, datos) for s in SEEDS]
     if any(x is None for x in v):
         return None
     a = np.array([x[metrica] for x in v])
@@ -62,7 +62,10 @@ def main():
              'H2': criterio(b, ca and ca['r_tesela']),
              'paso2_relativa': red(f'ec_{origen}_rel', destino),
              'paso2_conjunta': red('ec_conj', destino),
+             'paso2_relativa_propia': red(f'ec_{destino}_rel', destino),
              'H3_red_B_propia': red(f'ec_{destino}_B', destino),
+             'H3_rf_propio': (lee(f'rf_{destino}', destino) or {}).get('r_tesela'),
+             'H3_espacial_propia': red(f'ec_{destino}_esp_B', destino, datos=f'ec_{destino}_esp_B_s42'),
              'secundarias_red_B': {m: red(f'ec_{origen}_B', destino, m) for m in
                                    ('spaef_tesela', 'r5_tesela', 'r10_tesela', 'r2_nivel', 'mae_nivel')},
              'secundarias_rf': rf and {m: rf[m] for m in
