@@ -202,6 +202,12 @@ class SnowDataset(Dataset):
         # None = Sx original. Lo fija main.py via data.sx_dir.
         self.sx_dir = None
 
+        # Objetivo relativo (red relativa del experimento entre cuencas): dict
+        # fecha 'YYYYMMDD' -> media observada de la fecha; la HS se divide por
+        # ella al cargar. None = HS en metros. Lo fija main.py via
+        # data.target_div_csv (columnas date, media). Solo en SnowDataset.
+        self.target_div = None
+
         # Climatologia (data/patch_clim_channels.py, paso 2). clim_channels:
         # indices de clim y clim_disp en la pila COMPLETA (antes de
         # channel_indices). clim_dropout: probabilidad, por tesela y en cada
@@ -356,6 +362,11 @@ class SnowDataset(Dataset):
                         torch.zeros((1, 256, 256)))
             return (torch.zeros((self.n_channels, 256, 256)),
                     torch.zeros((1, 256, 256)))
+
+        # Objetivo relativo, fuera del try: una fecha sin media debe fallar,
+        # no convertirse en una tesela de ceros
+        if self.target_div is not None:
+            mask = mask / np.float32(self.target_div[str(tile_id).split('_')[0]])
 
         # Validez del target ANTES de _clean (que destruye la marca de nodata
         # convirtiendo NaN -> 0). NaN = fuera de la huella LiDAR.

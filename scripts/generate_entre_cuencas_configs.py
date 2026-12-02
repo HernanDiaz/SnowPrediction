@@ -16,6 +16,9 @@ Referencia H3 de Izas (reparto espacial por posicion real, apartado 11, 02-12-20
                  dataset_v4_ms_sx200_spatial_real.csv (data/make_spatial_split_real.py),
                  split_type spatial y norm_version v3_spatial (constantes del reparto
                  espacial: DEM 1945/106 m; en el reparto real el entrenamiento da 1953/111)
+Paso 2, red relativa (objetivo HS / media de la fecha, scripts/entre_cuencas_medias_fecha.py):
+  izas_rel, davos_rel <- las mismas fuentes que izas_B y davos_B con data.target_div_csv
+(La red conjunta se entrena con scripts/entre_cuencas_conjunta.py a partir de izas_rel y davos_rel.)
 
     python scripts/generate_entre_cuencas_configs.py
 """
@@ -32,10 +35,14 @@ FUENTES = {
     'davos_B': 'configs/davos/resunetpp_davos_B_1m_s{s}.yaml',
     'davos_esp_B': 'configs/davos_esp/resunetpp_davos_esp_B_1m_s42.yaml',
     'izas_esp_B': 'configs/sat_v2/resunetpp_sat2_B_s{s}.yaml',
+    'izas_rel': 'configs/sat_v2/resunetpp_sat2_B_s{s}.yaml',
+    'davos_rel': 'configs/davos/resunetpp_davos_B_1m_s{s}.yaml',
 }
 CAMBIOS = {
     'izas_esp_B': {'csv_file': 'dataset_v4_ms_sx200_spatial_real.csv',
                    'split_type': 'spatial', 'norm_version': 'v3_spatial'},
+    'izas_rel': {'target_div_csv': 'dataset_v4_ms_sx200/media_fecha.csv'},
+    'davos_rel': {'target_div_csv': 'dataset_davos_1m_v1/media_fecha.csv'},
 }
 
 

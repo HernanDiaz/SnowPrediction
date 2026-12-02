@@ -160,6 +160,12 @@ def run_train(config: dict):
     val_ds.extra_channels_dir   = extra_dir
     # Sx alternativo (data/sx_maxus.py): sustituye a los canales 6-13
     train_ds.sx_dir = val_ds.sx_dir = _sx_dir(config)
+    # Objetivo relativo: HS / media observada de la fecha (data.target_div_csv)
+    tdc = cfg_data.get('target_div_csv')
+    if tdc:
+        tdiv = pd.read_csv(_resolve(tdc), dtype={'date': str}).set_index('date')['media'].to_dict()
+        train_ds.target_div = val_ds.target_div = tdiv
+        print(f"Objetivo   : HS / media de la fecha  <- {tdc}")
     # Climatologia: apagado aleatorio solo en entrenamiento; validacion completa
     _set_clim(train_ds, config, float(cfg_data.get('clim_dropout', 0.0)))
     _set_clim(val_ds, config)
