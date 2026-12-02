@@ -402,3 +402,31 @@ tendrá en cuenta al interpretar la transferencia.
   corregido por fecha son invariantes a multiplicar por una constante
   positiva por fecha. La conjunta se carga con la arquitectura de
   `ec_izas_rel` (idéntica en las dos cuencas, comprobado en el script).
+
+## Registro — 2-12-2026, 17:30: incidencia de memoria y cola única (sin cambio de protocolo)
+
+- **Incidencia.** El primer intento de `ec_davos_B_s42` cayó al final de la
+  época 1 (WinError 1455, memoria virtual agotada al lanzar los procesos de
+  carga de validación) mientras corrían a la vez evaluaciones de
+  `ec_izas_B_s123`. Causa: el archivo de paginación lo gestiona Windows en
+  C:, que tiene 5,7 GB libres, así que el límite de memoria comprometida queda
+  en ~52 GB, de los que otros programas ocupan ~30. Log conservado
+  (`logs/ec_davos_B_s42_fallo0.log`); la red se reentrena desde cero con la
+  misma semilla. Ningún resultado se vio ni se descartó por esta causa.
+- **Cambios operativos, sin efecto en los resultados.** (1) Cola única
+  `scripts/run_entre_cuencas_todo.sh`: cada red se entrena y se evalúa en
+  serie (nunca a la vez), con espera a tener ≥ 18 GB de memoria comprometida
+  libre y un reintento. (2) Las redes de Davos (y la conjunta) usan 2 procesos
+  de carga en vez de 4: sin aumentación los datos de cada tesela son
+  deterministas y el barajado lo hace el proceso principal, así que los lotes
+  son los mismos. (3) Corregido un fallo latente de
+  `entre_cuencas_conjunta.py`: exigía `training` idéntico en las dos cuencas
+  y difería solo en `num_workers` (0 en Izas, 4 en Davos); ahora se compara
+  sin ese campo (comprobado: modelo y entrenamiento iguales en las 3
+  semillas).
+- **Control de reproducción de Izas (3 semillas, test 2025, best-val).** R²
+  0,1831 / 0,1836 / 0,1965 (semillas 42 / 7 / 123), media 0,188 frente a
+  0,231 registrada: descenso 0,043, por debajo del umbral de 0,05. Por
+  semilla, 42 y 123 quedan cerca de lo registrado (0,161, 0,241) y la 7 baja
+  (0,291 → 0,184); las tres nuevas son muy parecidas entre sí. Se da por
+  superado y se declara el descenso (incluye el cambio de Sx a V1).

@@ -65,7 +65,7 @@ training:
   optimizer: adamw
   grad_clip: 1.0
   early_stopping: false
-  num_workers: 4
+  num_workers: 2
   device: auto
 evaluation:
   save_predictions: true

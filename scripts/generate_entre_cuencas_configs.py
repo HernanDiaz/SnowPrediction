@@ -44,6 +44,10 @@ CAMBIOS = {
     'izas_rel': {'target_div_csv': 'dataset_v4_ms_sx200/media_fecha.csv'},
     'davos_rel': {'target_div_csv': 'dataset_davos_1m_v1/media_fecha.csv'},
 }
+# Davos: 2 procesos de carga en vez de 4 (memoria virtual; protocolo, registro
+# del 2-12-2026). No cambia los datos ni el orden de los lotes (sin aumentacion,
+# el barajado lo hace el proceso principal).
+CAMBIOS_TR = {n: {'num_workers': 2} for n in ('davos_B', 'davos_esp_B', 'davos_rel')}
 
 
 def main():
@@ -55,6 +59,7 @@ def main():
             c['data']['sx_dir'] = 'sx_maxus'
             c['data'].update(CAMBIOS.get(nombre, {}))
             c['training']['seed'] = s
+            c['training'].update(CAMBIOS_TR.get(nombre, {}))
             name = f'ec_{nombre}_s{s}'
             c['experiment'] = {'name': name}
             c['output'] = {'models_dir': f'{OUT}/weights',
@@ -62,7 +67,7 @@ def main():
                            'model_name': name}
             dst = f'{DST}/{name}.yaml'
             with open(dst, 'w', encoding='utf-8') as f:
-                extra = f'; ademas {CAMBIOS[nombre]}' if nombre in CAMBIOS else ''
+                extra = ''.join(f'; ademas {d[nombre]}' for d in (CAMBIOS, CAMBIOS_TR) if nombre in d)
                 f.write(f'# Entre cuencas (protocolo aprobado 02-12-2026): copia de {src};\n'
                         f'# solo cambian sx_dir (Sx V1), la semilla y las salidas{extra}\n')
                 yaml.safe_dump(c, f, sort_keys=False, allow_unicode=True)

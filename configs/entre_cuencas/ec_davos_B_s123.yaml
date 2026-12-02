@@ -1,5 +1,5 @@
 # Entre cuencas (protocolo aprobado 02-12-2026): copia de configs/davos/resunetpp_davos_B_1m_s123.yaml;
-# solo cambian sx_dir (Sx V1), la semilla y las salidas
+# solo cambian sx_dir (Sx V1), la semilla y las salidas; ademas {'num_workers': 2}
 experiment:
   name: ec_davos_B_s123
 data:
@@ -64,7 +64,7 @@ training:
   optimizer: adamw
   grad_clip: 1.0
   early_stopping: false
-  num_workers: 4
+  num_workers: 2
   device: auto
 evaluation:
   save_predictions: true

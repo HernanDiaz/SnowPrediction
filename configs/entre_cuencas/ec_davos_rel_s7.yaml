@@ -1,5 +1,5 @@
 # Entre cuencas (protocolo aprobado 02-12-2026): copia de configs/davos/resunetpp_davos_B_1m_s7.yaml;
-# solo cambian sx_dir (Sx V1), la semilla y las salidas; ademas {'target_div_csv': 'dataset_davos_1m_v1/media_fecha.csv'}
+# solo cambian sx_dir (Sx V1), la semilla y las salidas; ademas {'target_div_csv': 'dataset_davos_1m_v1/media_fecha.csv'}; ademas {'num_workers': 2}
 experiment:
   name: ec_davos_rel_s7
 data:
@@ -65,7 +65,7 @@ training:
   optimizer: adamw
   grad_clip: 1.0
   early_stopping: false
-  num_workers: 4
+  num_workers: 2
   device: auto
 evaluation:
   save_predictions: true

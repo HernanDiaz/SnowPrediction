@@ -71,8 +71,9 @@ def datasets(path):
 def main(seed):
     ci, (tri, vai) = datasets(f'configs/entre_cuencas/ec_izas_rel_s{seed}.yaml')
     cd, (trd, vad) = datasets(f'configs/entre_cuencas/ec_davos_rel_s{seed}.yaml')
-    for k in ('model', 'training'):
-        assert ci[k] == cd[k], f'{k} distinto entre cuencas'
+    sin_nw = lambda d: {k: v for k, v in d.items() if k != 'num_workers'}  # noqa: E731
+    assert ci['model'] == cd['model'], 'model distinto entre cuencas'
+    assert sin_nw(ci['training']) == sin_nw(cd['training']), 'training distinto entre cuencas'
     config = copy.deepcopy(ci)
     name = f'ec_conj_s{seed}'
     config['experiment'] = {'name': name}
@@ -80,7 +81,7 @@ def main(seed):
                         'results_dir': str(_resolve(f'results/entre_cuencas/conj/{name}')),
                         'model_name': name}
     tr = config['training']
-    nw = 4
+    nw = 2   # memoria virtual (registro del 2-12-2026); no cambia los lotes
     kw = dict(batch_size=tr['batch_size'], num_workers=nw, pin_memory=True, persistent_workers=nw > 0)
     train_loader = DataLoader(ConcatDataset([tri, trd]), shuffle=True, **kw)
     val = ValConjunta([DataLoader(vai, shuffle=False, **kw), DataLoader(vad, shuffle=False, **kw)])

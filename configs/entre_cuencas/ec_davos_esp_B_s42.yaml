@@ -1,5 +1,5 @@
 # Entre cuencas (protocolo aprobado 02-12-2026): copia de configs/davos_esp/resunetpp_davos_esp_B_1m_s42.yaml;
-# solo cambian sx_dir (Sx V1), la semilla y las salidas
+# solo cambian sx_dir (Sx V1), la semilla y las salidas; ademas {'num_workers': 2}
 data:
   augmentation: false
   channel_indices:
@@ -68,7 +68,7 @@ training:
   learning_rate: 0.0001287
   loss: spatial_mse
   masked_loss: true
-  num_workers: 4
+  num_workers: 2
   optimizer: adamw
   seed: 42
   weight_decay: 0.0001239
