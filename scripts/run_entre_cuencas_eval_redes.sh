@@ -50,10 +50,16 @@ s=${r##*_s}
 case $r in
   ec_izas_B_s*)
     repro configs/entre_cuencas/$r.yaml results/entre_cuencas/logs/repro_$r.log
-    ev $r $DV val; ev $r $DV val v3; ev $r $IZ val; ev $r $IZ test ;;
+    ev $r $DV val; ev $r $DV val v3; ev $r $IZ val; ev $r $IZ test
+    # sensibilidad a la epoca (registro del 3-12-2026; no decide)
+    ev $W/${r}_last.pth $DV val "" configs/entre_cuencas/$r.yaml
+    ev $W/${r}_last.pth $IZ val "" configs/entre_cuencas/$r.yaml ;;
   ec_davos_B_s*)
     repro configs/entre_cuencas/ec_davos_B_valcomotest_s$s.yaml results/entre_cuencas/logs/repro_$r.log
-    ev $r $IZ val; ev $r $IZ val v3_davos_1m; ev $r $DV val; ev $r $IZ test ;;
+    ev $r $IZ val; ev $r $IZ val v3_davos_1m; ev $r $DV val; ev $r $IZ test
+    # sensibilidad a la epoca (registro del 3-12-2026; no decide)
+    ev $W/${r}_last.pth $IZ val "" configs/entre_cuencas/$r.yaml
+    ev $W/${r}_last.pth $DV val "" configs/entre_cuencas/$r.yaml ;;
   ec_izas_esp_B_s*|ec_davos_esp_B_s*)
     b=${r#ec_}; b=${b%%_*}
     ev $r configs/entre_cuencas/ec_${b}_esp_B_s42.yaml val ;;

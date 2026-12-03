@@ -430,3 +430,23 @@ tendrá en cuenta al interpretar la transferencia.
   semilla, 42 y 123 quedan cerca de lo registrado (0,161, 0,241) y la 7 baja
   (0,291 → 0,184); las tres nuevas son muy parecidas entre sí. Se da por
   superado y se declara el descenso (incluye el cambio de Sx a V1).
+
+## Registro — 3-12-2026, 02:10: control de reproducción de Davos y sensibilidad a la época (antes de verla)
+
+- **Cola antigua de evaluación.** Un proceso hijo de la cola de evaluación
+  paralela (`run_entre_cuencas_eval_redes.sh` antiguo) siguió vivo tras
+  pararla y evaluó `ec_davos_B_s42` a la vez que la cola única; parado. La
+  evaluación duplicada en Davos dio cifras idénticas (cálculo determinista).
+- **Control de reproducción de Davos (semilla 42, validación 2022-23).** R²
+  −0,078 frente a −0,098 registrado: superado según el criterio (R²). Pero la
+  correlación por tesela baja de 0,737 (red anterior) a 0,643 y el SPAEF de
+  0,606 a 0,492. Comprobado que no es la carga: el Sx V1 de Davos correlaciona
+  0,97-0,99 con el anterior en los 8 azimuts (0,01 traspuesto; 30 teselas).
+  Causa: la selección de época. La pérdida de validación de Davos oscila
+  mucho (0,62 / 0,80 / 0,63 / 0,50 / 0,61 en las épocas 1-5) y el mínimo de
+  la red nueva cae en la época 4 (0,501), el de la anterior en la 46 (0,492).
+  En Izas los mínimos caen en las épocas 4, 7 y 6.
+- **Sensibilidad a la época (declarada ahora, antes de verla; no decide).**
+  Para las 6 redes B se evalúa además el peso de la última época (`_last`) en
+  la validación de destino y en la propia. Se informa junto al best-val; el
+  criterio H1/H2 sigue aplicándose solo al best-val (apartado 11).
