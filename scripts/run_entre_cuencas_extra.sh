@@ -33,9 +33,10 @@ evalua() {
     || echo "[$(date '+%F %T')] AVISO: evaluaciones de $1 con fallos (ver eval_redes.log)"
 }
 
+n0=$(wc -l < $OUT/logs/cola.out)
 echo "[$(date '+%F %T')] espera a la cola principal"
 until grep -q "cola terminada" $OUT/logs/cola.out; do
-  grep -q "STOP" $OUT/logs/cola.out && { echo "STOP: la cola principal se paro; no se sigue"; exit 1; }
+  tail -n +$((n0 + 1)) $OUT/logs/cola.out | grep -q "STOP" && { echo "STOP: la cola principal se paro; no se sigue"; exit 1; }
   sleep 600
 done
 echo "[$(date '+%F %T')] empieza (commit $COMMIT)"
