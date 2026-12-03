@@ -484,3 +484,35 @@ espesor en metros se obtiene con el patrón aprendido en otra cuenca.
   Davos (2024-2026) solo en la confirmación, con todo congelado y una sola
   vez, como el resto.
 - No se prueban otras formas de calcular el nivel ni otras estaciones.
+
+## Registro — 3-12-2026, 18:10: veredicto de desarrollo (paso 1, redes B, best-val)
+
+`scripts/entre_cuencas_resumen.py` → `results/entre_cuencas/resumen_desarrollo.json`.
+Validación de destino, correlación por tesela, semillas 7 / 42 / 123:
+
+| Dirección | Red B | Media ± sd | RF | Mejor canal | H1 | H2 |
+|---|---|---|---|---|---|---|
+| Davos → Izas | 0,450 / 0,473 / 0,473 | 0,465 ± 0,013 | 0,415 | 0,391 | **cumplida** (+0,050 > 0,026) | **cumplida** (+0,074) |
+| Izas → Davos | 0,491 / 0,489 / 0,499 | 0,493 ± 0,005 | 0,503 | 0,500 | no (−0,010; ninguna semilla supera) | no (−0,008) |
+
+**Veredicto de desarrollo: «en una dirección»** (Davos → Izas). Falta la
+confirmación en los test, una sola vez y con todo congelado (apartado 8).
+
+Secundarias y descriptivas (no deciden):
+- SPAEF por tesela: la red supera al RF en las dos direcciones (Davos → Izas
+  0,190 ± 0,009 frente a 0,151; Izas → Davos 0,370 ± 0,003 frente a 0,312).
+- R² con nivel corregido: el RF supera a la red en las dos (Davos → Izas
+  0,172 ± 0,040 frente a 0,228; Izas → Davos 0,230 ± 0,010 frente a 0,310).
+  Discrepancia entre métricas a tratar en la discusión.
+- Normalización de origen: baja todo; Davos → Izas red 0,440 ± 0,015, RF
+  0,380; Izas → Davos red 0,435 ± 0,004, RF 0,482.
+- Zona común de Izas: red 0,550 ± 0,017, RF 0,448.
+- Izas 2025 (descriptivo): red de Davos 0,570 ± 0,017, RF de Davos 0,573.
+- Propia cuenca (H3): red B Izas 0,600 ± 0,004 (RF 0,504); red B Davos
+  0,687 ± 0,039 (RF 0,577).
+- Control de reproducción de Davos, semilla 123 (validación 2022-23): R²
+  0,010, SPAEF 0,586; superado.
+- Sensibilidad a la época (`_last`, semillas 7 y 123 de Davos): Davos → Izas
+  0,447 y 0,455 (best-val 0,450 y 0,473); propia 0,742 y 0,736. Faltan las
+  evaluaciones `_last` de las redes de Izas y de Davos s42 (se harán con la
+  GPU libre).
