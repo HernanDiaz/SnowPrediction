@@ -24,6 +24,7 @@ EV = 'results/entre_cuencas/eval'
 SEEDS = (7, 42, 123)
 DATOS = {'izas': 'ec_izas_B_s42', 'davos': 'ec_davos_B_s42'}
 OTRA = {'izas': 'davos', 'davos': 'izas'}
+GRUPOS = ('topo1', 'sx', 'topo5', 'sat_nieve', 'sat_nubes')
 
 
 def lee(modelo, destino, split='val', extra='', datos=None):
@@ -31,8 +32,8 @@ def lee(modelo, destino, split='val', extra='', datos=None):
     return json.load(open(p)) if os.path.exists(p) else None
 
 
-def red(prefijo, destino, metrica='r_tesela', split='val', extra='', datos=None):
-    v = [lee(f'{prefijo}_s{s}', destino, split, extra, datos) for s in SEEDS]
+def red(prefijo, destino, metrica='r_tesela', split='val', extra='', datos=None, sufijo=''):
+    v = [lee(f'{prefijo}_s{s}{sufijo}', destino, split, extra, datos) for s in SEEDS]
     if any(x is None for x in v):
         return None
     a = np.array([x[metrica] for x in v])
@@ -79,6 +80,31 @@ def main():
         d['sensibilidad_normalizacion'] = {
             'red_B': red(f'ec_{origen}_B', destino, extra=f'_norma_{norma}'),
             'rf': (lee(f'rf_{origen}', destino, extra=f'_norma_{norma}') or {}).get('r_tesela')}
+        # sensibilidad a la epoca (registro del 3-12-2026, 02:10; no decide)
+        d['epoca_last'] = {'destino': red(f'ec_{origen}_B', destino, sufijo='_last'),
+                           'propia': red(f'ec_{origen}_B', origen, sufijo='_last')}
+        # regla de teselas y tamano (registros del 3-12-2026, 19:00 y 21:10)
+        if origen == 'izas':
+            bs = red('ec_izas_sinsolape_B', destino)
+            d['sensibilidad_sin_solape'] = {'red_B': bs, 'H1': criterio(bs, rf and rf['r_tesela']),
+                                            'H2': criterio(bs, ca and ca['r_tesela']),
+                                            'propia': red('ec_izas_sinsolape_B', 'izas')}
+        else:
+            bn = red('ec_davos_n1074_B', destino)
+            d['exploratorio_n1074'] = {'red_B': bn, 'H1': criterio(bn, rf and rf['r_tesela']),
+                                       'H2': criterio(bn, ca and ca['r_tesela']),
+                                       'propia': red('ec_davos_n1074_B', 'davos')}
+        # importancia por grupos (caida de la correlacion al permutar)
+        imp = {}
+        for donde in (destino, origen):
+            base = [lee(f'ec_{origen}_B_s{s}', donde) for s in SEEDS]
+            for g in GRUPOS:
+                pm = [lee(f'ec_{origen}_B_s{s}', donde, extra=f'_perm_{g}') for s in SEEDS]
+                if all(base) and all(pm):
+                    c = np.array([b_['r_tesela'] - p_['r_tesela'] for b_, p_ in zip(base, pm)])
+                    imp.setdefault(donde, {})[g] = {'caida_media': round(float(c.mean()), 4),
+                                                   'sd': round(float(c.std(ddof=1)), 4)}
+        d['importancia_grupos'] = imp
         out['direcciones'][f'{origen}->{destino}'] = d
     h1 = [d['H1'] and d['H1']['cumplida'] for d in out['direcciones'].values()]
     out['veredicto'] = (None if any(x is None for x in h1) else
@@ -88,6 +114,9 @@ def main():
         print(k, '| red B', d['red_B'] and round(d['red_B']['media'], 3), '| RF', d['rf'] and round(d['rf'], 3),
               '| canal', d['mejor_canal'] and round(d['mejor_canal'], 3))
         print('   H1', d['H1']); print('   H2', d['H2'])
+        for k2 in ('sensibilidad_sin_solape', 'exploratorio_n1074'):
+            if k2 in d and d[k2]['H1']:
+                print(f'   {k2}: H1', d[k2]['H1'])
     print('veredicto (desarrollo):', out['veredicto'])
 
 

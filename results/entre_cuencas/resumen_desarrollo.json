@@ -133,7 +133,18 @@
      "sd": 0.015272233390884385
     },
     "rf": 0.37967032369979986
-   }
+   },
+   "epoca_last": {
+    "destino": null,
+    "propia": null
+   },
+   "exploratorio_n1074": {
+    "red_B": null,
+    "H1": null,
+    "H2": null,
+    "propia": null
+   },
+   "importancia_grupos": {}
   },
   "izas->davos": {
    "red_B": {
@@ -244,7 +255,18 @@
      "sd": 0.004147149789923267
     },
     "rf": 0.4815824506216226
-   }
+   },
+   "epoca_last": {
+    "destino": null,
+    "propia": null
+   },
+   "sensibilidad_sin_solape": {
+    "red_B": null,
+    "H1": null,
+    "H2": null,
+    "propia": null
+   },
+   "importancia_grupos": {}
   }
  },
  "veredicto": "en una direccion"
