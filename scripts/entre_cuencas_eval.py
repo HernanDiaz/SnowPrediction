@@ -27,6 +27,11 @@ Davos y la temporada 2025-26 de Izas NO se pueden evaluar con este script
               rf_izas / rf_davos, o canal_izas / canal_davos (mejor canal de esa
               cuenca de origen, scripts/entre_cuencas_mejor_canal.py), o una
               ruta .pth con --config-modelo para modelos anteriores.
+--permuta GRUPO (exploratorio, registro del 3-12-2026, 19:00): importancia por
+grupos de canales. Los canales del grupo de cada tesela se sustituyen por los
+de otra tesela del mismo conjunto (permutacion fija, semilla 0); el resto de
+canales y la HS observada no cambian. Grupos (posiciones en la entrada de 26):
+topo1 0-4, sx 5-12, topo5 13-17, sat_nieve 18 20 21 22, sat_nubes 19 23 24 25.
 Salida: results/entre_cuencas/eval/<modelo>__<etiqueta>/ (tesela.csv,
         fecha.csv, resumen.json) y results/entre_cuencas/pred/<...>.npz
 """
@@ -53,6 +58,8 @@ OUT = _resolve('results/entre_cuencas')
 SIGMAS = (0.0, 0.1, 0.2, 0.3, 0.4)
 N_REP = 100
 NORMA_CUENCA = {'lidar': 'v3', 'davos': 'v3_davos_1m'}
+GRUPOS = {'topo1': [0, 1, 2, 3, 4], 'sx': list(range(5, 13)), 'topo5': list(range(13, 18)),
+          'sat_nieve': [18, 20, 21, 22], 'sat_nubes': [19, 23, 24, 25]}
 
 
 def cuenca_de(config):
@@ -150,6 +157,7 @@ def main():
     ap.add_argument('--split', default='val', choices=['val', 'test'])
     ap.add_argument('--norma', default=None, help='norm_version alternativa (sensibilidad)')
     ap.add_argument('--etiqueta', default=None)
+    ap.add_argument('--permuta', default=None, choices=sorted(GRUPOS))
     a = ap.parse_args()
 
     dc = load_config(a.datos)
@@ -172,7 +180,9 @@ def main():
     pred_fn, nombre = predictor(a.modelo, a.config_modelo, device)
     es_canal = isinstance(pred_fn, Canal)
     etiq = a.etiqueta or (f'{destino}_{a.split}_{os.path.basename(a.datos)[:-5]}'
-                          + (f'_norma_{a.norma}' if a.norma else ''))
+                          + (f'_norma_{a.norma}' if a.norma else '')
+                          + (f'_perm_{a.permuta}' if a.permuta else ''))
+    perm = np.random.default_rng(0).permutation(len(ds)) if a.permuta else None
     od = os.path.join(OUT, 'eval', f'{nombre}__{etiq}'); os.makedirs(od, exist_ok=True)
     os.makedirs(os.path.join(OUT, 'pred'), exist_ok=True)
     print(f'{nombre} -> {etiq}: {len(df)} teselas, {destino} {a.split}', flush=True)
@@ -186,6 +196,11 @@ def main():
     for i0 in range(0, len(ds), B):
         items = [ds[i] for i in range(i0, min(i0 + B, len(ds)))]
         x = torch.stack([it[0] for it in items])
+        if perm is not None:
+            g_ = GRUPOS[a.permuta]
+            assert x.shape[1] == 26
+            for j in range(len(items)):
+                x[j, g_] = ds[int(perm[i0 + j])][0][g_]
         P = pred_fn(x)
         for j, it in enumerate(items):
             t = df.iloc[i0 + j].tile_id; fecha = str(t).split('_')[0]
@@ -216,7 +231,8 @@ def main():
             filas.append(f)
         if (i0 // B) % 50 == 0:
             print(f'  {i0 + len(items)}/{len(ds)} teselas, {time.time() - t0:.0f} s', flush=True)
-    np.savez_compressed(os.path.join(OUT, 'pred', f'{nombre}__{etiq}.npz'), **preds)
+    if perm is None:
+        np.savez_compressed(os.path.join(OUT, 'pred', f'{nombre}__{etiq}.npz'), **preds)
     T = pd.DataFrame(filas); T.to_csv(os.path.join(od, 'tesela.csv'), index=False)
 
     # nivel corregido por fecha y sensibilidad al nivel. R2: media de los R2
@@ -252,7 +268,7 @@ def main():
 
     V = T[T.n >= 100]
     res = {'modelo': nombre, 'datos': a.datos, 'split': a.split, 'destino': destino,
-           'norma': dc['data']['norm_version'], 'n_teselas': int(len(T)), 'n_teselas_eval': int(len(V)),
+           'norma': dc['data']['norm_version'], 'permuta': a.permuta, 'n_teselas': int(len(T)), 'n_teselas_eval': int(len(V)),
            'r_tesela': float(V.r.mean()), 'spaef_tesela': float(V.spaef.mean()),
            'r5_tesela': float(V.r5.mean()), 'r10_tesela': float(V.r10.mean()),
            'r_tesela_por_fecha': V.groupby('date').r.mean().round(4).to_dict(),

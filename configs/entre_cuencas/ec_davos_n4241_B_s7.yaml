@@ -1,0 +1,74 @@
+# Exploratorio (registro del 3-12-2026, 19:00): copia de configs/entre_cuencas/ec_davos_B_s7.yaml con
+# 4241 teselas de entrenamiento (scripts/entre_cuencas_davos_n4241.py)
+experiment:
+  name: ec_davos_n4241_B_s7
+data:
+  root: dataset_davos_1m_v1
+  csv_file: dataset_davos_1m_v1_sub_n4241.csv
+  images_dir: images
+  masks_dir: masks
+  source: davos
+  split_type: temporal
+  use_sce: false
+  augmentation: false
+  norm_version: v3_davos_1m
+  extra_channels_dir: sat_v2
+  channel_indices:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  sx_dir: sx_maxus
+model:
+  architecture: resunetpp
+  in_channels: 26
+  out_channels: 1
+  features:
+  - 64
+  - 128
+  - 256
+  - 512
+  dropout_p: 0.077
+  num_groups: 8
+training:
+  seed: 7
+  batch_size: 8
+  learning_rate: 0.0001287
+  epochs: 50
+  loss: spatial_mse
+  lambda_pearson: 0.0
+  masked_loss: true
+  weight_decay: 0.0001239
+  optimizer: adamw
+  grad_clip: 1.0
+  early_stopping: false
+  num_workers: 2
+  device: auto
+evaluation:
+  save_predictions: true
+output:
+  models_dir: results/entre_cuencas/weights
+  results_dir: results/entre_cuencas/davos_n4241_B/ec_davos_n4241_B_s7
+  model_name: ec_davos_n4241_B_s7

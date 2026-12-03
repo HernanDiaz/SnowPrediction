@@ -516,3 +516,39 @@ Secundarias y descriptivas (no deciden):
   0,447 y 0,455 (best-val 0,450 y 0,473); propia 0,742 y 0,736. Faltan las
   evaluaciones `_last` de las redes de Izas y de Davos s42 (se harán con la
   GPU libre).
+
+## Registro — 3-12-2026, 19:00: análisis exploratorios de la asimetría (después del veredicto de desarrollo)
+
+Pedidos por Hernán Díaz. **Exploratorios: se deciden después de ver el
+veredicto de desarrollo (registro de las 18:10), no deciden H1, H2 ni el
+veredicto, y se informarán como no registrados de antemano.** Se fijan ahora,
+antes de calcularlos, y no se prueban variantes. Ninguno abre un test de
+confirmación. Se ejecutan al terminar la cola principal
+(`scripts/run_entre_cuencas_extra.sh`, log `logs/cola_extra.out`).
+
+1. **Tamaño frente a cuenca.** Red B de Davos entrenada con 4241 teselas, las
+   mismas que Izas (`scripts/entre_cuencas_davos_n4241.py`): posiciones del
+   entrenamiento de Davos en orden aleatorio (semilla 0) con todas sus
+   fechas, hasta 4241 teselas (1506 de 4439 posiciones; reparto por fecha
+   proporcional al completo). Validación, test, normalización e
+   hiperparámetros sin cambios; 3 semillas, best-val
+   (`ec_davos_n4241_B_s{7,42,123}`). Se evalúa en la validación de Izas
+   (transferencia), la de Davos (propia) e Izas 2025 (descriptivo).
+   Lectura: si con 4241 teselas Davos → Izas sigue por encima del RF de
+   Davos (0,415), la asimetría no se explica solo por el tamaño. Limitación:
+   en Izas las teselas de entrenamiento solapan un 50 % y en Davos no, así
+   que a igual número de teselas Davos cubre más terreno distinto.
+2. **Importancia por grupos de canales** (`entre_cuencas_eval.py --permuta`).
+   Para cada red B (6) y en la validación de las dos cuencas, los canales
+   de un grupo se sustituyen por los de otra tesela del mismo conjunto
+   (permutación fija, semilla 0, una repetición). Grupos: terreno 1 m
+   (0-4), Sx (6-13), terreno 5 m (17-21), satélite nieve (22, 24-26),
+   satélite nubes (23, 27-29). Importancia = caída de la correlación por
+   tesela frente a la evaluación sin permutar; media y sd entre semillas.
+   Pregunta: si la red de Izas se apoya más en el satélite y la de Davos en
+   el terreno, y si eso cambia entre la cuenca propia y la de destino.
+   Comprobación hecha (mejor canal de Davos, TPI 1 m, en la validación de
+   Izas): permutando terreno 1 m la correlación cae de 0,391 a 0,002;
+   permutando Sx queda igual (0,391).
+3. Además, en esa cola, las evaluaciones `_last` pendientes (registro del
+   3-12-2026, 02:10).

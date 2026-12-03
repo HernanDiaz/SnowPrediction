@@ -21,14 +21,15 @@ DV=configs/entre_cuencas/ec_davos_B_s42.yaml
 r=$1
 FALLOS=0
 
-ev() {  # modelo datos split [norma] [config-modelo]; un reintento
-  local m=$1 d=$2 s=$3 n=${4:-} cm=${5:-}
+ev() {  # modelo datos split [norma] [config-modelo] [grupo permutado]; un reintento
+  local m=$1 d=$2 s=$3 n=${4:-} cm=${5:-} pg=${6:-}
   local dest; dest=$(grep -q 'source: lidar' "$d" && echo izas || echo davos)
-  local et="${dest}_${s}_$(basename "$d" .yaml)${n:+_norma_$n}"
+  local et="${dest}_${s}_$(basename "$d" .yaml)${n:+_norma_$n}${pg:+_perm_$pg}"
   local nombre; nombre=$(basename "$m" .pth)
   local args=(--modelo "$m" --datos "$d" --split "$s")
   [ -n "$n" ] && args+=(--norma "$n")
   [ -n "$cm" ] && args+=(--config-modelo "$cm")
+  [ -n "$pg" ] && args+=(--permuta "$pg")
   for intento in 1 2; do
     [ -f "$EV/${nombre}__${et}/resumen.json" ] && { [ $intento = 1 ] && echo "ya: $nombre $et"; return; }
     $PY scripts/entre_cuencas_eval.py "${args[@]}" 2>&1 | grep -E '^\{|Traceback|Error|NO:'
@@ -70,6 +71,14 @@ case $r in
   ec_conj_s*)
     cm=configs/entre_cuencas/ec_izas_rel_s$s.yaml
     ev $W/$r.pth $IZ val "" $cm; ev $W/$r.pth $DV val "" $cm; ev $W/$r.pth $IZ test "" $cm ;;
+  # exploratorios (registro del 3-12-2026, 19:00; no deciden)
+  ec_davos_n4241_B_s*)
+    ev $r $IZ val; ev $r $DV val; ev $r $IZ test ;;
+  importancia_ec_izas_B_s*|importancia_ec_davos_B_s*)
+    m=${r#importancia_}
+    for g in topo1 sx topo5 sat_nieve sat_nubes; do
+      ev $m $IZ val "" "" $g; ev $m $DV val "" "" $g
+    done ;;
   *) echo "red desconocida: $r"; exit 2 ;;
 esac
 echo "[$(date '+%F %T')] fin evaluacion $r: $FALLOS fallos"
