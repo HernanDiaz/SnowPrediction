@@ -450,3 +450,37 @@ tendrá en cuenta al interpretar la transferencia.
   Para las 6 redes B se evalúa además el peso de la última época (`_last`) en
   la validación de destino y en la propia. Se informa junto al best-val; el
   criterio H1/H2 sigue aplicándose solo al best-val (apartado 11).
+
+## Registro — 3-12-2026, 18:00: análisis descriptivo «patrón transferido × nivel de estaciones» (antes de verlo)
+
+Pedido por Hernán Díaz. Se fija antes de evaluar ninguna red relativa y antes
+de abrir el test de Davos. **Descriptivo: no cambia H1, H2 ni el veredicto.**
+Pregunta: en una cuenca sin vuelos LiDAR pero con estaciones, qué mapa de
+espesor en metros se obtiene con el patrón aprendido en otra cuenca.
+
+- **Dirección:** solo Izas → Davos (en Izas no hay un nivel de estaciones
+  fiable para todas las fechas, apartado 3).
+- **Nivel de cada fecha, tres variantes, mismo cálculo:**
+  1. *Estaciones (principal, sin ningún vuelo de Davos):* media de la HS de
+     las 9 estaciones IMIS de los experimentos anteriores (DAV2, DAV3, DAV4,
+     FLU2, KES2, KLO3, PAR2, WFJ2, ZNZ2; `data/davos/proc_imis/hs_en_vuelos.csv`,
+     cm → m), ignorando las que falten ese día.
+  2. *Factor de estaciones × nivel histórico (como los experimentos anteriores
+     de Davos):* `dataset_davos_1m_v1/factor_imis.csv` × media de la HS
+     observada de Davos en sus fechas de entrenamiento (2017-2021; misma
+     media de fecha que la red relativa, decisión 2). Supone vuelos pasados.
+  3. *Observado (oráculo):* media de la HS observada de la fecha.
+- **Mapa en metros:** predicción (negativas a 0) reescalada por fecha para que
+  su media sobre los píxeles con dato de esa fecha (solo huella, sin valores
+  de nieve) sea el nivel. Mismo cálculo para todos los modelos.
+- **Modelos:** transferidos de Izas: red relativa (`ec_izas_rel`), red B
+  (`ec_izas_B`), red conjunta (`ec_conj`), 3 semillas, best-val; RF de Izas.
+  Techo dentro de Davos: `ec_davos_rel` y `ec_davos_B`. Suelo: mapa plano
+  (el nivel en todos los píxeles).
+- **Métricas:** R², MAE y sesgo en metros sobre los píxeles de la decisión 3
+  (dato y HS observada > 0,01 m), por fecha y en conjunto; media y
+  desviación entre semillas (n − 1).
+- **Dónde:** validación de Davos (2022-2023, `_sub`) en desarrollo; test de
+  Davos (2024-2026) solo en la confirmación, con todo congelado y una sola
+  vez, como el resto.
+- No se prueban otras formas de calcular el nivel ni otras estaciones.
