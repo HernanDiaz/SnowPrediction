@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Cola de los analisis EXPLORATORIOS del experimento entre cuencas (registro
-# del protocolo del 3-12-2026, 19:00; no deciden H1/H2). Espera a que termine
+# del protocolo del 3-12-2026, 19:00 y 21:10; no deciden H1/H2). Espera a que termine
 # la cola principal (scripts/run_entre_cuencas_todo.sh, "cola terminada" en
 # cola.out) para no coincidir en memoria ni en GPU, y despues, en serie:
-#   1. red B de Davos con 4241 teselas de entrenamiento (3 semillas):
-#      entrena y evalua (Izas val, Davos val, Izas 2025);
+#   1. red B de Izas sin solape y red B de Davos con 1074 teselas (3 semillas
+#      cada una; registro del 3-12-2026, 21:10):
+#      entrena y evalua (validacion de las dos cuencas, Izas 2025);
 #   2. importancia por grupos de canales de las 6 redes B (permutacion;
 #      validacion de Izas y de Davos);
 #   3. evaluaciones pendientes del peso de la ultima epoca (_last) de las
@@ -41,8 +42,8 @@ until grep -q "cola terminada" $OUT/logs/cola.out; do
 done
 echo "[$(date '+%F %T')] empieza (commit $COMMIT)"
 
-for s in 42 7 123; do
-  r=ec_davos_n4241_B_s$s
+for r in ec_izas_sinsolape_B_s42 ec_izas_sinsolape_B_s7 ec_izas_sinsolape_B_s123 \
+         ec_davos_n1074_B_s42 ec_davos_n1074_B_s7 ec_davos_n1074_B_s123; do
   if [ ! -f "$OUT/weights/${r}_last.pth" ]; then
     for intento in 1 2; do
       espera_memoria

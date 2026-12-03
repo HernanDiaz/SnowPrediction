@@ -71,8 +71,10 @@ case $r in
   ec_conj_s*)
     cm=configs/entre_cuencas/ec_izas_rel_s$s.yaml
     ev $W/$r.pth $IZ val "" $cm; ev $W/$r.pth $DV val "" $cm; ev $W/$r.pth $IZ test "" $cm ;;
-  # exploratorios (registro del 3-12-2026, 19:00; no deciden)
-  ec_davos_n4241_B_s*)
+  # exploratorios (registros del 3-12-2026, 19:00 y 21:10; no deciden)
+  ec_izas_sinsolape_B_s*)
+    ev $r $DV val; ev $r $IZ val; ev $r $IZ test ;;
+  ec_davos_n1074_B_s*)
     ev $r $IZ val; ev $r $DV val; ev $r $IZ test ;;
   importancia_ec_izas_B_s*|importancia_ec_davos_B_s*)
     m=${r#importancia_}

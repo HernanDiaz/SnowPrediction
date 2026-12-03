@@ -552,3 +552,40 @@ confirmación. Se ejecutan al terminar la cola principal
    permutando Sx queda igual (0,391).
 3. Además, en esa cola, las evaluaciones `_last` pendientes (registro del
    3-12-2026, 02:10).
+
+## Registro — 3-12-2026, 21:10: regla de teselas distinta entre cuencas (solape) — sensibilidad y cambio del análisis de tamaño
+
+Señalado por Hernán Díaz. **Diferencia de protocolo no declarada hasta
+ahora:** en el entrenamiento de Izas las teselas van con paso 128 (solape del
+50 %: 4241 teselas, de ellas 1074 en la rejilla de 256), y en Davos sin solape
+(12 396). Validación y test van sin solape en las dos cuencas, así que las
+métricas se calculan igual; la diferencia está solo en cómo se recorta el
+entrenamiento. Afecta a las redes B del paso 1 (y a las del paso 2).
+
+- **El veredicto registrado no cambia.** Deciden las redes B tal como se
+  registraron; cambiarlas después de ver el veredicto sería elegir a
+  posteriori. La diferencia se declara en el artículo.
+- **Sensibilidad (fijada ahora, antes de calcularla):** red B de Izas con la
+  regla de Davos, solo las 1074 teselas de entrenamiento de la rejilla de 256
+  (`scripts/entre_cuencas_izas_sinsolape.py`, `ec_izas_sinsolape_B_s{7,42,123}`;
+  cubren el 87 % de los píxeles × fecha del entrenamiento completo; el resto
+  solo lo alcanzan teselas desplazadas). Todo lo demás igual. Se evalúa en
+  la validación de Davos (transferencia), la de Izas e Izas 2025, se le
+  aplican los cálculos de H1 y H2 y se informa junto al registrado. En la
+  confirmación se evalúa también, una sola vez, como sensibilidad. Si
+  difiere del registrado se informan los dos; el veredicto es el registrado.
+- **El análisis de tamaño del registro de las 19:00 se sustituye antes de
+  ejecutarse** (no se llegó a entrenar): con solape en Izas, igualar el número
+  de teselas no iguala la información. Pasa a ser la red B de Davos con 1074
+  teselas sin solape (`scripts/entre_cuencas_davos_n1074.py`,
+  `ec_davos_n1074_B_s{7,42,123}`; mismo procedimiento: posiciones al azar,
+  semilla 0, todas sus fechas, recorte a 1074; 389 de 4439 posiciones).
+  Así `ec_davos_n1074_B` e `ec_izas_sinsolape_B` tienen la misma regla y el
+  mismo número de píxeles × fecha de entrenamiento (1074 × 256²), y la
+  comparación Davos → Izas frente a Izas → Davos queda simétrica en tamaño.
+  Lectura: si con 1074 teselas Davos → Izas sigue por encima del RF de Davos
+  (0,415) e Izas → Davos sigue por debajo del RF de Izas (0,503), la
+  asimetría no se explica por el tamaño.
+- La importancia por grupos de canales no cambia (redes B registradas).
+- Orden en `scripts/run_entre_cuencas_extra.sh`: Izas sin solape, Davos 1074,
+  importancia, evaluaciones `_last`. Coste estimado ~20 h.
