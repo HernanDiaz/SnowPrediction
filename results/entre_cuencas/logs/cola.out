@@ -1,0 +1,44 @@
+[2026-12-02 00:56:57] empieza ec_izas_B_s42 (commit 0b9ba6e)
+[2026-12-02 06:21:56] fin ec_izas_B_s42: estado 0, 324 min
+[2026-12-02 06:21:56] empieza ec_izas_B_s7 (commit 0b9ba6e)
+[2026-12-02 11:39:33] fin ec_izas_B_s7: estado 0, 317 min
+[2026-12-02 11:39:33] empieza ec_izas_B_s123 (commit 0b9ba6e)
+[2026-12-02 16:53:45] fin ec_izas_B_s123: estado 0, 314 min
+[2026-12-02 16:53:45] empieza ec_davos_B_s42 (commit 0b9ba6e)
+[2026-12-02 17:17:24] fin ec_davos_B_s42: estado 1, 23 min
+STOP: ec_davos_B_s42 fallo
+salta entrenamiento de ec_izas_B_s42 (ya entrenada)
+salta entrenamiento de ec_izas_B_s7 (ya entrenada)
+salta entrenamiento de ec_izas_B_s123 (ya entrenada)
+[2026-12-02 17:22:53] empieza ec_davos_B_s42 (commit 5d56773, intento 1, 20 GB libres)
+[2026-12-03 01:44:57] fin ec_davos_B_s42: estado 0, 502 min
+[2026-12-03 01:54:07] empieza ec_davos_B_s7 (commit 5d56773, intento 1, 20 GB libres)
+[2026-12-03 09:36:19] fin ec_davos_B_s7: estado 0, 462 min
+[2026-12-03 09:51:01] empieza ec_davos_B_s123 (commit 5d56773, intento 1, 21 GB libres)
+[2026-12-03 17:45:34] fin ec_davos_B_s123: estado 0, 474 min
+[2026-12-03 17:59:36] empieza ec_izas_esp_B_s42 (commit 5d56773, intento 1, 20 GB libres)
+[2026-12-03 22:50:36] fin ec_izas_esp_B_s42: estado 0, 291 min
+[2026-12-03 22:50:39] espera memoria: 15 GB libres < 18
+[2026-12-04 01:17:38] empieza ec_izas_esp_B_s7 (commit 5d56773, intento 1, 20 GB libres)
+[2026-12-04 05:18:24] fin ec_izas_esp_B_s7: estado 0, 240 min
+[2026-12-04 05:19:21] empieza ec_izas_esp_B_s123 (commit 5d56773, intento 1, 20 GB libres)
+[2026-12-04 09:19:07] fin ec_izas_esp_B_s123: estado 0, 239 min
+[2026-12-04 09:20:12] empieza ec_davos_esp_B_s42 (commit 5d56773, intento 1, 20 GB libres)
+[2026-12-04 14:00:18] fin ec_davos_esp_B_s42: estado 0, 280 min
+[2026-12-04 14:01:46] empieza ec_davos_esp_B_s7 (commit 5d56773, intento 1, 19 GB libres)
+[2026-12-04 18:37:50] fin ec_davos_esp_B_s7: estado 0, 276 min
+[2026-12-04 18:39:05] empieza ec_davos_esp_B_s123 (commit 5d56773, intento 1, 19 GB libres)
+[2026-12-04 19:36:52] PARADA MANUAL (Hernan necesita la GPU): ec_davos_esp_B_s123 interrumpida en la epoca ~10; se reentrena desde cero al reanudar
+[2026-12-04 22:27:50] REANUDA tras la parada manual (commit 2f403ed; codigo de entrenamiento sin cambios desde 5d56773)
+salta entrenamiento de ec_izas_B_s42 (ya entrenada)
+salta entrenamiento de ec_izas_B_s7 (ya entrenada)
+salta entrenamiento de ec_izas_B_s123 (ya entrenada)
+salta entrenamiento de ec_davos_B_s42 (ya entrenada)
+salta entrenamiento de ec_davos_B_s7 (ya entrenada)
+salta entrenamiento de ec_davos_B_s123 (ya entrenada)
+salta entrenamiento de ec_izas_esp_B_s42 (ya entrenada)
+salta entrenamiento de ec_izas_esp_B_s7 (ya entrenada)
+salta entrenamiento de ec_izas_esp_B_s123 (ya entrenada)
+salta entrenamiento de ec_davos_esp_B_s42 (ya entrenada)
+salta entrenamiento de ec_davos_esp_B_s7 (ya entrenada)
+[2026-12-04 22:40:18] empieza ec_davos_esp_B_s123 (commit 2f403ed, intento 1, 19 GB libres)

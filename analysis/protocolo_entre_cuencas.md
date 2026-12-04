@@ -607,3 +607,30 @@ Para comparar (no es la misma validación): la red B de Izas con partición
 temporal da 0,600 ± 0,004 en la validación temporal (2024). La partición
 espacial (ubicaciones nuevas, años vistos) es más fácil que la temporal, igual
 que en el estudio anterior de Izas. Siguen las redes espaciales de Davos.
+
+## Registro — 4-12-2026, 22:45: parada manual de la cola y sensibilidad a la época (`_last`) completa
+
+**Parada.** A las 19:36 se paró la cola a mano (Hernán necesitaba la GPU).
+`ec_davos_esp_B_s123` iba por la época ~10; su log se guarda como
+`logs/ec_davos_esp_B_s123_interrumpida.log` y se reentrena desde cero (misma
+semilla y configuración). Reanudada a las 22:27 (commit 2f403ed; el código
+de entrenamiento no ha cambiado desde 5d56773). Al reanudar, la cola hizo las
+evaluaciones `_last` pendientes de las redes B (previstas en la cola extra; la
+cola extra las saltará).
+
+**Sensibilidad a la época (registro del 3-12-2026, 02:10; no decide).**
+Correlación por tesela, validación; peso best-val frente a peso de la última
+época (50):
+
+| | best-val (7/42/123) | `_last` (7/42/123) | `_last` media ± sd |
+|---|---|---|---|
+| Davos → Izas (destino) | 0,450 / 0,473 / 0,473 | 0,447 / 0,443 / 0,455 | 0,448 ± 0,006 |
+| Davos propia | 0,687 (media) | 0,742 / 0,741 / 0,736 | 0,740 ± 0,003 |
+| Izas → Davos (destino) | 0,491 / 0,489 / 0,499 | 0,488 / 0,483 / 0,492 | 0,488 ± 0,004 |
+| Izas propia | 0,600 (media) | 0,619 / 0,620 / 0,635 | 0,625 ± 0,009 |
+
+Lectura: entrenar hasta el final mejora la cuenca propia y empeora un poco la
+transferencia (sobreajuste a la cuenca de origen). Con `_last` el criterio
+daría lo mismo: Davos → Izas 0,448 frente al RF 0,415 (supera en 3 semillas,
+diferencia 0,033 > 2·sd 0,012); Izas → Davos 0,488 frente al RF 0,503 (no).
+El veredicto registrado (best-val) no cambia.
