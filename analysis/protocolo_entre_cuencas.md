@@ -589,3 +589,21 @@ entrenamiento. Afecta a las redes B del paso 1 (y a las del paso 2).
 - La importancia por grupos de canales no cambia (redes B registradas).
 - Orden en `scripts/run_entre_cuencas_extra.sh`: Izas sin solape, Davos 1074,
   importancia, evaluaciones `_last`. Coste estimado ~20 h.
+
+## Registro — 4-12-2026, 09:30: resultados de la red B de Izas con partición espacial (H3, descriptivo)
+
+Bloque `ec_izas_esp_B_s{42,7,123}` terminado (entrenamiento 291/240/239 min;
+evaluación en la validación espacial de Izas, 632 teselas, sin fallos). No
+decide H1/H2; es la referencia de cuenca propia con partición espacial.
+
+| Semilla | r por tesela | SPAEF | R² nivel | MAE nivel (m) |
+|---|---|---|---|---|
+| 42 | 0,659 | 0,480 | 0,267 | 0,419 |
+| 7 | 0,638 | 0,494 | 0,264 | 0,422 |
+| 123 | 0,617 | 0,437 | 0,285 | 0,444 |
+| media ± sd | 0,638 ± 0,021 | 0,470 | 0,272 | 0,428 |
+
+Para comparar (no es la misma validación): la red B de Izas con partición
+temporal da 0,600 ± 0,004 en la validación temporal (2024). La partición
+espacial (ubicaciones nuevas, años vistos) es más fácil que la temporal, igual
+que en el estudio anterior de Izas. Siguen las redes espaciales de Davos.
