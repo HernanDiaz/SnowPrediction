@@ -66,15 +66,14 @@ transferencia depende de la escala.
    entrenamiento, papel de la topografía); límites (dos cuencas, pocas
    fechas en Davos, nivel en Izas sin referencia fiable); qué haría falta
    (más cuencas).
-   **Trabajo futuro: el mínimo para transferir.** Determinar qué es lo
-   mínimo que necesita la cuenca de origen para que la transferencia
-   funcione: número de vuelos, superficie o número de teselas, y
-   diversidad del terreno. El análisis n1074 (Davos reducido al tamaño de
-   Izas sin solape) es un primer punto; una curva de aprendizaje
-   (fracción de vuelos y de teselas de origen frente a la correlación en
-   destino) lo respondería. También qué resolución mínima conserva el
-   patrón transferible (1 m frente a 5 y 10 m). Queda fuera de este
-   artículo: no está en el protocolo y no se ejecuta ahora.
+   **Trabajo futuro: cuántas estaciones y dónde.** El uso práctico es
+   patrón transferido × nivel de estaciones; queda por determinar cuál es
+   el número mínimo de estaciones, y cómo deben estar repartidas (altitud,
+   orientación, abrigo), para fijar el nivel con un error aceptable. Se
+   menciona aquí solo como trabajo futuro: será un artículo aparte.
+   Otras líneas, solo en una frase: cuántos datos de origen hacen falta
+   (vuelos, teselas, diversidad del terreno; el análisis n1074 es un primer
+   punto) y más cuencas.
 6. **Conclusions.**
 7. **Data and code availability.** Código y configuraciones; datos de Izas
    según el acuerdo con el IPE-CSIC; datos de Davos según su licencia.
