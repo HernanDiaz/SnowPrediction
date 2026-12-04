@@ -11,13 +11,22 @@ la confirmación cambia el veredicto, el título y el mensaje cambian con ella
 **Revista:** Computers & Geosciences (alternativa: Environmental Modelling &
 Software).
 
-**Título provisional (si se confirma la asimetría):** *Learned snow depth
+**Título provisional (si se confirma la asimetría):** *Learned 1 m snow depth
 patterns transfer asymmetrically between the Alps and the Pyrenees: a
 pre-registered cross-basin test*.
 
+**Resolución de 1 m como rasgo propio.** Todo el experimento (entradas,
+predicción y evaluación) es a 1 m. Es poco habitual en transferencia entre
+cuencas (la mayoría de trabajos van a 5-100 m o más) y debe figurar en el
+título, el resumen, las contribuciones y la sección de datos. A 1 m el
+patrón incluye estructura de microrrelieve (ventisqueros, cornisas, canales)
+que desaparece a resoluciones más gruesas; por eso las métricas se dan
+también a 5 y 10 m (ya calculadas), para mostrar qué parte de la
+transferencia depende de la escala.
+
 ## Mensaje en tres frases
 
-1. Separar patrón (dónde hay más o menos nieve) y nivel (cuánta nieve hay)
+1. Con mapas de profundidad de nieve a 1 m, separar patrón (dónde hay más o menos nieve) y nivel (cuánta nieve hay)
    permite preguntar si lo que aprende una red en una cuenca sirve en otra
    donde nunca se ha volado.
 2. Con un contraste fijado de antemano, en las dos direcciones y frente a
@@ -30,7 +39,7 @@ pre-registered cross-basin test*.
 
 1. **Introduction.** Hueco: los mapas de HS a 1 m con redes se validan dentro
    de la cuenca; el caso útil es la cuenca sin vuelos. Pregunta, hipótesis
-   H1-H4, contribuciones (contraste prerregistrado bidireccional; separación
+   H1-H4, contribuciones (mapas a 1 m; contraste prerregistrado bidireccional; separación
    patrón/nivel; asimetría y su diagnóstico; uso práctico con estaciones).
 2. **Study sites and data.** Davos (10 fechas, 2017-26) e Izas (27 fechas,
    2021-26); 26 canales comunes (topo 1 m, Sx V1, topo 5 m, satélite v2);
@@ -57,6 +66,15 @@ pre-registered cross-basin test*.
    entrenamiento, papel de la topografía); límites (dos cuencas, pocas
    fechas en Davos, nivel en Izas sin referencia fiable); qué haría falta
    (más cuencas).
+   **Trabajo futuro: el mínimo para transferir.** Determinar qué es lo
+   mínimo que necesita la cuenca de origen para que la transferencia
+   funcione: número de vuelos, superficie o número de teselas, y
+   diversidad del terreno. El análisis n1074 (Davos reducido al tamaño de
+   Izas sin solape) es un primer punto; una curva de aprendizaje
+   (fracción de vuelos y de teselas de origen frente a la correlación en
+   destino) lo respondería. También qué resolución mínima conserva el
+   patrón transferible (1 m frente a 5 y 10 m). Queda fuera de este
+   artículo: no está en el protocolo y no se ejecuta ahora.
 6. **Conclusions.**
 7. **Data and code availability.** Código y configuraciones; datos de Izas
    según el acuerdo con el IPE-CSIC; datos de Davos según su licencia.
