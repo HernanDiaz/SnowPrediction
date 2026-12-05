@@ -52,13 +52,16 @@
 \title{Do deep learning models of 1\,m snow depth transfer between
 mountain ranges? A pre-registered test between the Alps and the Pyrenees}
 
-% \todo{authors, affiliations, corresponding author, ORCID}
-\author[inst1]{\todo{Author 1}\corref{cor1}}
-\author[inst2]{Jes\'us Revuelto}
-\cortext[cor1]{Corresponding author.}
-\affiliation[inst1]{organization={\todo{University / Department}},
-            country={Spain}}
-\affiliation[inst2]{organization={Pyrenean Institute of Ecology (IPE),
+% \todo{authors, order, corresponding author and ORCID are the authors'
+% decision. Placeholder modelled on the MAPunet paper (same group).}
+\author[label2]{\todo{authors from the Department of Computer Science,
+University of Oviedo}}
+\author[label3]{Jes\'us Revuelto}
+\author[label2]{Beatriz Remeseiro\corref{cor1}}
+\cortext[cor1]{Corresponding author. \todo{e-mail}}
+\affiliation[label2]{organization={Department of Computer Science,
+University of Oviedo}, country={Spain}}
+\affiliation[label3]{organization={Pyrenean Institute of Ecology (IPE),
 Spanish National Research Council (CSIC)},
             city={Zaragoza},
             country={Spain}}
@@ -70,12 +73,17 @@ Spanish National Research Council (CSIC)},
 \linenumbers
 
 \input{sections/01_introduction}
-\input{sections/02_related_work}
 \input{sections/03_data}
 \input{sections/04_methods}
+\input{sections/045_setup}
 \input{sections/05_results}
 \input{sections/06_analysis}
 \input{sections/07_conclusions}
+
+\section*{Acknowledgments}
+\todo{funding (grants), data providers: IPE--CSIC for the Izas surveys,
+WSL Institute for Snow and Avalanche Research SLF for the Davos snow depth
+maps and IMIS data, swisstopo for swissALTI3D.}
 
 \section*{Code and data availability}
 \todo{Repository and DOI of code, configurations and the pre-registration

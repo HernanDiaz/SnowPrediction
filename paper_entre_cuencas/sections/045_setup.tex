@@ -1,0 +1,131 @@
+\section{Experimental setup}
+\label{sec:setup}
+
+The experiments ran on one workstation with an AMD Ryzen 5 3400G
+processor, 32\,GB of RAM and an NVIDIA GeForce RTX 5060 Ti with 16\,GB,
+under Windows 10. The implementation uses Python 3.13.3, PyTorch 2.11.0
+(CUDA 12.8), scikit-learn 1.8.0 and NumPy 2.4.4. One 50-epoch training
+took about 5\,h in Izas and 8\,h in Davos.
+
+\subsection{Pre-registration and evaluation stages}
+\label{subsec:design}
+
+The protocol (hypotheses, models, metrics, decision rules and the data on
+which each is evaluated) was written and approved on 2 December 2026,
+before any model of one basin was evaluated on the other. Every later
+change was added as a dated entry before the affected results were seen;
+the full record is provided as supplementary material (Table~S1). The
+hypotheses are:
+\begin{itemize}
+  \item H1: a network trained only in basin A reproduces the HS pattern in
+  basin B better than an RF trained on the same data of A;
+  \item H2: it also does better than the best single input channel;
+  \item H3 (descriptive): how much is lost relative to a network trained in
+  basin B;
+  \item H4 (descriptive): whether training on both basins changes the
+  result in each.
+\end{itemize}
+Both directions are tested, \DtoI{} and \ItoD{}. The evaluation has two
+stages:
+\begin{itemize}
+  \item Development, on the validation data of the destination basin:
+  Izas 2024 for \DtoI{} and Davos 2022--2023 for \ItoD{}. These data had been used before
+  for model selection within each basin, so this stage is not independent.
+  \item Confirmation, run once with all models frozen, on data never
+  opened: the Davos test (2024--2026) for \ItoD{} and the Izas 2025--26
+  season for \DtoI{}. Izas 2025 was inspected in earlier work and is
+  reported only as descriptive.
+\end{itemize}
+
+\subsection{Hyperparameter configuration}
+\label{subsec:hyper}
+
+Table~\ref{tab:hyper} lists the training configuration. The architecture
+and optimiser settings come from a hyperparameter search carried out in
+Izas in earlier work and are used unchanged in both basins and for all
+networks, so that no setting is tuned on the destination. Training runs for
+50 epochs without early stopping and keeps the weights of the epoch with
+the lowest validation loss of the origin basin (best-val). Three seeds are
+trained per configuration. The RF settings are those of the best RF of the
+earlier Izas work and were fixed before training.
+
+\begin{table}[t]
+  \centering
+  \caption{Training configuration (identical in both basins and for all
+  networks) and Random Forest settings.}
+  \label{tab:hyper}
+  \small
+  \begin{tabular}{ll}
+    \toprule
+    Parameter & Value \\
+    \midrule
+    Encoder feature maps & 64, 128, 256, 512 \\
+    Normalisation & group normalisation, 8 groups \\
+    Dropout & 0.077 \\
+    Optimiser & AdamW \\
+    Learning rate / weight decay & $1.287\times10^{-4}$ / $1.239\times10^{-4}$ \\
+    Batch size / epochs & 8 / 50, no early stopping \\
+    Loss & masked mean squared error (Eq.~\ref{eq:loss}) \\
+    Gradient clipping & 1.0 \\
+    Data augmentation & none \\
+    Epoch selection & lowest validation loss of the origin basin \\
+    Seeds & 7, 42, 123 \\
+    \midrule
+    RF trees / maximum depth & 300 / 15 \\
+    RF features per split / minimum leaf & $\log_2$ / 1 \\
+    RF pixels per tile / seed & 150 / 42 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Performance metrics}
+\label{subsec:metrics}
+
+All metrics use the pixels of a tile that are valid and have observed HS
+above 0.01\,m, and only tiles with at least 100 such pixels.
+
+\paragraph{Main metric.} The mean per-tile Pearson correlation
+\begin{equation}
+  \rt = \frac{1}{T}\sum_{t=1}^{T}
+  \frac{\sum_{p}(M_p-\overline{M}_t)(\hat M_p-\overline{\hat M}_t)}
+  {\sqrt{\sum_{p}(M_p-\overline{M}_t)^2}\sqrt{\sum_{p}(\hat M_p-\overline{\hat M}_t)^2}},
+  \label{eq:rt}
+\end{equation}
+where $T$ is the number of tiles and the inner sums run over the pixels
+$p$ of tile $t$. It is invariant to the level and the scale of the
+prediction and measures only the pattern.
+
+\paragraph{Secondary metrics.}
+\begin{itemize}
+  \item \SPAEF{} per tile \citep{koch2018},
+  $\SPAEF = 1-\sqrt{(\rho-1)^2+(\alpha-1)^2+(\beta-1)^2}$, with $\rho$ the
+  Pearson correlation, $\alpha$ the ratio of the coefficients of variation
+  (predicted over observed) and $\beta$ the intersection of the histograms
+  (100 bins) of the z-scored maps; negative predictions are set to zero;
+  averaged over tiles.
+  \item $\rt$ after aggregating observed and predicted HS to 5 and 10\,m.
+  \item Level-corrected $R^2$ and mean absolute error (MAE, m): each date's
+  prediction is rescaled so that its mean equals the observed mean of that
+  date, $\tilde M = \hat M\,\overline{M}_d/\overline{\hat M}_d$, and
+  \begin{equation}
+    R^2 = 1-\frac{\sum_p (M_p-\tilde M_p)^2}{\sum_p (M_p-\overline{M}_d)^2},
+    \qquad
+    \mathrm{MAE} = \frac{1}{n}\sum_p |M_p-\tilde M_p| .
+  \end{equation}
+  $R^2$ is computed per date and averaged; MAE is computed over all pixels.
+  \item In Izas, $\rt$ on the area common to all 27 surveys, because the
+  surveyed area changes between dates.
+\end{itemize}
+All metrics are reported per seed and as mean and standard deviation over
+seeds ($n-1$).
+
+\subsection{Decision rules}
+\label{subsec:rules}
+
+For each direction, on the destination data, H1 holds if $\rt$ of the
+network exceeds that of the RF for all three seeds and the difference
+between the seed mean and the RF exceeds twice the seed standard
+deviation. H2 holds with the same rule against the best single channel.
+H3 and H4 are reported without a criterion. Transfer is declared only if
+H1 holds in both directions; if it holds in one, the result is reported as
+such. Only the network with best-val weights decides.
