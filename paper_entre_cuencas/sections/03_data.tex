@@ -186,8 +186,12 @@ the constants of the origin basin is a sensitivity analysis
 \label{subsec:splits}
 
 Maps and inputs are cut into $256\times256$\,m tiles; pixels without HS are
-excluded from the loss and from all metrics. Splits are temporal in both
-basins (Table~\ref{tab:data}). Validation and test tiles do not overlap in
+excluded from the loss and from all metrics. Two kinds of split are used.
+The temporal split (Table~\ref{tab:data}) covers the whole surveyed area
+and separates seasons: all networks that are transferred, and all
+cross-basin results, use it. The spatial split, described at the end of
+this subsection, is used only to train the within-basin reference
+networks of H3. Validation and test tiles do not overlap in
 either basin. Izas training tiles overlap by 50\,\% (stride 128\,px) as in
 the original Izas dataset, while Davos training tiles do not overlap. This
 difference was declared during development and is examined with a
