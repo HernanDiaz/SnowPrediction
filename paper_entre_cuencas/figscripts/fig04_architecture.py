@@ -21,6 +21,8 @@ Output: paper_entre_cuencas/figures/fig04_architecture.pdf (+ .png)
 """
 
 from pathlib import Path
+import matplotlib
+matplotlib.rcParams["pdf.fonttype"] = 42
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, Rectangle
 
