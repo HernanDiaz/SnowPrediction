@@ -29,8 +29,7 @@ is not inferable from terrain; the transfer test concerns the pattern
 The network is a ResUNet++ \citep{jha2019}, a U-Net \citep{ronneberger2015}
 with residual blocks \citep{zhang2018}, squeeze-and-excitation channel
 attention, atrous spatial pyramid pooling and attention gates in the
-decoder. The encoder has four levels with 64, 128, 256 and 512 feature
-maps. Following MAPunet \citep{betato2025mapunet}, the input layer takes
+decoder (Fig.~\ref{fig:arch}). Following MAPunet \citep{betato2025mapunet}, the input layer takes
 the $N$ channels, the output layer has one channel and no activation, so
 that it returns HS in metres, and the loss is a mean squared error
 restricted to valid pixels:
@@ -41,7 +40,41 @@ restricted to valid pixels:
 \end{equation}
 Group normalisation \citep{wu2018} replaces batch normalisation, so that
 predictions do not depend on batch statistics at inference time.
-\todo{architecture figure, box by box.}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig04_architecture.pdf}
+  \caption{ResUNet++ architecture. Each box gives the block, its number of
+  feature maps and its output size; AG, attention gate.}
+  \label{fig:arch}
+\end{figure}
+
+Figure~\ref{fig:arch} shows the network block by block. The input is a
+$256\times256$ tile with the 26 channels of Section~\ref{subsec:channels}.
+\begin{itemize}
+  \item \textit{Encoder (Enc 1--3).} Each level is a residual block: two
+  $3\times3$ convolutions, each followed by group normalisation (8 groups),
+  with a ReLU between them; a squeeze-and-excitation module that rescales
+  each feature map by a weight learned from its global average (reduction
+  factor 4); and a shortcut that adds the block input, projected by a
+  $1\times1$ convolution when the number of feature maps changes, before a
+  final ReLU. The levels have 64, 128 and 256 feature maps
+  at 256, 128 and 64 pixels, and a $2\times2$ max pooling halves the size
+  after each one.
+  \item \textit{Bottleneck (ASPP).} At $32\times32$ pixels, a residual
+  block raises the feature maps to 512; atrous spatial pyramid pooling
+  applies $3\times3$ convolutions with dilation rates 1, 6, 12 and 18 and a
+  global-average branch in parallel and fuses them with a $1\times1$
+  convolution; a second residual block follows. The dilations widen the
+  context of each pixel to the whole tile.
+  \item \textit{Decoder (Dec 3--1).} Each level upsamples the previous
+  output by 2 (bilinear), weights the encoder features of the same size
+  with an attention gate driven by the decoder features, concatenates both
+  and applies a residual block with spatial dropout (0.077). The levels
+  have 256, 128 and 64 feature maps.
+  \item \textit{Output.} A $1\times1$ convolution without activation maps
+  the 64 feature maps to one channel, the predicted HS in metres at 1\,m.
+\end{itemize}
 
 \subsection{Baselines}
 \label{subsec:baselines}
