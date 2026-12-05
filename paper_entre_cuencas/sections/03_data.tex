@@ -16,7 +16,13 @@
 
 The two basins lie about 930\,km apart, in the eastern Swiss Alps and in
 the Central Pyrenees (Fig.~\ref{fig:sites}a); they differ in size,
-elevation and surveying technique (Fig.~\ref{fig:sites}b, c).
+elevation and surveying technique (Fig.~\ref{fig:sites}b, c). In both,
+repeated HS maps measured by airborne surveys are the ground truth: the
+networks are trained to predict, from the input channels of
+Section~\ref{subsec:channels}, the HS map of a survey date at 1\,m, and
+every metric compares the predicted map with the measured one. The maps
+are never used as inputs.
+
 \paragraph{Davos} The Davos region (eastern Swiss Alps) has annual snow
 depth maps produced by the WSL Institute for Snow and Avalanche Research
 (SLF) from aerial photogrammetry near the peak of winter
