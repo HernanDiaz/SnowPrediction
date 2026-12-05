@@ -44,8 +44,12 @@ predictions do not depend on batch statistics at inference time.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{fig04_architecture.pdf}
-  \caption{ResUNet++ architecture. Each box gives the block, its number of
-  feature maps and its output size; AG, attention gate.}
+  \caption{ResUNet++ architecture. (a) Blocks with their number of feature
+  maps and output size; (b) residual block with squeeze-and-excitation;
+  (c) atrous spatial pyramid pooling; (d) attention gate. GN, group
+  normalisation; SE, squeeze-and-excitation; GAP, global average pooling;
+  FC, fully connected layer; AG, attention gate; $\uparrow$, bilinear
+  upsampling; $r$, dilation rate.}
   \label{fig:arch}
 \end{figure}
 
