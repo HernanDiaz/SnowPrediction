@@ -67,40 +67,6 @@ to May 2025 at several dates per season (Table~\ref{tab:data}); the
   \end{tabular}
 \end{table}
 
-\subsection{Data sources}
-\label{subsec:sources}
-
-Table~\ref{tab:sources} lists the origin of every dataset. All Davos inputs
-and targets are open: the SLF snow depth maps are published on EnviDat
-under the Open Database Licence \citep{slf_envidat}, the swissALTI3D
-elevation model by swisstopo \citep{swissalti3d}, the IMIS station series
-by SLF \citep{imis}, and Sentinel-2 Level-2A reflectances are read from the
-Microsoft Planetary Computer \citep{planetarycomputer}. The Izas snow depth
-maps and elevation model belong to IPE--CSIC \todo{availability: on request
-/ repository}; the origin of the Izas snow-cover images is given in
-Section~\ref{subsec:channels}.
-
-\begin{table}[t]
-  \centering
-  \caption{Data sources.}
-  \label{tab:sources}
-  \footnotesize
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{p{0.21\linewidth}p{0.10\linewidth}p{0.23\linewidth}p{0.36\linewidth}}
-    \toprule
-    Dataset & Basin & Resolution & Provider and access \\
-    \midrule
-    Snow depth maps & Davos & 0.5\,m, 2017--2026 & SLF, EnviDat, doi:10.16904/envidat.418 \citep{slf_envidat} \\
-    Elevation model & Davos & 0.5\,m & swisstopo swissALTI3D \citep{swissalti3d} \\
-    Station HS & Davos & daily & SLF IMIS network \citep{imis} \\
-    Sentinel-2 L2A & Davos & 10--20\,m & Copernicus, via Microsoft Planetary Computer \citep{planetarycomputer} \\
-    Snow depth maps & Izas & 1\,m, 2021--2026 & IPE--CSIC \todo{reference} \\
-    Elevation model & Izas & 1\,m & IPE--CSIC \todo{reference} \\
-    Snow cover & Izas & 10\,m & \todo{product and reference} \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
 \subsection{Input channels}
 \label{subsec:channels}
 
@@ -231,3 +197,37 @@ For the within-basin references (H3), each basin also has a spatial split
 in which validation areas are never seen in training: contiguous bands with
 a buffer in Izas (632 validation tiles) and strips in Davos (963 validation
 tiles). \todo{band/strip geometry and figure.}
+
+\subsection{Data sources}
+\label{subsec:sources}
+
+Table~\ref{tab:sources} lists the origin of every dataset. All Davos inputs
+and targets are open: the SLF snow depth maps are published on EnviDat
+under the Open Database Licence \citep{slf_envidat}, the swissALTI3D
+elevation model by swisstopo \citep{swissalti3d}, the IMIS station series
+by SLF \citep{imis}, and Sentinel-2 Level-2A reflectances are read from the
+Microsoft Planetary Computer \citep{planetarycomputer}. The Izas snow depth
+maps and elevation model belong to IPE--CSIC \todo{availability: on request
+/ repository}; the origin of the Izas snow-cover images is given in
+Section~\ref{subsec:channels}.
+
+\begin{table}[t]
+  \centering
+  \caption{Data sources.}
+  \label{tab:sources}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{p{0.21\linewidth}p{0.10\linewidth}p{0.23\linewidth}p{0.36\linewidth}}
+    \toprule
+    Dataset & Basin & Resolution & Provider and access \\
+    \midrule
+    Snow depth maps & Davos & 0.5\,m, 2017--2026 & SLF, EnviDat, doi:10.16904/envidat.418 \citep{slf_envidat} \\
+    Elevation model & Davos & 0.5\,m & swisstopo swissALTI3D \citep{swissalti3d} \\
+    Station HS & Davos & daily & SLF IMIS network \citep{imis} \\
+    Sentinel-2 L2A & Davos & 10--20\,m & Copernicus, via Microsoft Planetary Computer \citep{planetarycomputer} \\
+    Snow depth maps & Izas & 1\,m, 2021--2026 & IPE--CSIC \todo{reference} \\
+    Elevation model & Izas & 1\,m & IPE--CSIC \todo{reference} \\
+    Snow cover & Izas & 10\,m & \todo{product and reference} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
