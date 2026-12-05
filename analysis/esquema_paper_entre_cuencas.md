@@ -13,8 +13,9 @@ Software).
 
 **Título provisional (5-12-2026; con «deep learning» por ser de
 informática y sin forma de pregunta, a petición del usuario):**
-*Cross-basin transfer of deep learning models for 1 m snow depth mapping: a
-pre-registered test between the Alps and the Pyrenees*. Es enunciativo pero
+*Deep learning snow depth mapping at 1 m: transferring learned patterns
+between the Alps and the Pyrenees* (elegido por el usuario combinando dos
+propuestas). Es enunciativo pero
 neutro respecto al resultado, así que vale para cualquier escenario de la
 confirmación. Si se confirma la asimetría, alternativa afirmativa:
 *Deep learning models of 1 m snow depth transfer asymmetrically between the
