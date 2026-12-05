@@ -1,6 +1,12 @@
 """Figure 4 (full-page version) - ResUNet++ layer by layer, in the style of
 the full architecture figure of the DocVerify paper (one row per operation).
 
+Four columns so that every font is >= 8 pt at the printed width (5.4 in):
+  columns 1-3: encoder level k above decoder level k (vertical skips);
+  column 4:    bottleneck on top, legend below;
+  top band:    input above Enc 1, encoder title beside it;
+  bottom band: output head below Dec 1, output map beside it, decoder title.
+
 Layers from models/resunet.py with features [64,128,256,512], 26 input
 channels, GroupNorm (8 groups), SE reduction 4 (hidden max(C/4,4)),
 ASPP rates 1/6/12/18 + global-average branch, attention gates with
@@ -28,11 +34,13 @@ C_HEAD, T_HEAD = "#FADBD8", "#E8C5C5"
 C_POOL, C_IO, C_ATT = "#EAECEE", "#F2F3F4", "#FEF5E7"
 C_EDGE, C_SKIP, C_DIM = "#2C3E50", "#7F8C8D", "#555555"
 
-W = 1.02          # block width (in)
-RH = 0.172        # row height (in)
-TH = 0.19         # title bar height (in)
-FS_T, FS_R, FS_D, FS_H = 7.0, 6.6, 5.8, 8.0
-X = [0.02 + i * (W + 0.07) for i in range(5)]   # block left edges
+FIGW = 5.4
+G = 0.08                         # gap between columns (in)
+W = (FIGW - 3 * G) / 4           # block width (in)
+RH = 0.19                        # row height (in)
+TH = 0.21                        # title bar height (in)
+FS_T, FS_R, FS_H = 8.5, 8.0, 9.0  # all text >= 8 pt
+X = [i * (W + G) for i in range(4)]
 
 
 def stack(ax, x, ytop, title, rows, fill, tfill):
@@ -50,10 +58,16 @@ def stack(ax, x, ytop, title, rows, fill, tfill):
     return y
 
 
-def arrow(ax, p, q, color=C_EDGE, ls="-", lw=0.7):
+def iobox(ax, x, ytop, h, text):
+    ax.add_patch(Rectangle((x, ytop - h), W, h, fc=C_IO, ec=C_EDGE, lw=0.5, zorder=2))
+    ax.text(x + W / 2, ytop - h / 2, text, ha="center", va="center",
+            fontsize=FS_T, fontweight="bold", zorder=3)
+
+
+def arrow(ax, p, q, color=C_EDGE, ls="-", lw=0.8):
     ax.annotate("", xy=q, xytext=p, zorder=1,
                 arrowprops=dict(arrowstyle="-|>", color=color, lw=lw, linestyle=ls,
-                                shrinkA=0, shrinkB=0, mutation_scale=6))
+                                shrinkA=0, shrinkB=0, mutation_scale=7))
 
 
 def res_rows(c, cin):
@@ -66,105 +80,97 @@ def res_rows(c, cin):
 
 
 def main():
-    fig = plt.figure(figsize=(5.4, 5.0))
+    fig = plt.figure(figsize=(FIGW, 7.0))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.axis("off")
 
-    top = 4.78
-    ax.text(2.0, top + 0.12, "ENCODER (residual blocks with squeeze-and-excitation)",
-            ha="center", fontsize=FS_H, fontweight="bold", color="#1F4E79")
+    # ---- top band: input + encoder title --------------------------------
+    y0 = 7.0
+    hin = 0.40
+    iobox(ax, X[0], y0, hin, "Input: 256$^2$$\\times$26")
+    ax.text((X[1] + X[3] + W) / 2, y0 - hin / 2,
+            "ENCODER (residual blocks with squeeze-and-excitation)",
+            ha="center", va="center", fontsize=FS_H, fontweight="bold", color="#1F4E79")
+    top = y0 - hin - 0.16
+    arrow(ax, (X[0] + W / 2, y0 - hin), (X[0] + W / 2, top))
 
-    # input
-    ax.add_patch(Rectangle((X[0], top - 0.42), W, 0.34, fc=C_IO, ec=C_EDGE, lw=0.5))
-    ax.text(X[0] + W / 2, top - 0.25, "Input\n256$^2$ $\\times$ 26 channels",
-            ha="center", va="center", fontsize=FS_T, fontweight="bold")
-
-    # encoder
+    # ---- encoder (columns 1-3) and bottleneck (column 4) -----------------
     enc = [(64, 26, "256$^2$"), (128, 64, "128$^2$"), (256, 128, "64$^2$")]
     ebot = []
     for i, (c, cin, s) in enumerate(enc):
         rows = res_rows(c, cin) + [("MaxPool 2$\\times$2", C_POOL)]
-        ebot.append(stack(ax, X[i + 1], top, f"Encoder {i + 1}: {s}$\\times${c}",
+        ebot.append(stack(ax, X[i], top, f"Encoder {i + 1}: {s}$\\times${c}",
                           rows, C_ENC, T_ENC))
-    ymid = top - TH - 0.5 * RH
-    arrow(ax, (X[0] + W, top - 0.25), (X[1], top - 0.25))
-    for i in range(1, 4):
-        arrow(ax, (X[i] + W, ymid), (X[i + 1], ymid))
-
-    # bottleneck
     bn = ([("ResBlock+SE 512", None)] +
           [(f"ASPP: Conv 3$\\times$3, r={r}", None) for r in (1, 6, 12, 18)] +
           [("ASPP: GAP, 1$\\times$1, $\\uparrow$", None), ("Concat (2560 ch)", None),
            ("Conv 1$\\times$1, GN, ReLU", None), ("ResBlock+SE 512", None)])
-    bbot = stack(ax, X[4], top, "Bottleneck: 32$^2$$\\times$512", bn, C_BN, T_BN)
+    bbot = stack(ax, X[3], top, "Bottleneck: 32$^2$$\\times$512", bn, C_BN, T_BN)
+    ymid = top - TH - 0.5 * RH
+    for i in range(3):                                    # pooled output -> next level
+        arrow(ax, (X[i] + W, ymid), (X[i + 1], ymid))
 
-    # decoder
-    dtop = min(ebot + [bbot]) - 0.30
-    dec = [(3, 256, 512, "64$^2$", "e3"), (2, 128, 256, "128$^2$", "e2"),
-           (1, 64, 128, "256$^2$", "e1")]
+    # ---- decoder (columns 1-3) -------------------------------------------
+    dtop = min(ebot + [bbot]) - 0.34
     dbot = {}
-    for k, c, cg, s, e in dec:
-        col = k                      # Dec3 under Enc3, ...
+    for k, c, cg, e in ((3, 256, 512, "e3"), (2, 128, 256, "e2"), (1, 64, 128, "e1")):
+        s = {3: "64$^2$", 2: "128$^2$", 1: "256$^2$"}[k]
         rows = ([("Upsample $\\times$2 (bilinear)", C_POOL),
                  (f"AG: 1$\\times$1 on $g$, $x$ ({c // 2})", C_ATT),
                  ("AG: ReLU, 1$\\times$1, sigmoid", C_ATT),
                  (f"AG: {e} $\\times$ $\\alpha$", C_ATT),
                  (f"Concat ({cg + c} ch)", None)] +
                 res_rows(c, cg + c) + [("Dropout2d 0.077", None)])
-        dbot[k] = stack(ax, X[col], dtop, f"Decoder {k}: {s}$\\times${c}", rows,
+        dbot[k] = stack(ax, X[k - 1], dtop, f"Decoder {k}: {s}$\\times${c}", rows,
                         C_DEC, T_DEC)
-    # output head
-    ob = stack(ax, X[0], dtop, "Output head", [("Conv2D 1 (1$\\times$1)", None),
-                                               ("linear (no activation)", None)],
-               C_HEAD, T_HEAD)
-    ax.add_patch(Rectangle((X[0], ob - 0.42), W, 0.32, fc=C_IO, ec=C_EDGE, lw=0.5))
-    ax.text(X[0] + W / 2, ob - 0.26, "HS 256$^2$ (m)", ha="center", va="center",
-            fontsize=FS_T, fontweight="bold")
-    arrow(ax, (X[0] + W / 2, ob), (X[0] + W / 2, ob - 0.10))
-
+        xs = X[k - 1] + W / 2
+        arrow(ax, (xs, ebot[k - 1]), (xs, dtop), color=C_SKIP, ls="--")
+        ax.text(xs + 0.04, (ebot[k - 1] + dtop) / 2, f"skip {e}", ha="left",
+                va="center", fontsize=FS_R, color=C_DIM)
     yd = dtop - TH - 0.5 * RH
-    # bottleneck -> decoder 3
-    xb = X[4] + W / 2
-    ax.plot([xb, xb], [bbot, yd], color=C_EDGE, lw=0.7)
-    arrow(ax, (xb, yd), (X[3] + W, yd))
-    for k in (3, 2):
-        arrow(ax, (X[k], yd), (X[k - 1] + W, yd))
+    xb = X[3] + W / 2
+    ax.plot([xb, xb], [bbot, yd], color=C_EDGE, lw=0.8, zorder=1)
+    arrow(ax, (xb, yd), (X[2] + W, yd))
+    arrow(ax, (X[2], yd), (X[1] + W, yd))
     arrow(ax, (X[1], yd), (X[0] + W, yd))
-    # skip connections
-    for i, e in zip(range(1, 4), ["e1", "e2", "e3"]):
-        xs = X[i] + W / 2
-        arrow(ax, (xs, ebot[i - 1]), (xs, dtop), color=C_SKIP, ls="--")
-        ax.text(xs + 0.03, (ebot[i - 1] + dtop) / 2, f"skip {e}", ha="left",
-                va="center", fontsize=FS_D, color=C_DIM)
 
-    dmin = min(dbot.values())
-    ax.text((X[1] + X[3] + W) / 2, dmin - 0.10,
-            "DECODER (bilinear upsampling, attention gates, residual blocks)",
-            ha="center", va="top", fontsize=FS_H, fontweight="bold", color="#7E5109")
-    ybot = dmin - 0.34
-
-    # legend
-    lx, ly = X[4], dtop - 0.55
-    ax.add_patch(Rectangle((lx, ly - 0.95), W, 1.07, fc="white", ec=C_EDGE, lw=0.5))
-    ax.text(lx + W / 2, ly - 0.0, "Legend", ha="center", va="center",
-            fontsize=FS_T, fontweight="bold")
+    # ---- legend (column 4, beside the decoder) ---------------------------
     items = [(C_ENC, "Encoder"), (C_DEC, "Decoder"), (C_BN, "Bottleneck / ASPP"),
              (C_HEAD, "Output head"), (C_ATT, "SE / attention gate"),
              (C_POOL, "Pool / upsample"), ("skip", "Skip connection")]
+    lh = 0.30 + 0.205 * len(items)
+    ltop = yd - 0.30
+    ax.add_patch(Rectangle((X[3], ltop - lh), W, lh, fc="white", ec=C_EDGE, lw=0.5))
+    ax.text(X[3] + W / 2, ltop - 0.16, "Legend", ha="center", va="center",
+            fontsize=FS_T, fontweight="bold")
     for j, (c, t) in enumerate(items):
-        yy = ly - 0.15 - j * 0.115
+        yy = ltop - 0.38 - j * 0.205
         if c == "skip":
-            ax.plot([lx + 0.05, lx + 0.15], [yy, yy], color=C_SKIP, ls="--", lw=0.8)
+            ax.plot([X[3] + 0.07, X[3] + 0.21], [yy, yy], color=C_SKIP, ls="--", lw=0.9)
         else:
-            ax.add_patch(Rectangle((lx + 0.05, yy - 0.025), 0.10, 0.05, fc=c,
+            ax.add_patch(Rectangle((X[3] + 0.07, yy - 0.045), 0.14, 0.09, fc=c,
                                    ec="#888888", lw=0.4))
-        ax.text(lx + 0.19, yy, t, va="center", fontsize=FS_D)
+        ax.text(X[3] + 0.27, yy, t, va="center", fontsize=FS_R)
 
-    ax.set_xlim(0, 5.4); ax.set_ylim(ybot, 5.0)
-    fig.set_size_inches(5.4, 5.0 - ybot)
-    fig.savefig(OUT / "fig04_architecture_full.pdf", bbox_inches="tight", pad_inches=0.02)
-    fig.savefig(OUT / "fig04_architecture_full.png", dpi=220, bbox_inches="tight", pad_inches=0.02)
-    print("saved", OUT / "fig04_architecture_full.pdf")
+    # ---- bottom band: output head, output map, decoder title -------------
+    obt = dbot[1] - 0.16
+    arrow(ax, (X[0] + W / 2, dbot[1]), (X[0] + W / 2, obt))
+    ob = stack(ax, X[0], obt, "Output head", [("Conv2D 1 (1$\\times$1)", None),
+                                              ("linear (no activation)", None)],
+               C_HEAD, T_HEAD)
+    iobox(ax, X[1], obt, obt - ob, "HS: 256$^2$$\\times$1 (m)")
+    arrow(ax, (X[0] + W, (obt + ob) / 2), (X[1], (obt + ob) / 2))
+    ax.text((X[2] + X[3] + W) / 2, (obt + ob) / 2,
+            "DECODER (bilinear upsampling,\nattention gates, residual blocks)",
+            ha="center", va="center", fontsize=FS_H, fontweight="bold", color="#7E5109")
+
+    ybot = ob
+    ax.set_xlim(0, FIGW); ax.set_ylim(ybot, y0)
+    fig.set_size_inches(FIGW, y0 - ybot)
+    fig.savefig(OUT / "fig04_architecture_full.pdf", bbox_inches="tight", pad_inches=0.01)
+    fig.savefig(OUT / "fig04_architecture_full.png", dpi=220, bbox_inches="tight",
+                pad_inches=0.01)
+    print("saved", OUT / "fig04_architecture_full.pdf", "height", round(y0 - ybot, 2), "in")
 
 
 if __name__ == "__main__":
