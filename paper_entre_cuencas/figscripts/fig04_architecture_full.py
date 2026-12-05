@@ -31,10 +31,10 @@ C_DEC, T_DEC = "#FDEBD0", "#F0C9A0"
 C_BN, T_BN = "#D5F5E3", "#C9E8C5"
 C_HEAD, T_HEAD = "#FADBD8", "#E8C5C5"
 C_POOL, C_IO, C_ATT = "#EAECEE", "#F2F3F4", "#FEF5E7"
-C_EDGE, C_SKIP, C_DIM = "#2C3E50", "#7F8C8D", "#555555"
+C_EDGE, C_SKIP, C_DIM = "#2C3E50", "#5D6D7E", "#444444"
 
 FIGW = 5.4
-G = 0.08                         # gap between columns (in)
+G = 0.17                         # gap between columns (in)
 W = (FIGW - 3 * G) / 4           # block width (in)
 RH = 0.19                        # row height (in)
 TH = 0.21                        # title bar height (in)
@@ -63,10 +63,10 @@ def iobox(ax, x, ytop, h, text):
             fontsize=FS_T, fontweight="bold", zorder=3)
 
 
-def arrow(ax, p, q, color=C_EDGE, ls="-", lw=0.8):
+def arrow(ax, p, q, color=C_EDGE, ls="-", lw=1.1):
     ax.annotate("", xy=q, xytext=p, zorder=1,
                 arrowprops=dict(arrowstyle="-|>", color=color, lw=lw, linestyle=ls,
-                                shrinkA=0, shrinkB=0, mutation_scale=7))
+                                shrinkA=0, shrinkB=0, mutation_scale=10))
 
 
 def res_rows(c, cin):
@@ -109,7 +109,7 @@ def main():
     arrow(ax, (X[2] + W, ym), (X[3], ym))
 
     # ---- decoder, one column to the right (Dec k under Enc k+1) ----------
-    dtop = min(ebot[1], ebot[2], bbot) - 0.30
+    dtop = min(ebot[1], ebot[2], bbot) - 0.36
     dbot = {}
     for k, c, cg, e in ((3, 256, 512, "e3"), (2, 128, 256, "e2"), (1, 64, 128, "e1")):
         s = {3: "64$^2$", 2: "128$^2$", 1: "256$^2$"}[k]
@@ -122,15 +122,19 @@ def main():
         dbot[k] = stack(ax, X[k], dtop, f"Decoder {k}: {s}$\\times${c}", rows,
                         C_DEC, T_DEC)
     # skip connections Enc k -> Dec k (one column to the right)
-    yg = dtop + 0.15                               # middle of the gap
+    yg = dtop + 0.13                               # lower part of the gap
     for k in (2, 3):
         xa = X[k - 1] + W / 2
         xb = X[k] + 0.28 * W
-        ax.plot([xa, xa, xb], [ebot[k - 1], yg, yg], color=C_SKIP, ls="--", lw=0.8,
+        ax.plot([xa, xa, xb], [ebot[k - 1], yg, yg], color=C_SKIP, ls="--", lw=1.0,
                 zorder=1)
-        arrow(ax, (xb, yg), (xb, dtop), color=C_SKIP, ls="--")
+        arrow(ax, (xb, yg), (xb, dtop), color=C_SKIP, ls="--", lw=1.0)
+        ax.text((xa + xb) / 2 + 0.05, yg + 0.025, f"skip e{k}", ha="center", va="bottom",
+                fontsize=FS_R, color=C_DIM)
     ys1 = ebot[0] + 0.5 * RH                       # Enc 1 sits beside Dec 1
-    arrow(ax, (X[0] + W, ys1), (X[1], ys1), color=C_SKIP, ls="--")
+    arrow(ax, (X[0] + W, ys1), (X[1], ys1), color=C_SKIP, ls="--", lw=1.0)
+    ax.text(X[0] + W - 0.03, ebot[0] - 0.10, "skip e1", ha="right",
+            va="center", fontsize=FS_R, color=C_DIM)
     # bottleneck -> Decoder 3 (same column)
     xbn = X[3] + 0.72 * W
     arrow(ax, (xbn, bbot), (xbn, dtop))
@@ -139,7 +143,7 @@ def main():
     arrow(ax, (X[2], yd), (X[1] + W, yd))
 
     # ---- column 1 bottom: output head, output map, legend ----------------
-    oht = ebot[0] - 0.20
+    oht = ebot[0] - 0.22
     ob = stack(ax, X[0], oht, "Output head", [("Conv2D 1 (1$\\times$1)", None),
                                               ("linear (no activation)", None)],
                C_HEAD, T_HEAD)
