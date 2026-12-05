@@ -29,10 +29,16 @@ is not inferable from terrain; the transfer test concerns the pattern
 The network is a ResUNet++ \citep{jha2019}, a U-Net \citep{ronneberger2015}
 with residual blocks \citep{zhang2018}, squeeze-and-excitation channel
 attention, atrous spatial pyramid pooling and attention gates in the
-decoder (Fig.~\ref{fig:arch}). Following MAPunet \citep{betato2025mapunet}, the input layer takes
-the $N$ channels, the output layer has one channel and no activation, so
-that it returns HS in metres, and the loss is a mean squared error
-restricted to valid pixels:
+decoder (Fig.~\ref{fig:arch}). ResUNet++ was designed for image
+segmentation, with three-band images as input and a class probability per
+pixel as output. Following MAPunet \citep{betato2025mapunet}, three
+changes adapt it to snow depth regression: the input layer takes the $N$
+channels of Section~\ref{subsec:channels} instead of colour bands; the
+output layer has one channel and no activation, so that it returns a
+continuous HS in metres rather than a bounded probability; and the loss
+is a mean squared error restricted to the valid pixels $\Omega$ of each
+tile, because the surveys leave areas without data that must not be
+fitted as zero snow:
 \begin{equation}
   \mathcal{L} = \frac{1}{|\Omega|}\sum_{(i,j)\in\Omega}
   \left(\hat{M}_{ij} - M_{ij}\right)^2 .
