@@ -11,11 +11,12 @@ la confirmación cambia el veredicto, el título y el mensaje cambian con ella
 **Revista:** Computers & Geosciences (alternativa: Environmental Modelling &
 Software).
 
-**Título provisional (4-12-2026, con «deep learning» por ser de
-informática):** *Do deep learning models of 1 m snow depth transfer between
-mountain ranges? A pre-registered test between the Alps and the Pyrenees*.
-Es neutro respecto al resultado, así que vale para cualquier escenario de
-la confirmación. Si se confirma la asimetría, alternativa afirmativa:
+**Título provisional (5-12-2026; con «deep learning» por ser de
+informática y sin forma de pregunta, a petición del usuario):**
+*Cross-basin transfer of deep learning models for 1 m snow depth mapping: a
+pre-registered test between the Alps and the Pyrenees*. Es enunciativo pero
+neutro respecto al resultado, así que vale para cualquier escenario de la
+confirmación. Si se confirma la asimetría, alternativa afirmativa:
 *Deep learning models of 1 m snow depth transfer asymmetrically between the
 Alps and the Pyrenees: a pre-registered test*.
 
