@@ -43,7 +43,11 @@ convolutional networks of the U-Net family
 pixel from a multi-channel stack. Daudt et al.~\citep{daudt2023} estimated
 HS over Switzerland at 10\,m with a convolutional network built on
 convolutional gated recurrent units (ConvGRU), which carries information
-from previous days into each prediction, and
+from previous days into each prediction. Brencher et al.~\citep{brencher2026}
+trained a U-Net on 233 airborne LiDAR HS products of the western United
+States to predict HS at 50\,m from Sentinel-1, Sentinel-2, a digital
+elevation model and a snow model, testing on 6.4\,km subsets interleaved
+with the training subsets of the same regions.
 Wulf et al.~\citep{wulf2020} mapped HS over entire mountain ranges. MAPunet
 \citep{betato2025mapunet} adapted the U-Net to pixel-wise HS regression at
 5\,m in Davos from terrain, satellite and station inputs with a loss masked
