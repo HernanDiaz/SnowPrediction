@@ -659,7 +659,7 @@ Referencia para la transferencia: Izas → Davos (0,493) queda a 0,11 de la red
 espacial propia de Davos; Davos → Izas (0,465) a 0,17 de la espacial de Izas.
 Sigue el paso 2 (redes relativas y conjunta).
 
-## Registro — 5-12-2026, 19:40: resultados de la red relativa de Izas (paso 2, no decide)
+## Registro — 5-12-2026, 19:30: resultados de la red relativa de Izas (paso 2, no decide)
 
 Bloque `ec_izas_rel_s{42,7,123}` terminado (308/314/319 min), evaluado con el
 peso best-val sin fallos (`results/entre_cuencas/eval/ec_izas_rel_*`). Según
