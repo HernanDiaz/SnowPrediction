@@ -3,6 +3,21 @@
 
 \subsection{Basins and snow depth maps}
 
+The two basins lie about 930\,km apart, in the eastern Swiss Alps and in
+the Central Pyrenees (Fig.~\ref{fig:sites}a); they differ in size,
+elevation and surveying technique (Fig.~\ref{fig:sites}b, c).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig01_study_areas.pdf}
+  \caption{Study areas. (a) Location of Davos and Izas. (b, c) Elevation
+  over hillshade of Davos and Izas; the red line outlines the area covered
+  by the snow depth maps of the training and validation seasons, and the
+  area outside it is faded. Coordinates in CH1903+/LV95 (Davos) and
+  UTM zone 30N (Izas).}
+  \label{fig:sites}
+\end{figure}
+
 \paragraph{Davos.} The Davos region (eastern Swiss Alps) has annual snow
 depth maps produced by the WSL Institute for Snow and Avalanche Research
 (SLF) from aerial photogrammetry near the peak of winter
@@ -11,12 +26,16 @@ depth maps produced by the WSL Institute for Snow and Avalanche Research
 average them to 1\,m (a 1\,m cell is valid when at least two of its four
 0.5\,m cells have data). Earlier maps (2010--2016) are at 2\,m and are not
 used. Nine automatic stations of the IMIS network in and around the surveyed
-area give HS on each survey date. \todo{surveyed area in km$^2$ and
-elevation range.}
+area give HS on each survey date. The maps of the training and validation
+seasons have data over 267\,km$^2$ between 1124 and 3227\,m a.s.l.
+(median 2417\,m); the valley floors are largely without data
+(Fig.~\ref{fig:sites}b).
 
 \paragraph{Izas.} The Izas experimental catchment (Central Spanish
-Pyrenees, about 2000--2300\,m a.s.l.) is monitored by IPE--CSIC and has a
-strongly wind-driven snowpack \citep{revuelto2014}. HS maps at 1\,m come
+Pyrenees) is monitored by IPE--CSIC and has a strongly wind-driven snowpack
+\citep{revuelto2014}. The maps of the training and validation seasons have
+data over 7.45\,km$^2$ between 1712 and 2312\,m a.s.l. (median 1993\,m),
+36 times less area than Davos. HS maps at 1\,m come
 from \todo{survey platform and processing, e.g. UAV surveys as in \citet{revuelto2021}; LiDAR or photogrammetry differencing against a
 snow-free surface model; reference)}. We use 27 surveys from February 2021
 to May 2025 at several dates per season (Table~\ref{tab:data}); the
