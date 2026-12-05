@@ -159,8 +159,9 @@ def panel(ax, dem, foot, ext, cell, title, crs_label, bar):
             ha="center", va="bottom", fontsize=7)
     sm = plt.cm.ScalarMappable(cmap=CMAP,
                                norm=plt.Normalize(vmin, vmax))
-    cax = ax.inset_axes([1.03, 0.0, 0.04, 1.0])
-    cb = plt.colorbar(sm, cax=cax)
+    cb = ax.figure.colorbar(sm, ax=ax, orientation="horizontal",
+                            fraction=0.05, pad=0.02, aspect=30)
+    cb.ax.xaxis.set_major_locator(mticker.MaxNLocator(5))
     cb.set_label("Elevation (m a.s.l.)", fontsize=7)
     cb.ax.tick_params(labelsize=6)
 
@@ -178,9 +179,10 @@ def main():
     lon_i, lat_i = center_lonlat(ei, "EPSG:25830")
     print(f"centres: Davos {lon_d:.3f}E {lat_d:.3f}N | Izas {lon_i:.3f}E {lat_i:.3f}N")
 
-    fig = plt.figure(figsize=(5.4, 5.6))
-    gs = fig.add_gridspec(2, 2, height_ratios=[0.8, 1.0], hspace=0.38,
-                          wspace=0.85)
+    fig = plt.figure(figsize=(5.4, 4.9), layout="constrained")
+    fig.get_layout_engine().set(h_pad=0.02, w_pad=0.03, hspace=0.0,
+                                wspace=0.02)
+    gs = fig.add_gridspec(2, 2, height_ratios=[0.5, 1.0])
     ax = fig.add_subplot(gs[0, :])
     ax.set_facecolor("#dfeefc")
     w = gpd.read_file(NE)
@@ -195,8 +197,8 @@ def main():
     ax.text(9.0, 45.6, "Alps", fontsize=7, style="italic", color="#555555")
     ax.text(-1.2, 43.2, "Pyrenees", fontsize=7, style="italic",
             color="#555555", ha="center")
-    ax.set_xlim(-6.0, 15.0)
-    ax.set_ylim(39.5, 49.0)
+    ax.set_xlim(-4.5, 14.5)
+    ax.set_ylim(41.0, 48.5)
     ax.set_aspect(1.0 / np.cos(np.deg2rad(44)))
     ax.set_xlabel("Longitude (\u00b0E)")
     ax.set_ylabel("Latitude (\u00b0N)")
@@ -206,8 +208,8 @@ def main():
           "CH1903+/LV95", 5000)
     panel(fig.add_subplot(gs[1, 1]), di, fi, ei, ci, "(c) Izas",
           "UTM 30N", 500)
-    fig.savefig(OUT / "fig01_study_areas.pdf", bbox_inches="tight", dpi=300)
-    fig.savefig(OUT / "fig01_study_areas.png", bbox_inches="tight", dpi=150)
+    fig.savefig(OUT / "fig01_study_areas.pdf", dpi=300)
+    fig.savefig(OUT / "fig01_study_areas.png", dpi=150)
     print("saved", OUT / "fig01_study_areas.pdf")
 
 
