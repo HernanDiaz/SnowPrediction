@@ -23,6 +23,18 @@ the relative pattern. The level depends on the weather of each winter and
 is not inferable from terrain; the transfer test concerns the pattern
 (Section~\ref{subsec:metrics}).
 
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{fig04_architecture_full.pdf}
+  \caption{ResUNet++ architecture, one row per operation, with the size of
+  each block output (pixels$^2\times$feature maps). GN, group normalisation;
+  SE, squeeze-and-excitation; GAP, global average pooling; FC, fully
+  connected layer; AG, attention gate on the skip connection with decoder
+  features $g$, encoder features $x$ and weights $\alpha$; ASPP, atrous spatial
+  pyramid pooling with dilation rate $r$; $\uparrow$, bilinear upsampling.}
+  \label{fig:arch}
+\end{figure}
+
 \subsection{Network}
 \label{subsec:network}
 
@@ -47,17 +59,6 @@ fitted as zero snow:
 Group normalisation \citep{wu2018} replaces batch normalisation, so that
 predictions do not depend on batch statistics at inference time.
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{fig04_architecture_full.pdf}
-  \caption{ResUNet++ architecture, one row per operation, with the size of
-  each block output (pixels$^2\times$feature maps). GN, group normalisation;
-  SE, squeeze-and-excitation; GAP, global average pooling; FC, fully
-  connected layer; AG, attention gate on the skip connection with decoder
-  features $g$, encoder features $x$ and weights $\alpha$; ASPP, atrous spatial
-  pyramid pooling with dilation rate $r$; $\uparrow$, bilinear upsampling.}
-  \label{fig:arch}
-\end{figure}
 
 Figure~\ref{fig:arch} shows the network block by block. The input is a
 $256\times256$ tile with the 26 channels of Section~\ref{subsec:channels}.

@@ -2,10 +2,9 @@
 the full architecture figure of the DocVerify paper (one row per operation).
 
 Four columns so that every font is >= 8 pt at the printed width (5.4 in):
-  columns 1-3: encoder level k above decoder level k (vertical skips);
-  column 4:    bottleneck on top, legend below;
-  top band:    input above Enc 1, encoder title beside it;
-  bottom band: output head below Dec 1, output map beside it, decoder title.
+  top row:    Encoder 1-3 and the bottleneck (Encoder 1 lowered under the input);
+  bottom row: Decoder 1-3 one column to the right (Decoder 3 under the
+              bottleneck); column 1 holds the output head, output map and legend.
 
 Layers from models/resunet.py with features [64,128,256,512], 26 input
 channels, GroupNorm (8 groups), SE reduction 4 (hidden max(C/4,4)),
@@ -83,35 +82,34 @@ def main():
     fig = plt.figure(figsize=(FIGW, 7.0))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.axis("off")
-
-    # ---- top band: input + encoder title --------------------------------
     y0 = 7.0
-    hin = 0.40
-    iobox(ax, X[0], y0, hin, "Input: 256$^2$$\\times$26")
-    ax.text((X[1] + X[3] + W) / 2, y0 - hin / 2,
-            "ENCODER (residual blocks with squeeze-and-excitation)",
-            ha="center", va="center", fontsize=FS_H, fontweight="bold", color="#1F4E79")
-    top = y0 - hin - 0.16
-    arrow(ax, (X[0] + W / 2, y0 - hin), (X[0] + W / 2, top))
 
-    # ---- encoder (columns 1-3) and bottleneck (column 4) -----------------
+    # ---- column 1 top: input, then Encoder 1 lowered under it ------------
+    hin = 0.36
+    iobox(ax, X[0], y0, hin, "Input: 256$^2$$\\times$26")
+    t1 = y0 - hin - 0.14
+    arrow(ax, (X[0] + W / 2, y0 - hin), (X[0] + W / 2, t1))
+
+    # ---- encoder and bottleneck -----------------------------------------
     enc = [(64, 26, "256$^2$"), (128, 64, "128$^2$"), (256, 128, "64$^2$")]
-    ebot = []
+    ebot, etop = [], [t1, y0, y0]
     for i, (c, cin, s) in enumerate(enc):
         rows = res_rows(c, cin) + [("MaxPool 2$\\times$2", C_POOL)]
-        ebot.append(stack(ax, X[i], top, f"Encoder {i + 1}: {s}$\\times${c}",
+        ebot.append(stack(ax, X[i], etop[i], f"Encoder {i + 1}: {s}$\\times${c}",
                           rows, C_ENC, T_ENC))
     bn = ([("ResBlock+SE 512", None)] +
           [(f"ASPP: Conv 3$\\times$3, r={r}", None) for r in (1, 6, 12, 18)] +
           [("ASPP: GAP, 1$\\times$1, $\\uparrow$", None), ("Concat (2560 ch)", None),
            ("Conv 1$\\times$1, GN, ReLU", None), ("ResBlock+SE 512", None)])
-    bbot = stack(ax, X[3], top, "Bottleneck: 32$^2$$\\times$512", bn, C_BN, T_BN)
-    ymid = top - TH - 0.5 * RH
-    for i in range(3):                                    # pooled output -> next level
-        arrow(ax, (X[i] + W, ymid), (X[i + 1], ymid))
+    bbot = stack(ax, X[3], y0, "Bottleneck: 32$^2$$\\times$512", bn, C_BN, T_BN)
+    y1 = t1 - TH - 0.5 * RH                       # Enc 1 -> Enc 2 (enters its side)
+    arrow(ax, (X[0] + W, y1), (X[1], y1))
+    ym = y0 - TH - 0.5 * RH
+    arrow(ax, (X[1] + W, ym), (X[2], ym))
+    arrow(ax, (X[2] + W, ym), (X[3], ym))
 
-    # ---- decoder (columns 1-3) -------------------------------------------
-    dtop = min(ebot + [bbot]) - 0.34
+    # ---- decoder, one column to the right (Dec k under Enc k+1) ----------
+    dtop = min(ebot[1], ebot[2], bbot) - 0.30
     dbot = {}
     for k, c, cg, e in ((3, 256, 512, "e3"), (2, 128, 256, "e2"), (1, 64, 128, "e1")):
         s = {3: "64$^2$", 2: "128$^2$", 1: "256$^2$"}[k]
@@ -121,56 +119,63 @@ def main():
                  (f"AG: {e} $\\times$ $\\alpha$", C_ATT),
                  (f"Concat ({cg + c} ch)", None)] +
                 res_rows(c, cg + c) + [("Dropout2d 0.077", None)])
-        dbot[k] = stack(ax, X[k - 1], dtop, f"Decoder {k}: {s}$\\times${c}", rows,
+        dbot[k] = stack(ax, X[k], dtop, f"Decoder {k}: {s}$\\times${c}", rows,
                         C_DEC, T_DEC)
-        xs = X[k - 1] + W / 2
-        arrow(ax, (xs, ebot[k - 1]), (xs, dtop), color=C_SKIP, ls="--")
-        ax.text(xs + 0.04, (ebot[k - 1] + dtop) / 2, f"skip {e}", ha="left",
-                va="center", fontsize=FS_R, color=C_DIM)
+    # skip connections Enc k -> Dec k (one column to the right)
+    yg = dtop + 0.15                               # middle of the gap
+    for k in (2, 3):
+        xa = X[k - 1] + W / 2
+        xb = X[k] + 0.28 * W
+        ax.plot([xa, xa, xb], [ebot[k - 1], yg, yg], color=C_SKIP, ls="--", lw=0.8,
+                zorder=1)
+        arrow(ax, (xb, yg), (xb, dtop), color=C_SKIP, ls="--")
+    ys1 = ebot[0] + 0.5 * RH                       # Enc 1 sits beside Dec 1
+    arrow(ax, (X[0] + W, ys1), (X[1], ys1), color=C_SKIP, ls="--")
+    # bottleneck -> Decoder 3 (same column)
+    xbn = X[3] + 0.72 * W
+    arrow(ax, (xbn, bbot), (xbn, dtop))
     yd = dtop - TH - 0.5 * RH
-    xb = X[3] + W / 2
-    ax.plot([xb, xb], [bbot, yd], color=C_EDGE, lw=0.8, zorder=1)
-    arrow(ax, (xb, yd), (X[2] + W, yd))
+    arrow(ax, (X[3], yd), (X[2] + W, yd))
     arrow(ax, (X[2], yd), (X[1] + W, yd))
-    arrow(ax, (X[1], yd), (X[0] + W, yd))
 
-    # ---- legend (column 4, beside the decoder) ---------------------------
+    # ---- column 1 bottom: output head, output map, legend ----------------
+    oht = ebot[0] - 0.20
+    ob = stack(ax, X[0], oht, "Output head", [("Conv2D 1 (1$\\times$1)", None),
+                                              ("linear (no activation)", None)],
+               C_HEAD, T_HEAD)
+    yo = oht - TH - 0.5 * RH
+    arrow(ax, (X[1], yo), (X[0] + W, yo))           # Decoder 1 -> output head
+    hs_top = ob - 0.10
+    iobox(ax, X[0], hs_top, 0.36, "HS: 256$^2$$\\times$1 (m)")
+    arrow(ax, (X[0] + W / 2, ob), (X[0] + W / 2, hs_top))
     items = [(C_ENC, "Encoder"), (C_DEC, "Decoder"), (C_BN, "Bottleneck / ASPP"),
              (C_HEAD, "Output head"), (C_ATT, "SE / attention gate"),
              (C_POOL, "Pool / upsample"), ("skip", "Skip connection")]
-    lh = 0.30 + 0.205 * len(items)
-    ltop = yd - 0.30
-    ax.add_patch(Rectangle((X[3], ltop - lh), W, lh, fc="white", ec=C_EDGE, lw=0.5))
-    ax.text(X[3] + W / 2, ltop - 0.16, "Legend", ha="center", va="center",
+    step = 0.148
+    lh = 0.26 + step * len(items)
+    ltop = hs_top - 0.36 - 0.12
+    ax.add_patch(Rectangle((X[0], ltop - lh), W, lh, fc="white", ec=C_EDGE, lw=0.5))
+    ax.text(X[0] + W / 2, ltop - 0.14, "Legend", ha="center", va="center",
             fontsize=FS_T, fontweight="bold")
     for j, (c, t) in enumerate(items):
-        yy = ltop - 0.38 - j * 0.205
-        if c == "skip":
-            ax.plot([X[3] + 0.07, X[3] + 0.21], [yy, yy], color=C_SKIP, ls="--", lw=0.9)
+        yy = ltop - 0.33 - j * step
+        if c in ("skip", "flow"):
+            ax.plot([X[0] + 0.07, X[0] + 0.21], [yy, yy],
+                    color=C_SKIP if c == "skip" else C_EDGE,
+                    ls="--" if c == "skip" else "-", lw=0.9)
         else:
-            ax.add_patch(Rectangle((X[3] + 0.07, yy - 0.045), 0.14, 0.09, fc=c,
+            ax.add_patch(Rectangle((X[0] + 0.07, yy - 0.045), 0.14, 0.09, fc=c,
                                    ec="#888888", lw=0.4))
-        ax.text(X[3] + 0.27, yy, t, va="center", fontsize=FS_R)
+        ax.text(X[0] + 0.27, yy, t, va="center", fontsize=FS_R)
 
-    # ---- bottom band: output head, output map, decoder title -------------
-    obt = dbot[1] - 0.16
-    arrow(ax, (X[0] + W / 2, dbot[1]), (X[0] + W / 2, obt))
-    ob = stack(ax, X[0], obt, "Output head", [("Conv2D 1 (1$\\times$1)", None),
-                                              ("linear (no activation)", None)],
-               C_HEAD, T_HEAD)
-    iobox(ax, X[1], obt, obt - ob, "HS: 256$^2$$\\times$1 (m)")
-    arrow(ax, (X[0] + W, (obt + ob) / 2), (X[1], (obt + ob) / 2))
-    ax.text((X[2] + X[3] + W) / 2, (obt + ob) / 2,
-            "DECODER (bilinear upsampling,\nattention gates, residual blocks)",
-            ha="center", va="center", fontsize=FS_H, fontweight="bold", color="#7E5109")
-
-    ybot = ob
+    ybot = min(min(dbot.values()), ltop - lh)
     ax.set_xlim(0, FIGW); ax.set_ylim(ybot, y0)
     fig.set_size_inches(FIGW, y0 - ybot)
     fig.savefig(OUT / "fig04_architecture_full.pdf", bbox_inches="tight", pad_inches=0.01)
     fig.savefig(OUT / "fig04_architecture_full.png", dpi=220, bbox_inches="tight",
                 pad_inches=0.01)
-    print("saved", OUT / "fig04_architecture_full.pdf", "height", round(y0 - ybot, 2), "in")
+    print("saved", OUT / "fig04_architecture_full.pdf", "height", round(y0 - ybot, 2), "in",
+          "| legend bottom", round(ltop - lh, 2), "decoder bottom", round(min(dbot.values()), 2))
 
 
 if __name__ == "__main__":
