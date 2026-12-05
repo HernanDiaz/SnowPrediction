@@ -1,0 +1,85 @@
+\section{Related work}
+\label{sec:related}
+
+\subsection{Measuring snow depth at high resolution}
+
+Airborne LiDAR maps HS at sub-metre resolution with errors of about a
+decimetre by differencing snow-on and snow-free surface models
+\citep{deems2013}. Photogrammetry from aeroplanes and unmanned aerial
+vehicles reaches comparable accuracy at lower cost
+\citep{buhler2016,eberhard2021,revuelto2021}, and the Swiss Institute for
+Snow and Avalanche Research maps the Davos region every year near the peak
+of winter \citep{buhrle2023}. Satellite products cover whole mountain ranges
+but at 100\,m to 1\,km \citep{lievens2022}. Repeated high-resolution maps
+therefore exist only for a few basins, which is what makes a model that
+transfers between basins valuable.
+
+\subsection{Statistical and machine-learning models of snow depth}
+
+The spatial distribution of HS has long been modelled from terrain
+descriptors (elevation, slope, aspect, curvature, topographic position) and
+wind-exposure indices such as the maximum upwind slope $S_x$
+\citep{elder1991,winstral2002,molotch2005}. Repeated surveys show that the
+pattern is largely stable between years and is controlled by topography
+and wind \citep{revuelto2014,mott2018}. Regression trees and Random Forests
+\citep{breiman2001} on these descriptors are strong baselines
+\citep{broxton2019,revuelto2020}, and ML has been used to impute LiDAR HS
+within operational surveys \citep{cartwright2022}, to combine station and
+LiDAR data in a small forest site \citep{geissler2023}, and to improve
+satellite HS at 100--500\,m \citep{dunmire2024,broxton2024}. Revuelto et
+al.~\citep{revuelto2020} reported that RF could not reproduce the HS
+distribution at sites not included in training. Whether terrain--snow
+relationships learned in one basin hold in another remains untested at
+metre scale.
+
+\subsection{Deep learning for snow depth mapping}
+
+Encoder--decoder convolutional networks of the U-Net family
+\citep{ronneberger2015,zhang2018,jha2019} learn the spatial context of each
+pixel from a multi-channel stack. Daudt et al.~\citep{daudt2023} estimated
+HS over Switzerland at 10\,m with a recurrent convolutional network, and
+Wulf et al.~\citep{wulf2020} mapped HS over entire mountain ranges. MAPunet
+\citep{betato2025mapunet} adapted the U-Net to pixel-wise HS regression at
+5\,m in Davos from terrain, satellite and station inputs with a loss masked
+on missing data, and is the direct predecessor of the network used here.
+These networks are evaluated on new dates or new areas of the region where
+they were trained; none has been trained in one mountain range and
+evaluated in another without snow data from the destination.
+
+\subsection{Evaluating spatial patterns}
+
+Pixel-wise scores mix pattern and level: a map with the right pattern but a
+wrong mean scores badly, and a smooth map near the mean scores well.
+Pattern-oriented metrics such as the Spatial Efficiency metric \SPAEF{}
+\citep{koch2018,demirel2018} combine correlation, variability ratio and
+histogram overlap, and a bias-aware variant has been proposed
+\citep{karpasitis2026}. In an unsurveyed basin the level is unknown, so a
+metric that ignores the level is needed to isolate what a network has
+learned about the pattern; such a separation has not been used to assess
+transfer.
+
+\subsection{Generalisation beyond the training domain}
+
+In remote sensing, models trained on one region degrade on another because
+of domain shift, and domain adaptation methods exploit unlabelled or
+partially labelled target data to reduce it \citep{tuia2016}. Spatial and
+blocked cross-validation show that random or within-region splits
+overestimate the skill of models applied outside their training data
+\citep{roberts2017,meyer2021,ploton2020}. Cross-basin transfer without any
+target HS is the strictest of these settings, and it has not been measured
+for learned HS patterns.
+
+\subsection{Pre-registration}
+
+Pre-registration fixes hypotheses, analyses and decision rules before the
+data are seen, which separates confirmatory tests from exploratory choices
+made after the results are known \citep{nosek2018}. It is common in
+clinical and behavioural research and rare in geoscientific machine
+learning, where evaluation data are often reused for model selection.
+
+\subsection{Gap}
+
+No study has tested, with a design fixed in advance and in both
+directions, whether a deep network's 1\,m HS pattern transfers between
+mountain ranges, separating pattern from level and comparing against
+baselines that use the same inputs. This study fills that gap.
