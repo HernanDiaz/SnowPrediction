@@ -164,6 +164,23 @@ def main():
                    else 'in Izas and \\dev{{}} in Davos')
             chk(f'{cuenca} brecha espacial', be.mean() - bt_.mean(), '05_results.tex', ctx=ctx)
 
+    # H3 en metros (tabla tab:h3) y RQ1 en conclusiones
+    for cuenca in ('izas', 'davos'):
+        for m in ('r2_nivel', 'mae_nivel'):
+            t = semillas(f'ec_{cuenca}_B', cuenca, m)
+            e = semillas(f'ec_{cuenca}_esp_B', cuenca, m, datos=f'{cuenca}_{{s}}_ec_{cuenca}_esp_B_s42')
+            rf = metrica(f'rf_{cuenca}', cuenca, m)
+            for nom, v in (('red temporal', t), ('red espacial', e)):
+                val = None if v is None else v.mean()
+                lit = None if val is None else (f'{val:.3f}'.replace('-', '$-$'))
+                chk_lit(f'{cuenca} {m} {nom}', lit, '05_results.tex')
+            chk_lit(f'{cuenca} {m} RF', None if rf is None else f'{rf:.3f}'.replace('-', '$-$'),
+                    '05_results.tex')
+    for c, v in (('izas', semillas('ec_izas_B', 'izas')), ('davos', semillas('ec_davos_B', 'davos'))):
+        chk_lit(f'RQ1 {c} temporal', None if v is None else f'{v.mean():.3f}', '07_conclusions.tex')
+    d = semillas('ec_davos_B', 'davos', 'r2_nivel')
+    chk_lit('RQ1 davos R2', None if d is None else f'{d.mean():.3f}', '07_conclusions.tex')
+
     # H4: redes relativas (tabla tab:h4 y texto)
     for origen, destino, otra in (('izas', 'davos', 'davos'), ('davos', 'izas', 'izas')):
         r = semillas(f'ec_{origen}_rel', destino)

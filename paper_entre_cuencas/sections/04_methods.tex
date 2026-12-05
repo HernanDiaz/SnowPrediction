@@ -46,11 +46,11 @@ predictions do not depend on batch statistics at inference time.
 \subsection{Baselines}
 \label{subsec:baselines}
 
-\paragraph{Random Forest.} An RF regressor \citep{breiman2001} with the
+\paragraph{Random Forest} An RF regressor \citep{breiman2001} with the
 same inputs (the 26 normalised channels) and the same training tiles as
 the network: 150 random valid pixels per tile, target HS in metres.
 
-\paragraph{Best single channel.} Among the 26 normalised channels and both
+\paragraph{Best single channel} Among the 26 normalised channels and both
 signs, the one with the highest mean per-tile correlation with HS over all
 training tiles of the origin basin, used directly as the prediction. In
 both basins this is the 1\,m topographic position index with negative sign
@@ -59,16 +59,16 @@ both basins this is the 1\,m topographic position index with negative sign
 \subsection{Variants of the network}
 \label{subsec:variants}
 
-\paragraph{Relative network.} The same architecture trained on
+\paragraph{Relative network} The same architecture trained on
 $S_{b,d}=M_{b,d}/L_{b,d}$ (Eq.~\ref{eq:level_pattern}), so that it learns
 only the pattern.
 
-\paragraph{Joint network.} The relative network trained on the union of
+\paragraph{Joint network} The relative network trained on the union of
 the training sets of both basins, each with its own normalisation. Its
 best epoch minimises the sum of the two validation losses, so that Davos,
 with about four times more tiles, does not dominate the selection.
 
-\paragraph{Within-basin references.} The network trained and evaluated in
+\paragraph{Within-basin references} The network trained and evaluated in
 the destination basin, under the temporal split and under the spatial
 split of Section~\ref{subsec:splits}.
 

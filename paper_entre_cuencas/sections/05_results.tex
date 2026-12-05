@@ -91,20 +91,34 @@ reaches \dev{0.504} in Izas and \dev{0.577} in Davos. The temporal and
 spatial references are evaluated on different validation sets and are not
 directly comparable with each other.
 
+In metres, once each date is rescaled to its observed mean, the
+within-basin network reaches a level-corrected $R^2$ of \dev{0.538} and an
+MAE of \dev{0.332}\,m in Davos (temporal split), and \dev{0.397} and
+\dev{0.307}\,m on unseen Davos areas. In Izas it reaches \dev{0.272} and
+\dev{0.428}\,m on unseen areas, but $R^2$ is negative on the 2024
+validation season (\dev{$-$0.407}), as it is for the RF (\dev{$-$0.261}):
+since $\rt$ stays at \dev{0.600}, the error lies in the amount assigned
+to each tile or in the amplitude of the variations, not in the pattern
+within tiles.
+
 \begin{table}[t]
   \centering
-  \caption{Within-basin references and transferred network ($\rt$, mean
-  $\pm$ standard deviation over three seeds, development).}
+  \caption{Within-basin references and transferred network in each basin:
+  $\rt$, level-corrected $R^2$ and MAE (m), mean over three seeds ($\rt$
+  with standard deviation), development.}
   \label{tab:h3}
-  \small
-  \begin{tabular}{lcc}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lcccccc}
     \toprule
-    & Izas & Davos \\
+    & \multicolumn{3}{c}{Izas} & \multicolumn{3}{c}{Davos} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    & $\rt$ & $R^2$ & MAE & $\rt$ & $R^2$ & MAE \\
     \midrule
-    Within-basin network, temporal split & \dev{0.600~$\pm$~0.004} & \dev{0.687~$\pm$~0.039} \\
-    Within-basin RF, temporal split & \dev{0.504} & \dev{0.577} \\
-    Within-basin network, spatial split & \dev{0.638~$\pm$~0.021} & \dev{0.606~$\pm$~0.007} \\
-    Transferred network & \dev{0.465~$\pm$~0.013} & \dev{0.493~$\pm$~0.005} \\
+    Network, temporal & \dev{0.600~$\pm$~0.004} & \dev{$-$0.407} & \dev{0.433} & \dev{0.687~$\pm$~0.039} & \dev{0.538} & \dev{0.332} \\
+    RF, temporal & \dev{0.504} & \dev{$-$0.261} & \dev{0.416} & \dev{0.577} & \dev{0.423} & \dev{0.370} \\
+    Network, spatial & \dev{0.638~$\pm$~0.021} & \dev{0.272} & \dev{0.428} & \dev{0.606~$\pm$~0.007} & \dev{0.397} & \dev{0.307} \\
+    Transferred network & \dev{0.465~$\pm$~0.013} & \dev{0.172} & \dev{0.365} & \dev{0.493~$\pm$~0.005} & \dev{0.230} & \dev{0.428} \\
     \bottomrule
   \end{tabular}
 \end{table}

@@ -84,7 +84,7 @@ earlier Izas work and were fixed before training.
 All metrics use the pixels of a tile that are valid and have observed HS
 above 0.01\,m, and only tiles with at least 100 such pixels.
 
-\paragraph{Main metric.} The mean per-tile Pearson correlation
+\paragraph{Main metric} The mean per-tile Pearson correlation
 \begin{equation}
   \rt = \frac{1}{T}\sum_{t=1}^{T}
   \frac{\sum_{p}(M_p-\overline{M}_t)(\hat M_p-\overline{\hat M}_t)}
@@ -95,7 +95,7 @@ where $T$ is the number of tiles and the inner sums run over the pixels
 $p$ of tile $t$. It is invariant to the level and the scale of the
 prediction and measures only the pattern.
 
-\paragraph{Secondary metrics.}
+\paragraph{Secondary metrics}
 \begin{itemize}
   \item \SPAEF{} per tile \citep{koch2018},
   $\SPAEF = 1-\sqrt{(\rho-1)^2+(\alpha-1)^2+(\beta-1)^2}$, with $\rho$ the

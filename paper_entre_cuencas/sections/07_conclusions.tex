@@ -4,20 +4,31 @@
 Regarding the research questions motivating this study, the following
 conclusions can be drawn.
 
-\textit{RQ1. Does a network trained only in basin A reproduce the HS
+\textit{RQ1. Can a deep network predict HS maps at 1\,m from terrain and
+satellite inputs alone, within a surveyed basin?}
+Yes for the spatial pattern, with limits in metres. Trained and evaluated
+within each basin, the network reaches a mean per-tile correlation of
+\dev{0.600} in Izas and \dev{0.687} in Davos on new seasons, and
+\dev{0.638} and \dev{0.606} on unseen areas, above an RF on the same inputs
+(\dev{0.504} and \dev{0.577} on new seasons).
+With the observed level of each date, the maps reach a level-corrected
+$R^2$ of \dev{0.538} in Davos, but it is negative in the Izas 2024
+season. \pend{Update after confirmation if needed.}
+
+\textit{RQ2. Does a network trained only in basin A reproduce the HS
 pattern in basin B better than an RF trained on the same data of A, and
 better than the best single input channel?}
 \pend{Answer from the confirmation. Development: yes for \DtoI{}, no for
 \ItoD{}.}
 
-\textit{RQ2. How much is lost relative to a network trained in basin B?}
+\textit{RQ3. How much is lost relative to a network trained in basin B?}
 \pend{Gap to the within-basin networks under temporal and spatial splits.}
 
-\textit{RQ3. Does a level-free target, or training on both basins, change
+\textit{RQ4. Does a level-free target, or training on both basins, change
 the answer?}
 \pend{Relative and joint networks.}
 
-\textit{RQ4. What does the transferred network rely on, and can its
+\textit{RQ5. What does the transferred network rely on, and can its
 pattern be combined with station-derived levels into a usable map?}
 \pend{Channel-group importance; Davos maps with the station level.}
 

@@ -4,7 +4,7 @@
 \subsection{Sensitivity of the decision}
 \label{subsec:sens}
 
-\paragraph{Epoch.} With the weights of the last epoch instead of best-val,
+\paragraph{Epoch} With the weights of the last epoch instead of best-val,
 the transferred networks lose a little (\DtoI{} \dev{0.448}~$\pm$~\dev{0.006},
 \ItoD{} \dev{0.488}~$\pm$~\dev{0.004}) while the same networks gain in their
 own basin (Davos \dev{0.687}$\rightarrow$\dev{0.740}, Izas
@@ -13,13 +13,13 @@ better and transfers slightly worse. The decision does not change:
 \DtoI{} still exceeds the RF in all seeds by more than twice the standard
 deviation, and \ItoD{} still does not.
 
-\paragraph{Normalisation.} Normalising the destination inputs with the
+\paragraph{Normalisation} Normalising the destination inputs with the
 constants of the origin basin lowers both models: \DtoI{} network
 \dev{0.440} and RF \dev{0.380}; \ItoD{} network \dev{0.435} and RF
 \dev{0.482}. The ranking of network and RF in each direction is the same
 as with the destination's own constants.
 
-\paragraph{Tiling and training size.} \pend{Izas network trained on the
+\paragraph{Tiling and training size} \pend{Izas network trained on the
 1\,074 non-overlapping tiles (H1, H2 recomputed); Davos network trained on
 1\,074 tiles.} If, with 1\,074 tiles, \DtoI{} still exceeds the Davos RF
 and \ItoD{} still falls below the Izas RF, the asymmetry is not explained
