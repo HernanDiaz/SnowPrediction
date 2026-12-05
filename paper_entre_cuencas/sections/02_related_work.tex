@@ -26,7 +26,9 @@ and wind \citep{revuelto2014,mott2018}. Regression trees and Random Forests
 \citep{broxton2019,revuelto2020}, and ML has been used to impute LiDAR HS
 within operational surveys \citep{cartwright2022}, to cluster a 0.3\,km$^2$
 forest site from repeated LiDAR and combine the clusters with station series
-into daily 1\,m maps \citep{geissler2023}, and to improve satellite HS at 100--500\,m
+into daily 1\,m maps \citep{geissler2023}, to turn a few airborne LiDAR
+surveys into daily metre-scale maps with an RF in two basins, without
+testing transfer between them \citep{pan2026}, and to improve satellite HS at 100--500\,m
 \citep{dunmire2024,broxton2024}. Revuelto et
 al.~\citep{revuelto2020} reported that RF could not reproduce the HS
 distribution at sites not included in training. Whether terrain--snow
@@ -72,9 +74,15 @@ of domain shift, and domain adaptation methods exploit unlabelled or
 partially labelled target data to reduce it \citep{tuia2016}. Spatial and
 blocked cross-validation show that random or within-region splits
 overestimate the skill of models applied outside their training data
-\citep{roberts2017,meyer2021,ploton2020}. Cross-basin transfer without any
-target HS is the strictest of these settings, and it has not been measured
-for learned HS patterns.
+\citep{roberts2017,meyer2021,ploton2020}. For HS, gradient-boosted trees
+at 100\,m kept a correlation of 0.80 at unseen locations across the Alps
+\citep{boeykens2026}, and a per-pixel neural network on Sentinel-1
+interferometry at about 80\,m transferred to another site with an error
+dominated by a global offset rather than by the pattern \citep{yadav2026}.
+In avalanche forecasting, machine-learning models have been transferred
+from the Swiss Alps to the Pyrenees \citep{perezguillen2026}. Cross-basin
+transfer without any target HS is the strictest of these settings, and it
+has not been measured for learned HS patterns at metre scale.
 
 \subsection{Pre-registration}
 
