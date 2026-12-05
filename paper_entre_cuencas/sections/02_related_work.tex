@@ -24,9 +24,12 @@ pattern is largely stable between years and is controlled by topography
 and wind \citep{revuelto2014,mott2018}. Regression trees and Random Forests
 \citep{breiman2001} on these descriptors are strong baselines
 \citep{broxton2019,revuelto2020}, and ML has been used to impute LiDAR HS
-within operational surveys \citep{cartwright2022}, to combine station and
-LiDAR data in a small forest site \citep{geissler2023}, and to improve
-satellite HS at 100--500\,m \citep{dunmire2024,broxton2024}. Revuelto et
+within operational surveys \citep{cartwright2022}, to cluster a 0.3\,km$^2$
+forest site from repeated LiDAR and combine the clusters with station series
+into daily 1\,m maps \citep{geissler2023}, to fuse satellite and reanalysis
+HS over the Northern Hemisphere with RF and support vector regression
+\citep{hu2021}, and to improve satellite HS at 100--500\,m
+\citep{dunmire2024,broxton2024}. Revuelto et
 al.~\citep{revuelto2020} reported that RF could not reproduce the HS
 distribution at sites not included in training. Whether terrain--snow
 relationships learned in one basin hold in another remains untested at
@@ -34,10 +37,17 @@ metre scale.
 
 \subsection{Deep learning for snow depth mapping}
 
-Encoder--decoder convolutional networks of the U-Net family
+Early deep models of snow work at coarse resolution: a deep belief network
+fusing satellite and station data over Alaska \citep{wang2020}, long
+short-term memory (LSTM) networks for snow water equivalent time series
+\citep{meyal2020}, and a deep residual network estimating HS from passive
+microwave and optical data at 25\,km \citep{xing2022}. Encoder--decoder
+convolutional networks of the U-Net family
 \citep{ronneberger2015,zhang2018,jha2019} learn the spatial context of each
 pixel from a multi-channel stack. Daudt et al.~\citep{daudt2023} estimated
-HS over Switzerland at 10\,m with a recurrent convolutional network, and
+HS over Switzerland at 10\,m with a convolutional network built on
+convolutional gated recurrent units (ConvGRU), which carries information
+from previous days into each prediction, and
 Wulf et al.~\citep{wulf2020} mapped HS over entire mountain ranges. MAPunet
 \citep{betato2025mapunet} adapted the U-Net to pixel-wise HS regression at
 5\,m in Davos from terrain, satellite and station inputs with a loss masked
