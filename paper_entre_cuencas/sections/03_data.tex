@@ -1,0 +1,112 @@
+\section{Study sites and data}
+\label{sec:data}
+
+\subsection{Basins and snow depth maps}
+
+\paragraph{Davos.} The Davos region (eastern Swiss Alps) has annual snow
+depth maps produced by the WSL Institute for Snow and Avalanche Research
+(SLF) from aerial photogrammetry near the peak of winter
+\citep{buhrle2023}. We use the ten maps acquired at 0.5\,m from 2017 to
+2026, one per season, all in March or April (Table~\ref{tab:data}), and
+average them to 1\,m (a 1\,m cell is valid when at least two of its four
+0.5\,m cells have data). Earlier maps (2010--2016) are at 2\,m and are not
+used. Nine automatic stations of the IMIS network in and around the surveyed
+area give HS on each survey date. \todo{surveyed area in km$^2$ and
+elevation range.}
+
+\paragraph{Izas.} The Izas experimental catchment (Central Spanish
+Pyrenees, about 2000--2300\,m a.s.l.) is monitored by IPE--CSIC and has a
+strongly wind-driven snowpack \citep{revuelto2014}. HS maps at 1\,m come
+from \todo{survey platform and processing (LiDAR differencing against a
+snow-free surface model; reference)}. We use 27 surveys from February 2021
+to May 2025 at several dates per season (Table~\ref{tab:data}); the
+2025--26 season is used only for the confirmation (Section~\ref{subsec:design}).
+
+\begin{table}[t]
+  \centering
+  \caption{Data splits. Tiles are $256\times256$ pixels at 1\,m. Davos
+  validation and test use one in three tile positions (fixed lattice).}
+  \label{tab:data}
+  \small
+  \begin{tabular}{llll}
+    \toprule
+    & & Davos & Izas \\
+    \midrule
+    \multirow{2}{*}{Training} & seasons & 2017--2021 (5 dates) & 2021--2023 (15 dates) \\
+                              & tiles   & 12\,396 & 4\,241 (1\,074 on the grid) \\
+    \multirow{2}{*}{Validation} & seasons & 2022--2023 (2 dates) & 2024 (7 dates) \\
+                              & tiles   & 1\,830 & 465 \\
+    \multirow{2}{*}{Test (confirmation)} & seasons & 2024--2026 (3 dates) & 2025--26 \\
+                              & tiles   & 2\,815 & \pend{n} \\
+    Descriptive test & & -- & 2025 (5 dates, 220 tiles) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Input channels}
+\label{subsec:channels}
+
+Both basins share the same 26 input channels, computed with the same code
+and in the same units (Table~\ref{tab:channels}). No channel contains snow
+depth, and no snow-depth climatology is used: in an unsurveyed basin
+neither exists.
+
+\begin{itemize}
+  \item Terrain at 1\,m (5 channels): elevation, slope, northness,
+  eastness and topographic position index (TPI), from swissALTI3D (Davos,
+  0.5\,m averaged to 1\,m) and the Izas 1\,m DEM.
+  \item Terrain at 5\,m (5 channels): the same derivatives from the DEM
+  aggregated to 5\,m.
+  \item Wind shelter (8 channels): $S_x$ \citep{winstral2002} for eight
+  azimuths with a 200\,m search distance, computed with one identical
+  implementation in both basins. The variant was chosen before training
+  with a criterion fixed in advance that used only the training seasons of
+  each basin.
+  \item Sentinel-2 snow cover (8 channels, the only dynamic inputs): snow
+  and observed (cloud-free) masks from the most recent image within two
+  days before the survey, snow persistence (snow days over clear days) and
+  clear-sky fraction over 15, 30 and 60 days before the survey, computed at
+  10\,m and resampled to 1\,m. \todo{snow-cover source per basin:
+  Theia/Let-It-Snow in Izas \citep{gascoin2019}, a simplified Let-It-Snow
+  classification in Davos.}
+\end{itemize}
+
+\begin{table}[t]
+  \centering
+  \caption{Input channels (26 in both basins).}
+  \label{tab:channels}
+  \small
+  \begin{tabular}{lp{0.55\linewidth}l}
+    \toprule
+    Group & Channels & Type \\
+    \midrule
+    Terrain 1\,m & elevation, slope, northness, eastness, TPI & static \\
+    Wind shelter & $S_x$, 200\,m, 8 azimuths & static \\
+    Terrain 5\,m & elevation, slope, northness, eastness, TPI & static \\
+    Snow cover & snow, observed; persistence 15/30/60\,d; clear fraction 15/30/60\,d & dynamic \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Each basin is normalised with constants computed from its own inputs,
+which are available without any survey. Normalising the destination with
+the constants of the origin basin is a sensitivity analysis
+(Section~\ref{subsec:sens}).
+
+\subsection{Tiling and splits}
+\label{subsec:splits}
+
+Maps and inputs are cut into $256\times256$\,m tiles; pixels without HS are
+excluded from the loss and from all metrics. Splits are temporal in both
+basins (Table~\ref{tab:data}). Validation and test tiles do not overlap in
+either basin. Izas training tiles overlap by 50\,\% (stride 128\,px) as in
+the original Izas dataset, while Davos training tiles do not overlap. This
+difference was declared during development and is examined with a
+sensitivity analysis that trains Izas on the 1\,074 non-overlapping grid
+tiles (87\,\% of the training pixel-dates), and with a Davos network
+trained on 1\,074 tiles (Section~\ref{subsec:sens}).
+
+For the within-basin references (H3), each basin also has a spatial split
+in which validation areas are never seen in training: contiguous bands with
+a buffer in Izas (632 validation tiles) and strips in Davos (963 validation
+tiles). \todo{band/strip geometry and figure.}

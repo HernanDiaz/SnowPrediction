@@ -1,0 +1,69 @@
+\section{Introduction}
+\label{sec:intro}
+
+Snow depth (HS) in mountain terrain varies over a few metres: wind drifts
+fill gullies and lee slopes, ridges are scoured, and the same arrangement
+repeats from one winter to the next
+\citep{winstral2002,mott2018,revuelto2014}. Maps that resolve this
+variability are needed for snow water resources, avalanche forecasting and
+ecology, and they can be measured with airborne LiDAR or photogrammetry
+\citep{deems2013,painter2016,buhrle2023}. Surveys are expensive, however,
+and most mountain basins have never been flown.
+
+Convolutional networks trained on terrain and satellite snow-cover inputs
+reproduce 1\,m HS maps inside the basin where they were trained
+\citep{betato2025mapunet}. The evaluation of these models, and of most
+statistical HS models, splits the data in time (new winters over surveyed
+terrain) or in space (new terrain in the same basin). Both settings leave
+open the case that would justify a network over simpler alternatives: a
+basin where no survey exists. There, two things are missing. The level of
+the snowpack on a given date (how much snow there is) is not known, and the
+spatial pattern (where there is more or less snow) has to come entirely
+from what was learned elsewhere. Spatial cross-validation studies show that
+models extrapolated outside the conditions of their training data degrade in
+ways that random splits hide \citep{roberts2017,meyer2021}, and no study has
+measured this for learned HS patterns between mountain ranges with a test
+fixed in advance.
+
+This study asks whether the spatial pattern of HS learned by a network in
+one basin transfers to a different basin, and treats the level as a
+separate problem. We use two basins with repeated 1\,m HS maps and very
+different settings: Davos in the Swiss Alps and Izas in the Central
+Pyrenees. The questions are:
+\begin{enumerate}
+  \item[Q1.] Does a network trained only in basin A reproduce the HS
+  pattern in basin B better than a Random Forest (RF) trained on the same
+  data of A, and better than the best single input channel? (H1, H2)
+  \item[Q2.] How much is lost relative to a network trained in basin B?
+  (H3)
+  \item[Q3.] Does training on both basins, or on a level-free target,
+  change the answer? (H4)
+  \item[Q4.] What does the transferred network rely on, and can it be
+  combined with station-derived levels into a usable map?
+\end{enumerate}
+
+The contributions are:
+\begin{itemize}
+  \item a bidirectional cross-basin test of learned 1\,m HS patterns between
+  the Alps and the Pyrenees, with decision rules, baselines and data splits
+  registered before any cross-basin evaluation, a development evaluation on
+  the destination validation data, and a single frozen confirmation on
+  untouched data;
+  \item an evaluation that separates pattern from level, with a
+  level-invariant main metric and level-corrected secondary metrics,
+  compared against a Random Forest on identical inputs and the best single
+  channel;
+  \item an analysis of the asymmetry between directions: reference networks
+  trained in the destination basin under temporal and spatial splits,
+  normalisation, epoch and tiling sensitivity, a training-size control, and
+  channel-group permutation importance;
+  \item a demonstration of the transferred pattern combined with the level
+  given by automatic weather stations in Davos.
+\end{itemize}
+
+Section~\ref{sec:related} reviews related work. Section~\ref{sec:data}
+describes the two basins, the inputs and the data splits.
+Section~\ref{sec:methods} presents the models, the experimental design, the
+metrics and the decision rules. Section~\ref{sec:results} reports the
+results and Section~\ref{sec:analysis} analyses the asymmetry and the
+limitations. Section~\ref{sec:conclusions} answers the questions above.

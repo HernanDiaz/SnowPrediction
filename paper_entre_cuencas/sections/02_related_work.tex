@@ -1,0 +1,55 @@
+\section{Related work}
+\label{sec:related}
+
+\subsection{Terrain-based statistical models of snow depth}
+
+The spatial distribution of HS in alpine terrain has long been modelled
+from terrain descriptors: elevation, slope, aspect, curvature or
+topographic position, and wind-exposure indices such as the maximum upwind
+slope $S_x$ \citep{elder1991,winstral2002,molotch2005,winstral2013}.
+Regression trees and Random Forests \citep{breiman2001} on these
+descriptors are strong baselines for HS and snow water equivalent
+\citep{broxton2019,king2020}. Repeated surveys show that the pattern is
+largely stable between years and is controlled by topography and wind
+\citep{revuelto2014,lopezmoreno2013,mott2018}. These models are fitted and
+evaluated within one basin; how their terrain relationships hold in another
+mountain range is rarely tested.
+
+\subsection{Deep learning for high-resolution snow depth}
+
+Convolutional networks of the U-Net family \citep{ronneberger2015,zhang2018,
+jha2019} map multi-channel terrain and remote-sensing stacks to HS at metre
+scale. MAPunet \citep{betato2025mapunet} predicted HS at 5\,m in Davos from
+terrain and snow-cover inputs with a masked pixel-wise loss. Neural
+networks have also been used to estimate snow variables from station and
+satellite data \citep{ntokas2021,mital2022}. These studies evaluate on new
+dates or new areas of the training basin; none trains in one mountain range
+and evaluates in another with no snow data from the destination.
+
+\subsection{Evaluating spatial patterns}
+
+Pixel-wise scores mix pattern and level: a map with the right pattern but a
+wrong mean scores badly, and a smooth map near the mean scores well.
+Pattern-oriented metrics such as the Spatial Efficiency metric \SPAEF{}
+\citep{koch2018,demirel2018} combine correlation, variability ratio and
+histogram overlap, and a bias-aware variant has been proposed
+\citep{karpasitis2026}. For transfer, where the level of the destination
+basin is unknown, a metric that ignores the level is needed to isolate what
+the network has learned about the pattern.
+
+\subsection{Transferability and pre-registration}
+
+Spatial and blocked cross-validation show that random splits overestimate
+the skill of models applied outside their training domain
+\citep{roberts2017,meyer2021}. Pre-registration, fixing hypotheses,
+analyses and decision rules before seeing the data, protects confirmatory
+tests from choices made after the results are known \citep{nosek2018}. It
+is common in clinical and behavioural sciences and rare in geoscientific
+machine learning.
+
+\subsection{Gap}
+
+No study has tested, with a design fixed in advance and in both
+directions, whether a learned 1\,m HS pattern transfers between mountain
+ranges, against baselines that use the same inputs. This study fills that
+gap.

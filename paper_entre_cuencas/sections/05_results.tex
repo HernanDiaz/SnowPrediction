@@ -1,0 +1,123 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Decision on transfer (H1, H2)}
+\label{subsec:res_main}
+
+Table~\ref{tab:main} gives the main metric for both directions. In the
+development evaluation, the \DtoI{} network exceeds the RF in all three
+seeds (\dev{0.450}, \dev{0.473} and \dev{0.473} against \dev{0.415}) by a
+mean margin of \dev{0.050}, above the threshold of \dev{0.026}; it also
+exceeds the best channel (\dev{0.391}). H1 and H2 hold. In the \ItoD{}
+direction the network (\dev{0.493}~$\pm$~\dev{0.005}) stays below the RF
+(\dev{0.503}) and the best channel (\dev{0.500}) in all seeds; H1 and H2 do
+not hold. The registered development verdict is therefore transfer in one
+direction. The confirmation gives \pend{confirmation verdict}.
+
+\begin{table}[t]
+  \centering
+  \caption{Mean per-tile correlation $\rt$ in the destination basin.
+  Network: seeds 7/42/123 and mean $\pm$ standard deviation. Threshold:
+  twice the seed standard deviation. Dev.: development (destination
+  validation); Conf.: confirmation (untouched test data).}
+  \label{tab:main}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lcccc}
+    \toprule
+    & \multicolumn{2}{c}{\DtoI{}} & \multicolumn{2}{c}{\ItoD{}} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    & Dev. & Conf. & Dev. & Conf. \\
+    \midrule
+    Network B (seeds) & \dev{0.450/0.473/0.473} & \pend{} & \dev{0.491/0.489/0.499} & \pend{} \\
+    Network B (mean) & \dev{0.465~$\pm$~0.013} & \pend{} & \dev{0.493~$\pm$~0.005} & \pend{} \\
+    RF & \dev{0.415} & \pend{} & \dev{0.503} & \pend{} \\
+    Best channel & \dev{0.391} & \pend{} & \dev{0.500} & \pend{} \\
+    Diff.\ vs RF / threshold & \dev{0.050 / 0.026} & \pend{} & \dev{$-$0.010 / 0.010} & \pend{} \\
+    H1 / H2 & \dev{yes / yes} & \pend{} & \dev{no / no} & \pend{} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Secondary metrics}
+\label{subsec:res_secondary}
+
+The secondary metrics do not all rank the models in the same way
+(Table~\ref{tab:secondary}). In both directions the network has a higher
+\SPAEF{} than the RF (\DtoI{} \dev{0.190} against \dev{0.151}; \ItoD{}
+\dev{0.370} against \dev{0.312}), and a lower level-corrected $R^2$
+(\dev{0.172} against \dev{0.228}; \dev{0.230} against \dev{0.310}). After
+aggregation to 5 and 10\,m, the \DtoI{} network stays above the RF, and the
+\ItoD{} ranking reverses: the network is above the RF at 5\,m (\dev{0.512}
+against \dev{0.498}) and 10\,m (\dev{0.502} against \dev{0.481}), while it
+is below at 1\,m. On the Izas area
+common to all surveys, the \DtoI{} network reaches \dev{0.550} against
+\dev{0.448} for the RF. On the descriptive Izas 2025 data, the \DtoI{}
+network and the RF are equal (\dev{0.570} and \dev{0.573}).
+
+\begin{table}[t]
+  \centering
+  \caption{Secondary metrics in the destination basin (development).
+  Network: mean over three seeds.}
+  \label{tab:secondary}
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    & \multicolumn{2}{c}{\DtoI{}} & \multicolumn{2}{c}{\ItoD{}} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    & Network & RF & Network & RF \\
+    \midrule
+    \SPAEF{} & \dev{0.190} & \dev{0.151} & \dev{0.370} & \dev{0.312} \\
+    $\rt$ at 5\,m & \dev{0.476} & \dev{0.425} & \dev{0.512} & \dev{0.498} \\
+    $\rt$ at 10\,m & \dev{0.472} & \dev{0.424} & \dev{0.502} & \dev{0.481} \\
+    $R^2$, level corrected & \dev{0.172} & \dev{0.228} & \dev{0.230} & \dev{0.310} \\
+    MAE, level corrected (m) & \dev{0.365} & \dev{0.350} & \dev{0.428} & \dev{0.409} \\
+    $\rt$, Izas common area & \dev{0.550} & \dev{0.448} & -- & -- \\
+    $\rt$, Izas 2025 (descriptive) & \dev{0.570} & \dev{0.573} & -- & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Loss relative to the destination basin (H3)}
+\label{subsec:res_h3}
+
+Networks trained in the destination basin are better than the transferred
+ones (Table~\ref{tab:h3}). Under the temporal split the gap is \dev{0.135}
+in Izas (\dev{0.600} against \dev{0.465}) and \dev{0.194} in Davos
+(\dev{0.687} against \dev{0.493}). The spatial split, which evaluates on
+areas never seen in training, is closer to the transfer setting: there the
+gap is \dev{0.172} in Izas and \dev{0.113} in Davos. The within-basin RF
+reaches \dev{0.504} in Izas and \dev{0.577} in Davos. The temporal and
+spatial references are evaluated on different validation sets and are not
+directly comparable with each other.
+
+\begin{table}[t]
+  \centering
+  \caption{Within-basin references and transferred network ($\rt$, mean
+  $\pm$ standard deviation over three seeds, development).}
+  \label{tab:h3}
+  \small
+  \begin{tabular}{lcc}
+    \toprule
+    & Izas & Davos \\
+    \midrule
+    Within-basin network, temporal split & \dev{0.600~$\pm$~0.004} & \dev{0.687~$\pm$~0.039} \\
+    Within-basin RF, temporal split & \dev{0.504} & \dev{0.577} \\
+    Within-basin network, spatial split & \dev{0.638~$\pm$~0.021} & \dev{0.606~$\pm$~0.007} \\
+    Transferred network & \dev{0.465~$\pm$~0.013} & \dev{0.493~$\pm$~0.005} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Relative and joint networks (H4)}
+\label{subsec:res_h4}
+
+\pend{Relative networks (Davos, Izas) and joint network: results pending
+(training in progress).}
+
+\subsection{Transferred pattern with station level}
+\label{subsec:res_stations}
+
+\pend{Davos validation and confirmation: $R^2$, MAE and bias for the
+station, factor and observed levels; flat-map floor and within-basin
+ceiling.}

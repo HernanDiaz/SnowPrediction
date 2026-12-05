@@ -1,0 +1,148 @@
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Problem}
+
+For a survey date $d$ in basin $b$, let $x_{b,d}\in\mathbb{R}^{26\times
+H\times W}$ be the input channels of a tile and $h_{b,d}\in\mathbb{R}^{H\times
+W}$ the observed HS, defined on the set $\Omega$ of valid pixels. A model
+$f$ trained on the training tiles of an origin basin $A$ predicts
+$\hat h = f(x_{B,d})$ for tiles of a destination basin $B$, without any HS
+from $B$ in training or model selection. We write
+\begin{equation}
+  h_{b,d}(p) = L_{b,d}\, s_{b,d}(p),
+  \label{eq:level_pattern}
+\end{equation}
+where $L_{b,d}$ is the mean HS of the date (level) and $s_{b,d}$ the
+relative pattern. The level depends on the weather of each winter and is
+not inferable from terrain; the test concerns the pattern.
+
+\subsection{Models}
+\label{subsec:models}
+
+\paragraph{Network (B).} A ResUNet++ \citep{jha2019} with four encoder
+levels (64, 128, 256 and 512 feature maps), group normalisation (8 groups),
+dropout 0.077 and a linear output in metres. It is trained with a mean
+squared error restricted to valid pixels, AdamW (learning rate
+$1.287\times10^{-4}$, weight decay $1.239\times10^{-4}$), batch size 8,
+gradient clipping at 1, no data augmentation, for 50 epochs without early
+stopping. The hyperparameters come from a previous search in Izas and are
+used unchanged in both basins (Table~\ref{tab:hyper}). The weights of the
+epoch with the lowest validation loss of the origin basin are kept
+(best-val). Three seeds (7, 42, 123) are trained per configuration.
+
+\paragraph{Random Forest (RF).} Same inputs (the 26 normalised channels) and
+same training tiles as the network, 150 random valid pixels per tile,
+target HS in metres; 300 trees, maximum depth 15, $\log_2$ features per
+split, minimum leaf size 1, seed 42 \citep{breiman2001}. Settings were fixed
+before training and not tuned.
+
+\paragraph{Best single channel.} Among the 26 normalised channels and both
+signs, the one with the highest mean per-tile correlation with HS over all
+training tiles of the origin basin. In both basins this is the 1\,m TPI
+with negative sign (mean training correlation 0.475 in Izas, 0.562 in
+Davos).
+
+\paragraph{Relative and joint networks (H4).} The relative network is the
+same architecture trained on $s_{b,d}=h_{b,d}/L_{b,d}$, so that it learns
+only the pattern. The joint network is the relative network trained on the
+union of both training sets; its best epoch minimises the sum of the two
+validation losses (Davos has about four times more tiles).
+
+\paragraph{Within-basin references (H3).} The network B trained and
+evaluated in the destination basin under the temporal split, and under the
+spatial split of Section~\ref{subsec:splits}.
+
+\begin{table}[t]
+  \centering
+  \caption{Network hyperparameters (identical in both basins and for all
+  networks).}
+  \label{tab:hyper}
+  \small
+  \begin{tabular}{ll}
+    \toprule
+    Parameter & Value \\
+    \midrule
+    Encoder feature maps & 64, 128, 256, 512 \\
+    Normalisation & group normalisation, 8 groups \\
+    Dropout & 0.077 \\
+    Optimiser & AdamW, lr $1.287\times10^{-4}$, weight decay $1.239\times10^{-4}$ \\
+    Batch size / epochs & 8 / 50, no early stopping \\
+    Loss & masked mean squared error \\
+    Gradient clipping & 1.0 \\
+    Augmentation & none \\
+    Epoch selection & lowest validation loss of the origin basin \\
+    Seeds & 7, 42, 123 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Experimental design and pre-registration}
+\label{subsec:design}
+
+The protocol (hypotheses, models, metrics, decision rules and where each
+is evaluated) was written and approved on 2 December 2026, before any model
+of one basin was evaluated on the other. Every later change was added as a
+dated entry before the affected results were seen; the full record is
+provided as supplementary material (Table~S1). The evaluation has two
+stages:
+\begin{itemize}
+  \item Development: destination validation data (Izas 2024 for
+  \DtoI{}, Davos 2022--2023 for \ItoD{}). These data had been used before
+  for model selection within each basin, so this stage is not independent.
+  \item Confirmation, run once with all models frozen: the Davos test
+  (2024--2026), never opened, for \ItoD{}, and the Izas 2025--26 season,
+  never opened, for \DtoI{}. Izas 2025 was inspected in earlier work and is
+  reported only as descriptive.
+\end{itemize}
+
+\subsection{Metrics}
+\label{subsec:metrics}
+
+\paragraph{Main metric.} For each tile with at least 100 pixels that are
+valid and have observed HS above 0.01\,m, the Pearson correlation between
+observed and predicted HS; $\rt$ is the unweighted mean over tiles. It is
+invariant to the level of the prediction.
+
+\paragraph{Secondary metrics.} \SPAEF{} per tile over the same pixels
+\citep{koch2018}; $\rt$ after aggregation to 5 and 10\,m; and $R^2$ and mean
+absolute error (MAE, m) after a level correction in which the prediction of
+each date is rescaled so that its mean equals the observed mean of that
+date ($R^2$ is the mean of the per-date values). In Izas, $\rt$ is also
+computed on the area common to all 27 surveys, because the surveyed area
+changes between dates. All metrics are reported per seed and as mean and
+standard deviation over seeds ($n-1$).
+
+\subsection{Decision rules}
+\label{subsec:rules}
+
+For each direction, on the destination data:
+\begin{itemize}
+  \item H1 holds if $\rt$ of the network exceeds that of the RF for all three
+  seeds and the difference between the seed mean and the RF exceeds twice
+  the seed standard deviation.
+  \item H2 holds with the same rule against the best single channel.
+  \item H3 and H4 are reported without a criterion.
+\end{itemize}
+Transfer is declared only if H1 holds in both directions; if it holds in
+one, the result is reported as such. Only the network B with best-val
+weights decides.
+
+\subsection{Pattern combined with station level}
+\label{subsec:stations_method}
+
+In Davos, the transferred pattern is turned into an HS map by rescaling the
+prediction of each date so that its mean over the surveyed pixels equals a
+level $L$. Three levels are compared: the mean HS of the nine IMIS stations
+on the survey date; a station factor for the date multiplied by the mean
+historical HS of the Davos training dates; and the observed mean (oracle).
+A flat map at the same level is the floor and the within-basin networks
+are the ceiling. Metrics are $R^2$, MAE and bias in metres. This analysis
+was registered before it was run and is descriptive.
+
+\subsection{Computing environment}
+
+Training and evaluation ran on one workstation (AMD Ryzen 5 3400G, 32\,GB
+RAM, NVIDIA GeForce RTX 5060 Ti with 16\,GB) under Windows 10, with Python
+3.13.3, PyTorch 2.11.0 (CUDA 12.8), scikit-learn 1.8.0 and NumPy 2.4.4. One
+50-epoch training took about 5\,h in Izas and 8\,h in Davos.

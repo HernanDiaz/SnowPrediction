@@ -1,0 +1,29 @@
+\begin{abstract}
+Deep networks predict snow depth (HS) at 1\,m resolution well inside the
+basin where they were trained, but the case that justifies them is a basin
+that has never been surveyed. We test whether the spatial pattern of HS
+learned in one basin transfers to another, separating the pattern (where
+there is more or less snow) from the level (how much snow there is on a
+given date). A ResUNet++ is trained on 26 terrain and Sentinel-2 snow-cover
+channels in Davos (Swiss Alps, 10 photogrammetric surveys, 2017--2026) and
+in Izas (Central Pyrenees, 27 LiDAR surveys, 2021--2025), and applied to the
+other basin without any snow information from it. The test was registered
+before any cross-basin evaluation: in each direction, the network must
+exceed a Random Forest trained on the same inputs and the best single input
+channel in mean per-tile Pearson correlation, in all three training seeds
+and by more than twice the seed standard deviation; transfer is declared
+only if this holds in both directions. In the development evaluation the
+test holds for \DtoI{} (network \dev{0.465}, Random Forest \dev{0.415}, best
+channel \dev{0.391}) and fails for \ItoD{} (\dev{0.493} against
+\dev{0.503} and \dev{0.500}). The confirmation on untouched data
+(Davos 2024--2026, Izas 2025--26) gives \pend{confirmation}.
+\pend{Relative and joint networks, channel-group importance, and the
+combination with station-derived levels in Davos.} Most of what transfers
+is terrain information, and the transferred pattern needs an independent
+estimate of the level to become a usable map.
+\end{abstract}
+
+\begin{keyword}
+snow depth \sep deep learning \sep transfer \sep spatial generalisation
+\sep pre-registration \sep SPAEF
+\end{keyword}
