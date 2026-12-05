@@ -42,3 +42,5 @@ salta entrenamiento de ec_izas_esp_B_s123 (ya entrenada)
 salta entrenamiento de ec_davos_esp_B_s42 (ya entrenada)
 salta entrenamiento de ec_davos_esp_B_s7 (ya entrenada)
 [2026-12-04 22:40:18] empieza ec_davos_esp_B_s123 (commit 2f403ed, intento 1, 19 GB libres)
+[2026-12-05 03:23:48] fin ec_davos_esp_B_s123: estado 0, 283 min
+[2026-12-05 03:25:12] empieza ec_izas_rel_s42 (commit 2f403ed, intento 1, 25 GB libres)

@@ -651,9 +651,10 @@ validación de franjas de Davos (963 teselas), sin fallos. No decide H1/H2.
 Para comparar (validaciones distintas): red B de Davos con partición temporal,
 0,687 en su validación temporal (2022-23). Al revés que en Izas (espacial
 0,638 > temporal 0,600), en Davos la partición espacial es más difícil que la
-temporal. Una explicación posible, sin contrastar: Davos tiene más fechas y
-un terreno más variado entre franjas, de modo que ubicaciones nuevas pesan
-más que años nuevos; en Izas el año de validación (2024) es el difícil.
+temporal. Una explicación posible, sin contrastar: Davos cubre más
+superficie con un terreno más variado entre franjas, de modo que las
+ubicaciones nuevas pesan más que los años nuevos; en Izas el año de
+validación (2024) es el difícil.
 Referencia para la transferencia: Izas → Davos (0,493) queda a 0,11 de la red
 espacial propia de Davos; Davos → Izas (0,465) a 0,17 de la espacial de Izas.
 Sigue el paso 2 (redes relativas y conjunta).
