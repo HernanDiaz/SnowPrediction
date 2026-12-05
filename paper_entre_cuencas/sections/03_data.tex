@@ -141,9 +141,11 @@ or cloud; it is snow if the normalised difference snow index (NDSI,
 bands 3 and 11) exceeds 0.40 with red reflectance above 0.20, or, above
 a snow line 200\,m below the lowest 100\,m elevation band with more than
 10\,\% snow, if NDSI exceeds 0.15 with red above 0.04, or if the scene
-classification marks it as snow. In Izas the classified images are at
-10\,m \todo{origin of the Izas snow-cover images (product and
-reference)}. For a survey on day $t$ the channels are: the snow mask and
+classification marks it as snow. In Izas the classified images, at
+10\,m, were produced as the snow cover extent maps of MAPunet
+\citep{betato2025mapunet}, that is, with Let-It-Snow applied to
+Sentinel-2 \citep{gascoin2019} and clouds removed with the Sen2Cor scene
+classification. For a survey on day $t$ the channels are: the snow mask and
 the observed mask of the most recent image in $[t-2\,\mathrm{d},t]$; and,
 for windows $W=15$, 30 and 60 days over $[t-W,t)$, the snow persistence
 $n_{\mathrm{snow}}/n_{\mathrm{clear}}$ (0 when $n_{\mathrm{clear}}=0$) and
@@ -208,8 +210,8 @@ elevation model by swisstopo \citep{swissalti3d}, the IMIS station series
 by SLF \citep{imis}, and Sentinel-2 Level-2A reflectances are read from the
 Microsoft Planetary Computer \citep{planetarycomputer}. The Izas snow depth
 maps and elevation model belong to IPE--CSIC \todo{availability: on request
-/ repository}; the origin of the Izas snow-cover images is given in
-Section~\ref{subsec:channels}.
+/ repository}; the Izas snow-cover images are derived from Sentinel-2 as
+in MAPunet (Section~\ref{subsec:channels}).
 
 \begin{table}[t]
   \centering
@@ -227,7 +229,7 @@ Section~\ref{subsec:channels}.
     Sentinel-2 L2A & Davos & 10--20\,m & Copernicus, via Microsoft Planetary Computer \citep{planetarycomputer} \\
     Snow depth maps & Izas & 1\,m, 2021--2026 & IPE--CSIC \todo{reference} \\
     Elevation model & Izas & 1\,m & IPE--CSIC \todo{reference} \\
-    Snow cover & Izas & 10\,m & \todo{product and reference} \\
+    Snow cover & Izas & 10\,m & Sentinel-2, Let-It-Snow as in MAPunet \citep{gascoin2019,betato2025mapunet} \\
     \bottomrule
   \end{tabular}
 \end{table}
