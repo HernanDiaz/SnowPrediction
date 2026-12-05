@@ -25,9 +25,13 @@ ways that random splits hide \citep{roberts2017,meyer2021}, and no study has
 measured this for learned HS patterns between mountain ranges with a test
 fixed in advance.
 
-This study asks whether the spatial pattern of HS learned by a network in
-one basin transfers to a different basin, and treats the level as a
-separate problem. We use two basins with repeated 1\,m HS maps and very
+This study asks whether the spatial pattern of HS learned by a deep
+network in one basin transfers to a different basin, and treats the level
+as a separate problem. In machine-learning terms, this is out-of-distribution
+generalisation of a convolutional network under domain shift: terrain,
+climate, survey technique and satellite conditions all change between
+basins, and no labelled data from the target domain are available for
+training or model selection. We use two basins with repeated 1\,m HS maps and very
 different settings: Davos in the Swiss Alps and Izas in the Central
 Pyrenees. The questions are:
 \begin{enumerate}

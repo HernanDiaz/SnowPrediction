@@ -11,9 +11,13 @@ la confirmación cambia el veredicto, el título y el mensaje cambian con ella
 **Revista:** Computers & Geosciences (alternativa: Environmental Modelling &
 Software).
 
-**Título provisional (si se confirma la asimetría):** *Learned 1 m snow depth
-patterns transfer asymmetrically between the Alps and the Pyrenees: a
-pre-registered cross-basin test*.
+**Título provisional (4-12-2026, con «deep learning» por ser de
+informática):** *Do deep learning models of 1 m snow depth transfer between
+mountain ranges? A pre-registered test between the Alps and the Pyrenees*.
+Es neutro respecto al resultado, así que vale para cualquier escenario de
+la confirmación. Si se confirma la asimetría, alternativa afirmativa:
+*Deep learning models of 1 m snow depth transfer asymmetrically between the
+Alps and the Pyrenees: a pre-registered test*.
 
 **Resolución de 1 m como rasgo propio.** Todo el experimento (entradas,
 predicción y evaluación) es a 1 m. Es poco habitual en transferencia entre
