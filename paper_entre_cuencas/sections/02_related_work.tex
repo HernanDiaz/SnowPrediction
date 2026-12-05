@@ -1,8 +1,6 @@
 \section{Related work}
 \label{sec:related}
 
-\subsection{Measuring snow depth at high resolution}
-
 Airborne LiDAR maps HS at sub-metre resolution with errors of about a
 decimetre by differencing snow-on and snow-free surface models
 \citep{deems2013}. Photogrammetry from aeroplanes and unmanned aerial
@@ -13,8 +11,6 @@ of winter \citep{buhrle2023}. Satellite products cover whole mountain ranges
 but at 100\,m to 1\,km \citep{lievens2022}. Repeated high-resolution maps
 therefore exist only for a few basins, which is what makes a model that
 transfers between basins valuable.
-
-\subsection{Statistical and machine-learning models of snow depth}
 
 The spatial distribution of HS has long been modelled from terrain
 descriptors (elevation, slope, aspect, curvature, topographic position) and
@@ -34,8 +30,6 @@ al.~\citep{revuelto2020} reported that RF could not reproduce the HS
 distribution at sites not included in training. Whether terrain--snow
 relationships learned in one basin hold in another remains untested at
 metre scale.
-
-\subsection{Deep learning for snow depth mapping}
 
 Encoder--decoder
 convolutional networks of the U-Net family
@@ -59,8 +53,6 @@ new areas of the region where they were trained; none has been trained in
 one mountain range and evaluated in another without snow data from the
 destination.
 
-\subsection{Evaluating spatial patterns}
-
 Pixel-wise scores mix pattern and level: a map with the right pattern but a
 wrong mean scores badly, and a smooth map near the mean scores well.
 Pattern-oriented metrics such as the Spatial Efficiency metric \SPAEF{}
@@ -70,8 +62,6 @@ histogram overlap, and a bias-aware variant has been proposed
 metric that ignores the level is needed to isolate what a network has
 learned about the pattern; such a separation has not been used to assess
 transfer.
-
-\subsection{Generalisation beyond the training domain}
 
 In remote sensing, models trained on one region degrade on another because
 of domain shift, and domain adaptation methods exploit unlabelled or
@@ -88,17 +78,13 @@ from the Swiss Alps to the Pyrenees \citep{perezguillen2026}. Cross-basin
 transfer without any target HS is the strictest of these settings, and it
 has not been measured for learned HS patterns at metre scale.
 
-\subsection{Pre-registration}
-
 Pre-registration fixes hypotheses, analyses and decision rules before the
 data are seen, which separates confirmatory tests from exploratory choices
 made after the results are known \citep{nosek2018}. It is common in
 clinical and behavioural research and rare in geoscientific machine
 learning, where evaluation data are often reused for model selection.
 
-\subsection{Gap}
-
-Deep HS models have not been applied at 1\,m from terrain and satellite
+In summary, deep HS models have not been applied at 1\,m from terrain and satellite
 inputs, and no study has tested, with a design fixed in advance and in both
 directions, whether a deep network's 1\,m HS pattern transfers between
 mountain ranges, separating pattern from level and comparing against
