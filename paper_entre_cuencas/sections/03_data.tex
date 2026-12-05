@@ -62,33 +62,119 @@ to May 2025 at several dates per season (Table~\ref{tab:data}); the
   \end{tabular}
 \end{table}
 
+\subsection{Data sources}
+\label{subsec:sources}
+
+Table~\ref{tab:sources} lists the origin of every dataset. All Davos inputs
+and targets are open: the SLF snow depth maps are published on EnviDat
+under the Open Database Licence \citep{slf_envidat}, the swissALTI3D
+elevation model by swisstopo \citep{swissalti3d}, the IMIS station series
+by SLF \citep{imis}, and Sentinel-2 Level-2A reflectances are read from the
+Microsoft Planetary Computer \citep{planetarycomputer}. The Izas snow depth
+maps and elevation model belong to IPE--CSIC \todo{availability: on request
+/ repository}; the origin of the Izas snow-cover images is given in
+Section~\ref{subsec:channels}.
+
+\begin{table}[t]
+  \centering
+  \caption{Data sources.}
+  \label{tab:sources}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{p{0.21\linewidth}p{0.10\linewidth}p{0.23\linewidth}p{0.36\linewidth}}
+    \toprule
+    Dataset & Basin & Resolution & Provider and access \\
+    \midrule
+    Snow depth maps & Davos & 0.5\,m, 2017--2026 & SLF, EnviDat, doi:10.16904/envidat.418 \citep{slf_envidat} \\
+    Elevation model & Davos & 0.5\,m & swisstopo swissALTI3D \citep{swissalti3d} \\
+    Station HS & Davos & daily & SLF IMIS network \citep{imis} \\
+    Sentinel-2 L2A & Davos & 10--20\,m & Copernicus, via Microsoft Planetary Computer \citep{planetarycomputer} \\
+    Snow depth maps & Izas & 1\,m, 2021--2026 & IPE--CSIC \todo{reference} \\
+    Elevation model & Izas & 1\,m & IPE--CSIC \todo{reference} \\
+    Snow cover & Izas & 10\,m & \todo{product and reference} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 \subsection{Input channels}
 \label{subsec:channels}
 
-Both basins share the same 26 input channels, computed with the same code
-and in the same units (Table~\ref{tab:channels}). No channel contains snow
-depth, and no snow-depth climatology is used: in an unsurveyed basin
-neither exists.
+Both basins share the same 26 input channels, with the same formulas and
+units (Table~\ref{tab:channels}, Fig.~\ref{fig:channels}). No channel
+contains snow depth, and no snow-depth climatology is used: in an
+unsurveyed basin neither exists.
 
-\begin{itemize}
-  \item Terrain at 1\,m (5 channels): elevation, slope, northness,
-  eastness and topographic position index (TPI), from swissALTI3D (Davos,
-  0.5\,m averaged to 1\,m) and the Izas 1\,m DEM.
-  \item Terrain at 5\,m (5 channels): the same derivatives from the DEM
-  aggregated to 5\,m.
-  \item Wind shelter (8 channels): $S_x$ \citep{winstral2002} for eight
-  azimuths with a 200\,m search distance, computed with one identical
-  implementation in both basins. The variant was chosen before training
-  with a criterion fixed in advance that used only the training seasons of
-  each basin.
-  \item Sentinel-2 snow cover (8 channels, the only dynamic inputs): snow
-  and observed (cloud-free) masks from the most recent image within two
-  days before the survey, snow persistence (snow days over clear days) and
-  clear-sky fraction over 15, 30 and 60 days before the survey, computed at
-  10\,m and resampled to 1\,m. \todo{snow-cover source per basin:
-  Theia/Let-It-Snow in Izas \citep{gascoin2019}, a simplified Let-It-Snow
-  classification in Davos.}
-\end{itemize}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig02_channels.pdf}
+  \caption{The 26 input channels and the observed snow depth (HS) for one
+  $256\times256$\,m training tile of each basin (Davos, 6 April 2020; Izas,
+  2 February 2021), before normalisation. Diverging colours are centred on
+  zero; $a_E$, $a_N$ span $[-1,1]$ and the snow-cover channels $[0,1]$.}
+  \label{fig:channels}
+\end{figure}
+
+\paragraph{Terrain at 1\,m (5 channels).} The elevation model $z$ is the
+Izas 1\,m DEM and, in Davos, swissALTI3D at 0.5\,m averaged over
+$2\times2$ cells. With the gradient $\nabla z=(\partial z/\partial E,
+\partial z/\partial N)$ from central differences, the channels are the
+elevation, the slope $\arctan|\nabla z|$ in degrees, the two components of
+the unit uphill direction,
+\begin{equation}
+  a_E=\frac{\partial z/\partial E}{|\nabla z|},\qquad
+  a_N=\frac{\partial z/\partial N}{|\nabla z|}
+  \label{eq:aspect}
+\end{equation}
+($a_E=1$, $a_N=0$ on flat cells), and the topographic position index,
+the elevation minus the mean of the surrounding $31\times31$ cells without
+the centre cell,
+\begin{equation}
+  \mathrm{TPI}(p)=z(p)-\frac{1}{960}\sum_{q\in W_{31}(p),\,q\neq p} z(q),
+  \label{eq:tpi}
+\end{equation}
+a window of 31\,m. $a_E$ and $a_N$ are the negated eastness and
+northness of the usual aspect convention; they carry the same
+information.
+
+\paragraph{Terrain at 5\,m (5 channels).} The same five quantities on the
+elevation model averaged over $5\times5$ cells (in Izas a 5\,m model that
+equals this average to $10^{-4}$\,m), so that the TPI window covers
+155\,m, then resampled bilinearly to 1\,m.
+
+\paragraph{Wind shelter (8 channels).} The maximum upwind slope of
+\citet{winstral2002} for the azimuths $A=0^\circ,45^\circ,\dots,315^\circ$
+(direction the wind comes from, clockwise from north),
+\begin{equation}
+  S_x^A(p)=\max_{0<d_k\le 200\,\mathrm{m}}
+  \arctan\frac{z(p_k)-z(p)}{d_k},
+  \label{eq:sx}
+\end{equation}
+in degrees, where $p_k$ are the cells along a single ray from $p$
+towards $A$, stepping one cell at a time (1\,m, or $\sqrt2$\,m on the
+diagonals). Positive values are sheltered, negative values exposed. The
+same implementation is used in both basins. This variant was chosen before
+training, against a seven-ray $30^\circ$ sector and a 5\,m version, with a
+criterion fixed in advance that used only the training seasons of each
+basin.
+
+\paragraph{Sentinel-2 snow cover (8 channels, the only dynamic inputs).}
+Each Sentinel-2 image is classified into not observed, snow-free and snow.
+In Davos the classification is a simplified Let-It-Snow
+\citep{gascoin2019} applied to Level-2A reflectances at 20\,m: a pixel is
+not observed if the scene classification marks it as no data, defective
+or cloud; it is snow if the normalised difference snow index (NDSI,
+bands 3 and 11) exceeds 0.40 with red reflectance above 0.20, or, above
+a snow line 200\,m below the lowest 100\,m elevation band with more than
+10\,\% snow, if NDSI exceeds 0.15 with red above 0.04, or if the scene
+classification marks it as snow. In Izas the classified images are at
+10\,m \todo{origin of the Izas snow-cover images (product and
+reference)}. For a survey on day $t$ the channels are: the snow mask and
+the observed mask of the most recent image in $[t-2\,\mathrm{d},t]$; and,
+for windows $W=15$, 30 and 60 days over $[t-W,t)$, the snow persistence
+$n_{\mathrm{snow}}/n_{\mathrm{clear}}$ (0 when $n_{\mathrm{clear}}=0$) and
+the clear fraction $n_{\mathrm{clear}}/n_{\mathrm{images}}$. Masks and
+counts are resampled bilinearly to 1\,m before the ratios are taken, and
+the results are clipped to $[0,1]$.
 
 \begin{table}[t]
   \centering
@@ -99,16 +185,23 @@ neither exists.
     \toprule
     Group & Channels & Type \\
     \midrule
-    Terrain 1\,m & elevation, slope, northness, eastness, TPI & static \\
+    Terrain 1\,m & elevation, slope, $a_E$, $a_N$, TPI (31\,m) & static \\
     Wind shelter & $S_x$, 200\,m, 8 azimuths & static \\
-    Terrain 5\,m & elevation, slope, northness, eastness, TPI & static \\
+    Terrain 5\,m & elevation, slope, $a_E$, $a_N$, TPI (155\,m) & static \\
     Snow cover & snow, observed; persistence 15/30/60\,d; clear fraction 15/30/60\,d & dynamic \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-Each basin is normalised with constants computed from its own inputs,
-which are available without any survey. Normalising the destination with
+Each basin is normalised with constants computed from the inputs of its
+own training tiles, which are available without any survey: elevation is
+standardised with the mean and standard deviation of the 1\,m model (used
+for both resolutions) and clipped to $\pm3$; TPI is divided by a fixed
+scale (5\,m at 1\,m; 15\,m in Izas and 30\,m in Davos at 5\,m) and clipped
+to $\pm3$; slope and $S_x$ are divided by $90^\circ$; $a_E$, $a_N$ and
+the snow-cover channels are left as they are. Missing values are set to 0,
+and values outside physical limits (DEM edge artefacts) are treated as
+missing. Normalising the destination with
 the constants of the origin basin is a sensitivity analysis
 (Section~\ref{subsec:sens}).
 
