@@ -658,3 +658,26 @@ validación (2024) es el difícil.
 Referencia para la transferencia: Izas → Davos (0,493) queda a 0,11 de la red
 espacial propia de Davos; Davos → Izas (0,465) a 0,17 de la espacial de Izas.
 Sigue el paso 2 (redes relativas y conjunta).
+
+## Registro — 5-12-2026, 19:40: resultados de la red relativa de Izas (paso 2, no decide)
+
+Bloque `ec_izas_rel_s{42,7,123}` terminado (308/314/319 min), evaluado con el
+peso best-val sin fallos (`results/entre_cuencas/eval/ec_izas_rel_*`). Según
+la decisión 1 del protocolo, las redes del paso 2 se informan pero no cambian
+el veredicto. Correlación media por tesela, validación:
+
+| | s7 | s42 | s123 | media ± sd | red B | RF |
+|---|---|---|---|---|---|---|
+| Izas → Davos (destino) | 0,492 | 0,497 | 0,492 | 0,493 ± 0,003 | 0,493 ± 0,005 | 0,503 |
+| Izas propia (2024) | 0,596 | 0,630 | 0,631 | 0,619 ± 0,020 | 0,600 ± 0,004 | 0,504 |
+
+Secundarias en Davos (red relativa / red B): SPAEF 0,369 / 0,370; r a 5 m
+0,510 / 0,512; R² nivel 0,209 / 0,230; MAE nivel 0,433 / 0,428 m. Izas 2025
+(descriptivo): 0,638 ± 0,022 (red B 0,619).
+
+Lectura: quitar el nivel del objetivo no cambia la transferencia Izas →
+Davos; las tres semillas siguen por debajo del RF. En la cuenca propia sube
+algo la correlación con más dispersión entre semillas, y bajan SPAEF y R²
+nivel en la validación de Izas (0,077 frente a 0,129 y −0,75 frente a
+−0,41; en esa validación ya eran bajos con la red B). Sigue `ec_davos_rel`
+(empezó 19:17).

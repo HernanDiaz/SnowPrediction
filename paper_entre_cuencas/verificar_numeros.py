@@ -75,6 +75,18 @@ def chk(nombre, valor, sec, fmt='{:.3f}', ctx=None):
     print(f'{"OK   " if ok else "FALLO"}  {nombre}: {lit} en {sec}')
 
 
+def chk_lit(nombre, lit, sec):
+    """Comprueba un literal ya formateado (p. ej. 'media~$\\pm$~sd')."""
+    t = texto(sec)
+    if lit is None or t is None:
+        res['PEND'] += 1
+        print(f'PEND   {nombre}')
+        return
+    ok = ('\\dev{' + lit + '}') in t
+    res['OK' if ok else 'FALLO'] += 1
+    print(f'{"OK   " if ok else "FALLO"}  {nombre}: {lit} en {sec}')
+
+
 def main():
     for origen, destino in (('davos', 'izas'), ('izas', 'davos')):
         tag = f'{origen}->{destino}'
@@ -151,6 +163,19 @@ def main():
             ctx = ('gap is \\dev{{}} in Izas' if cuenca == 'izas'
                    else 'in Izas and \\dev{{}} in Davos')
             chk(f'{cuenca} brecha espacial', be.mean() - bt_.mean(), '05_results.tex', ctx=ctx)
+
+    # H4: redes relativas (tabla tab:h4 y texto)
+    for origen, destino, otra in (('izas', 'davos', 'davos'), ('davos', 'izas', 'izas')):
+        r = semillas(f'ec_{origen}_rel', destino)
+        lit = None if r is None else f'{r.mean():.3f}~$\\pm$~{r.std(ddof=1):.3f}'
+        chk_lit(f'rel {origen}->{destino} media±sd', lit, '05_results.tex')
+        p = semillas(f'ec_{origen}_rel', origen)
+        lit = None if p is None else f'{p.mean():.3f}~$\\pm$~{p.std(ddof=1):.3f}'
+        chk_lit(f'rel {origen} propia media±sd', lit, '05_results.tex')
+    r = semillas('ec_izas_rel', 'davos')
+    if r is not None:
+        print('   rel izas->davos por semilla', np.round(r, 4), 'todas < RF:',
+              bool((r < metrica('rf_izas', 'davos')).all()))
 
     # control de la permutacion con el mejor canal
     chk('canal davos en Izas, topo1 permutado',

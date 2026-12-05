@@ -112,8 +112,39 @@ directly comparable with each other.
 \subsection{Relative and joint networks (H4)}
 \label{subsec:res_h4}
 
-\pend{Relative networks (Davos, Izas) and joint network: results pending
-(training in progress).}
+Table~\ref{tab:h4} compares the relative networks, trained on HS divided by
+the observed mean of each date, with network B. The relative network of
+Izas gives the same $\rt$ in Davos as network B (\dev{0.493~$\pm$~0.003}
+against \dev{0.493~$\pm$~0.005}); all three seeds stay below the RF
+(\dev{0.503}), so removing the level from the target does not change the
+outcome of \ItoD{}. In its own basin it reaches \dev{0.619~$\pm$~0.020}
+against \dev{0.600} for network B, with a larger spread between seeds.
+\pend{Relative network of Davos (\DtoI{}) and joint network: training in
+progress.}
+
+\begin{table}[t]
+  \centering
+  \caption{Mean per-tile correlation $\rt$ (validation, development stage)
+  of network B, the relative network and the joint network, mean
+  $\pm$ standard deviation over three seeds. Transfer columns are evaluated
+  in the destination basin; own-basin columns use the temporal split.}
+  \label{tab:h4}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lcccc}
+    \toprule
+    & \DtoI{} & \ItoD{} & Izas (own) & Davos (own) \\
+    \midrule
+    Network B & \dev{0.465~$\pm$~0.013} & \dev{0.493~$\pm$~0.005} &
+      \dev{0.600~$\pm$~0.004} & \dev{0.687~$\pm$~0.039} \\
+    Relative network & \pend{} & \dev{0.493~$\pm$~0.003} &
+      \dev{0.619~$\pm$~0.020} & \pend{} \\
+    Joint network & \pend{} & \pend{} & \pend{} & \pend{} \\
+    \midrule
+    RF & \dev{0.415} & \dev{0.503} & \dev{0.504} & \dev{0.577} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \subsection{Transferred pattern with station level}
 \label{subsec:res_stations}
