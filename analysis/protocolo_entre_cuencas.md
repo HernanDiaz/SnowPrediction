@@ -634,3 +634,26 @@ transferencia (sobreajuste a la cuenca de origen). Con `_last` el criterio
 daría lo mismo: Davos → Izas 0,448 frente al RF 0,415 (supera en 3 semillas,
 diferencia 0,033 > 2·sd 0,012); Izas → Davos 0,488 frente al RF 0,503 (no).
 El veredicto registrado (best-val) no cambia.
+
+## Registro — 5-12-2026, 03:35: resultados de la red B de Davos con partición espacial (H3, descriptivo)
+
+Bloque `ec_davos_esp_B_s{42,7,123}` terminado (280/276/283 min; la s123 es el
+reentrenamiento completo tras la parada manual del 4-12). Evaluación en la
+validación de franjas de Davos (963 teselas), sin fallos. No decide H1/H2.
+
+| Semilla | r por tesela | SPAEF | R² nivel | MAE nivel (m) |
+|---|---|---|---|---|
+| 42 | 0,603 | 0,499 | 0,388 | 0,311 |
+| 7 | 0,614 | 0,495 | 0,405 | 0,304 |
+| 123 | 0,601 | 0,476 | 0,398 | 0,307 |
+| media ± sd | 0,606 ± 0,007 | 0,490 | 0,397 | 0,307 |
+
+Para comparar (validaciones distintas): red B de Davos con partición temporal,
+0,687 en su validación temporal (2022-23). Al revés que en Izas (espacial
+0,638 > temporal 0,600), en Davos la partición espacial es más difícil que la
+temporal. Una explicación posible, sin contrastar: Davos tiene más fechas y
+un terreno más variado entre franjas, de modo que ubicaciones nuevas pesan
+más que años nuevos; en Izas el año de validación (2024) es el difícil.
+Referencia para la transferencia: Izas → Davos (0,493) queda a 0,11 de la red
+espacial propia de Davos; Davos → Izas (0,465) a 0,17 de la espacial de Izas.
+Sigue el paso 2 (redes relativas y conjunta).

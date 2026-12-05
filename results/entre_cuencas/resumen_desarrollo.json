@@ -213,7 +213,15 @@
     "sd": 0.03863404230561124
    },
    "H3_rf_propio": 0.5774161994336924,
-   "H3_espacial_propia": null,
+   "H3_espacial_propia": {
+    "por_semilla": {
+     "7": 0.614,
+     "42": 0.6028,
+     "123": 0.6011
+    },
+    "media": 0.6059974010091597,
+    "sd": 0.007022602982892681
+   },
    "secundarias_red_B": {
     "spaef_tesela": {
      "por_semilla": {
