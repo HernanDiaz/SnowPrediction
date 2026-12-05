@@ -131,10 +131,13 @@ def main():
         arrow(ax, (xb, yg), (xb, dtop), color=C_SKIP, ls="--", lw=1.0)
         ax.text((xa + xb) / 2 + 0.05, yg + 0.025, f"skip e{k}", ha="center", va="bottom",
                 fontsize=FS_R, color=C_DIM)
-    ys1 = ebot[0] + 0.5 * RH                       # Enc 1 sits beside Dec 1
-    arrow(ax, (X[0] + W, ys1), (X[1], ys1), color=C_SKIP, ls="--", lw=1.0)
-    ax.text(X[0] + W - 0.03, ebot[0] - 0.10, "skip e1", ha="right",
-            va="center", fontsize=FS_R, color=C_DIM)
+    # Enc 1 is lowered and reaches below the top of Dec 1: leave from its right
+    # side at the height of the other skips and enter Dec 1 from the top
+    xb1 = X[1] + 0.28 * W
+    ax.plot([X[0] + W, xb1], [yg, yg], color=C_SKIP, ls="--", lw=1.0, zorder=1)
+    arrow(ax, (xb1, yg), (xb1, dtop), color=C_SKIP, ls="--", lw=1.0)
+    ax.text(X[0] + W + 0.03, yg + 0.025, "skip e1", ha="left", va="bottom",
+            fontsize=FS_R, color=C_DIM)
     # bottleneck -> Decoder 3 (same column)
     xbn = X[3] + 0.72 * W
     arrow(ax, (xbn, bbot), (xbn, dtop))
