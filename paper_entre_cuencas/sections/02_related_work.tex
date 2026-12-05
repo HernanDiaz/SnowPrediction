@@ -42,9 +42,12 @@ Wulf et al.~\citep{wulf2020} mapped HS over entire mountain ranges. MAPunet
 \citep{betato2025mapunet} adapted the U-Net to pixel-wise HS regression at
 5\,m in Davos from terrain, satellite and station inputs with a loss masked
 on missing data, and is the direct predecessor of the network used here.
-These networks are evaluated on new dates or new areas of the region where
-they were trained; none has been trained in one mountain range and
-evaluated in another without snow data from the destination.
+To our knowledge, no deep network has been trained to predict HS at 1\,m
+from terrain and satellite inputs, the resolution at which wind drifts and
+scoured ridges are resolved. These networks are evaluated on new dates or
+new areas of the region where they were trained; none has been trained in
+one mountain range and evaluated in another without snow data from the
+destination.
 
 \subsection{Evaluating spatial patterns}
 
@@ -79,7 +82,8 @@ learning, where evaluation data are often reused for model selection.
 
 \subsection{Gap}
 
-No study has tested, with a design fixed in advance and in both
+Deep HS models have not been applied at 1\,m from terrain and satellite
+inputs, and no study has tested, with a design fixed in advance and in both
 directions, whether a deep network's 1\,m HS pattern transfers between
 mountain ranges, separating pattern from level and comparing against
 baselines that use the same inputs. This study fills that gap.

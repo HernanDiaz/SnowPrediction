@@ -1,8 +1,10 @@
 \begin{abstract}
-Deep networks predict snow depth (HS) at 1\,m resolution well inside the
-basin where they were trained, but the case that justifies them is a basin
-that has never been surveyed. We test whether the spatial pattern of HS
-learned in one basin transfers to another, separating the pattern (where
+Snow depth (HS) maps at 1\,m resolution come from airborne and drone
+surveys, which exist for few basins. Deep learning models of HS work at
+5\,m or coarser and are trained and evaluated in a single region. We train
+a deep network to predict HS at 1\,m from terrain and satellite inputs and
+test whether the spatial pattern of HS learned in one basin transfers to
+another, separating the pattern (where
 there is more or less snow) from the level (how much snow there is on a
 given date). A ResUNet++ is trained on 26 terrain and Sentinel-2 snow-cover
 channels in Davos (Swiss Alps, 10 photogrammetric surveys, 2017--2026) and

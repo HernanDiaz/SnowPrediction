@@ -11,9 +11,10 @@ ecology. Airborne and drone surveys map HS at sub-metre resolution
 basins have never been flown.
 
 Machine learning (ML) models, and in particular convolutional networks,
-predict metre-scale HS maps from terrain and satellite inputs
-\citep{revuelto2020,daudt2023,betato2025mapunet}. They are trained and
-evaluated in the same basin, on new dates over surveyed terrain or on new
+predict HS maps from terrain and satellite inputs
+\citep{revuelto2020,daudt2023,betato2025mapunet}. The deep networks work at
+5 to 10\,m, and 1\,m maps still come only from the surveys themselves. All
+these models are trained and evaluated in the same basin, on new dates over surveyed terrain or on new
 areas of the same region (Section~\ref{sec:related}). The case that would
 justify a deep network over simpler alternatives, a basin that has never
 been surveyed, has not been tested. In machine-learning terms it is
