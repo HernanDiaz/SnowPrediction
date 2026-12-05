@@ -196,9 +196,28 @@ tiles (87\,\% of the training pixel-dates), and with a Davos network
 trained on 1\,074 tiles (Section~\ref{subsec:sens}).
 
 For the within-basin references (H3), each basin also has a spatial split
-in which validation areas are never seen in training: contiguous bands with
-a buffer in Izas (632 validation tiles) and strips in Davos (963 validation
-tiles). \todo{band/strip geometry and figure.}
+in which the validation area is never seen in training
+(Fig.~\ref{fig:splits}). In Davos the surveyed area is cut into
+north--south strips, from west to east training, validation, training,
+test and training, with one column of tiles (256\,m) discarded at each
+boundary; training uses the training strips in 2017--2021 and validation
+the validation strip in 2022--2023 (7\,513 and 963 tiles), so the
+validation is new in both space and time. The test strip is not used. In
+Izas the 1\,m grid is cut into three east--west bands at the real position
+of each tile: test to the west (446 tiles), validation in the centre (632)
+and training to the east (3\,070), with all surveys from 2021 to 2025 in
+each band; the 778 tiles that straddle a boundary are discarded, so no
+terrain is shared between bands. Only the training and validation parts
+are used here.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig03_spatial_splits.pdf}
+  \caption{Spatial splits of the within-basin references: tile positions
+  ($256\times256$\,m) by split over the hillshade of (a) Davos and
+  (b) Izas.}
+  \label{fig:splits}
+\end{figure}
 
 \subsection{Data sources}
 \label{subsec:sources}
