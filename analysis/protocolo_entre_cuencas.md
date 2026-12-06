@@ -681,3 +681,21 @@ algo la correlación con más dispersión entre semillas, y bajan SPAEF y R²
 nivel en la validación de Izas (0,077 frente a 0,129 y −0,75 frente a
 −0,41; en esa validación ya eran bajos con la red B). Sigue `ec_davos_rel`
 (empezó 19:17).
+
+## Registro — 6-12-2026: figura de mapas de predicción (regla fija antes del test)
+
+Figura `paper_entre_cuencas/figscripts/fig05_prediction_maps.py`, hecha y
+revisada solo con validación (`--split val`). Para la confirmación se
+regenera con `--split test` sin cambiar nada del script. Regla de selección,
+fijada aquí antes de ver ningún mapa de test:
+
+- semilla: la de r medio por tesela mediano entre las tres de la red B
+  transferida (validación: Davos → Izas s123, Izas → Davos s7);
+- candidatas: teselas del destino con al menos el 90 % de píxeles válidos;
+- se muestran las teselas en los percentiles 50 y 25 del r por tesela de la
+  red transferida, promediado sobre las tres semillas;
+- columnas: HS observada, red B transferida, RF del origen, red B propia
+  del destino (misma semilla); predicciones reescaladas a la media observada
+  de la tesela, una escala de color por fila (0 al percentil 98 observado).
+
+Es descriptiva: no cambia el veredicto ni ninguna decisión.
