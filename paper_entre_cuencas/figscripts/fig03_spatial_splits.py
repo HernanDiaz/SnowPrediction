@@ -24,8 +24,9 @@ from matplotlib.colors import LightSource
 from matplotlib.patches import Rectangle, Patch
 import matplotlib.ticker as mticker
 
-plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 7,
-                     "ytick.labelsize": 7, "pdf.fonttype": 42})
+plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "DejaVu Serif"], "mathtext.fontset": "stix",
+                     "font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 8,
+                     "ytick.labelsize": 8, "pdf.fonttype": 42})
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "figures"
 WT = HERE.parents[1]
@@ -110,7 +111,7 @@ def panel(ax, h, ext, rects, title, crs, bar):
     ax.plot([x0, x0 + bar], [y0, y0], color="k", lw=2.5, solid_capstyle="butt")
     ax.text(x0 + bar / 2, y0 + 0.02 * (ext[3] - ext[2]),
             f"{bar / 1000:g} km" if bar >= 1000 else f"{bar:g} m", ha="center",
-            va="bottom", fontsize=7)
+            va="bottom", fontsize=8)
 
 
 def main():
@@ -121,7 +122,7 @@ def main():
                Patch(fc=COL["val"], alpha=0.45, ec=COL["val"], label="Validation"),
                Patch(fc=COL["test"], alpha=0.45, ec=COL["test"], label="Test (not used)"),
                Patch(fill=False, hatch="/////", ec="#555555", label="Buffer (discarded)")]
-    fig.legend(handles=handles, loc="outside lower center", ncol=4, fontsize=7,
+    fig.legend(handles=handles, loc="outside lower center", ncol=4, fontsize=8,
                frameon=False)
     fig.savefig(OUT / "fig03_spatial_splits.pdf", dpi=300)
     fig.savefig(OUT / "fig03_spatial_splits.png", dpi=200)

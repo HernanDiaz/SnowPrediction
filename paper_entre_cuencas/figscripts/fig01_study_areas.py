@@ -28,8 +28,9 @@ import matplotlib.ticker as mticker
 from pyproj import Transformer
 import geopandas as gpd
 
-plt.rcParams.update({"font.size": 8, "axes.labelsize": 8,
-                     "xtick.labelsize": 7, "ytick.labelsize": 7,
+plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "DejaVu Serif"], "mathtext.fontset": "stix",
+                     "font.size": 8, "axes.labelsize": 8,
+                     "xtick.labelsize": 8, "ytick.labelsize": 8,
                      "pdf.fonttype": 42})
 
 HERE = Path(__file__).resolve().parent
@@ -156,14 +157,14 @@ def panel(ax, dem, foot, ext, cell, title, crs_label, bar):
     ax.plot([x0, x0 + bar], [y0, y0], color="k", lw=2.5, solid_capstyle="butt")
     ax.text(x0 + bar / 2, y0 + 0.025 * (ext[3] - ext[2]),
             f"{bar / 1000:g} km" if bar >= 1000 else f"{bar:g} m",
-            ha="center", va="bottom", fontsize=7)
+            ha="center", va="bottom", fontsize=8)
     sm = plt.cm.ScalarMappable(cmap=CMAP,
                                norm=plt.Normalize(vmin, vmax))
     cb = ax.figure.colorbar(sm, ax=ax, orientation="horizontal",
                             fraction=0.05, pad=0.02, aspect=30)
     cb.ax.xaxis.set_major_locator(mticker.MaxNLocator(5))
-    cb.set_label("Elevation (m a.s.l.)", fontsize=7)
-    cb.ax.tick_params(labelsize=6)
+    cb.set_label("Elevation (m a.s.l.)", fontsize=8)
+    cb.ax.tick_params(labelsize=8)
 
 
 def main():
@@ -194,8 +195,8 @@ def main():
         ax.annotate(name, xy=(lon, lat), xytext=(lon + dx, lat + dy),
                     fontsize=8, fontweight="bold", color="#d7191c",
                     arrowprops=dict(arrowstyle="-", color="#d7191c", lw=0.7))
-    ax.text(9.0, 45.6, "Alps", fontsize=7, style="italic", color="#555555")
-    ax.text(-1.2, 43.2, "Pyrenees", fontsize=7, style="italic",
+    ax.text(9.0, 45.6, "Alps", fontsize=8, style="italic", color="#555555")
+    ax.text(-1.2, 43.2, "Pyrenees", fontsize=8, style="italic",
             color="#555555", ha="center")
     ax.set_xlim(-4.5, 14.5)
     ax.set_ylim(41.0, 48.5)

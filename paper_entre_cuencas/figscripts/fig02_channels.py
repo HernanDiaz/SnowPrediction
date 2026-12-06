@@ -17,7 +17,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-plt.rcParams.update({"font.size": 6, "pdf.fonttype": 42})
+plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "DejaVu Serif"], "mathtext.fontset": "stix",
+                     "font.size": 8, "pdf.fonttype": 42})
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "figures"
 MAIN = Path("E:/PycharmProjects/SnowPrediction")
@@ -25,12 +26,12 @@ ROOT = {"Davos": MAIN / "dataset_davos_1m_v1", "Izas": MAIN / "dataset_v4_ms_sx2
 CSV = {"Davos": "dataset_davos_1m_v1_sub.csv", "Izas": "dataset_v4_ms_sx200.csv"}
 TILE = {"Izas": "20210202_lidar_tile_1024_640.npy", "Davos": None}
 
-LABELS = (["Elevation", "Slope", "$a_E$", "$a_N$", "TPI 31 m"]
+LABELS = (["Elev.", "Slope", "$a_E$", "$a_N$", "TPI 31"]
           + [f"$S_x$ {a}°" for a in range(0, 360, 45)]
-          + ["Elev. 5 m", "Slope 5 m", "$a_E$ 5 m", "$a_N$ 5 m", "TPI 155 m"]
-          + ["Snow", "Observed", "Pers. 15 d", "Pers. 30 d", "Pers. 60 d",
-             "Clear 15 d", "Clear 30 d", "Clear 60 d"]
-          + ["HS (m)"])
+          + ["Elev. 5", "Slope 5", "$a_E$ 5", "$a_N$ 5", "TPI 155"]
+          + ["Snow", "Obs.", "Pers 15", "Pers 30", "Pers 60",
+             "Clear 15", "Clear 30", "Clear 60"]
+          + ["HS"])
 CMAP = (["terrain", "YlOrBr", "RdBu", "RdBu", "RdBu_r"] + ["RdBu_r"] * 8
         + ["terrain", "YlOrBr", "RdBu", "RdBu", "RdBu_r"]
         + ["Blues", "Purples"] + ["Blues"] * 3 + ["Purples"] * 3 + ["viridis"])
@@ -81,19 +82,19 @@ def main():
     TILE["Davos"] = pick_davos()
     print("tiles:", TILE)
     nc = 9
-    fig, axes = plt.subplots(6, nc, figsize=(5.4, 4.15),
-                             gridspec_kw=dict(hspace=0.32, wspace=0.06))
+    fig, axes = plt.subplots(6, nc, figsize=(5.4, 4.45),
+                             gridspec_kw=dict(hspace=0.42, wspace=0.08))
     for b, basin in enumerate(("Davos", "Izas")):
         ch = load(basin, TILE[basin])
         for i, a in enumerate(ch):
             ax = axes[3 * b + i // nc, i % nc]
             lo, hi = limits(i, a)
             ax.imshow(a, cmap=CMAP[i], vmin=lo, vmax=hi, interpolation="nearest")
-            ax.set_title(LABELS[i], fontsize=5.5, pad=1.5)
+            ax.set_title(LABELS[i], fontsize=8, pad=1.5)
             ax.set_xticks([]); ax.set_yticks([])
             for s in ax.spines.values():
                 s.set_linewidth(0.3)
-        axes[3 * b, 0].set_ylabel(basin, fontsize=7, fontweight="bold")
+        axes[3 * b, 0].set_ylabel(basin, fontsize=8, fontweight="bold")
     fig.savefig(OUT / "fig02_channels.pdf", bbox_inches="tight", dpi=300)
     fig.savefig(OUT / "fig02_channels.png", bbox_inches="tight", dpi=200)
     print("saved", OUT / "fig02_channels.pdf")
