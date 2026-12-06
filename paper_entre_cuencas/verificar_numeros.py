@@ -194,6 +194,19 @@ def main():
         print('   rel izas->davos por semilla', np.round(r, 4), 'todas < RF:',
               bool((r < metrica('rf_izas', 'davos')).all()))
 
+    # Fig. rdist: fraccion de teselas en que la red transferida (media de
+    # semillas por tesela) supera al RF, y numero de teselas
+    for origen, destino in (('davos', 'izas'), ('izas', 'davos')):
+        ps = [os.path.join(carpeta(f'ec_{origen}_B_s{s}', destino), 'tesela.csv') for s in SEEDS]
+        prf = os.path.join(carpeta(f'rf_{origen}', destino), 'tesela.csv')
+        if all(os.path.exists(p) for p in ps + [prf]):
+            net = pd.concat([pd.read_csv(p).set_index('tile_id')['r'] for p in ps], axis=1).mean(axis=1)
+            D = pd.concat({'net': net, 'rf': pd.read_csv(prf).set_index('tile_id')['r']}, axis=1).dropna()
+            chk_lit(f'rdist {origen}->{destino} % red>RF', f"{100 * (D.net > D.rf).mean():.0f}", '05_results.tex')
+            chk_lit(f'rdist {origen}->{destino} n teselas', f'{len(D)}', '05_results.tex')
+        else:
+            chk_lit(f'rdist {origen}->{destino}', None, '05_results.tex')
+
     # control de la permutacion con el mejor canal
     chk('canal davos en Izas, topo1 permutado',
         metrica('canal_davos', 'izas', extra='_perm_topo1'), '06_analysis.tex')

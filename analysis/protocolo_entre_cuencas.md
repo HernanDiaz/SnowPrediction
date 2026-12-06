@@ -699,3 +699,6 @@ fijada aquí antes de ver ningún mapa de test:
   de la tesela, una escala de color por fila (0 al percentil 98 observado).
 
 Es descriptiva: no cambia el veredicto ni ninguna decisión.
+
+Nota (6-12-2026, mismo día): el script se renombra a `fig06_prediction_maps.py`
+por la numeración de figuras del artículo; la regla y el código no cambian.

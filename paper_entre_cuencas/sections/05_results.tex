@@ -14,6 +14,27 @@ direction the network (\dev{0.493}~$\pm$~\dev{0.005}) stays below the RF
 not hold. The registered development verdict is therefore transfer in one
 direction. The confirmation gives \pend{confirmation verdict}.
 
+The advantage of the \DtoI{} network is spread over the tiles rather than
+concentrated in a few of them (Fig.~\ref{fig:rdist}): its per-tile $r$,
+averaged over the seeds, exceeds that of the RF in \dev{72}\% of the
+\dev{465} validation tiles of Izas. In the \ItoD{} direction the
+difference is centred near zero and the network is ahead in \dev{46}\% of
+the \dev{1826} tiles of Davos. In both basins the per-tile distributions
+of the transferred models overlap widely, and the network trained in the
+destination basin lies clearly above all of them.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig05_r_distribution_val.pdf}
+  \caption{Per-tile correlation $r$ in each destination basin
+  (development). (a, b) Distribution for the best channel and the RF of
+  the origin basin, the transferred network and the network trained in the
+  destination basin (networks: mean over three seeds per tile); white dot,
+  median; black bar, interquartile range; red line, mean. (c, d) Per-tile
+  difference between the transferred network and the RF; red line, mean.}
+  \label{fig:rdist}
+\end{figure}
+
 \begin{table}[t]
   \centering
   \caption{Mean per-tile correlation $\rt$ in the destination basin.
@@ -116,7 +137,7 @@ average (Table~\ref{tab:main}).
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{fig05_prediction_maps_val.pdf}
+  \includegraphics[width=\linewidth]{fig06_prediction_maps_val.pdf}
   \caption{Observed HS and predictions for two validation tiles of each
   destination basin (development): transferred network, RF trained in the
   origin basin, and network trained in the destination basin. P50 and P25,

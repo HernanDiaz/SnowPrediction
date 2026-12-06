@@ -1,4 +1,4 @@
-"""Figure 5 - Prediction maps of the transferred network, the Random Forest
+"""Figure 6 - Prediction maps of the transferred network, the Random Forest
 and the within-basin network for tiles of each destination basin.
 
 Fixed selection rule (declared before the figure is made with test data):
@@ -18,7 +18,7 @@ masks of the split given in --split. With --split test it refuses unless the
 confirmation predictions exist (they are produced only by the confirmation).
 
 Run from the worktree root:
-  python paper_entre_cuencas/figscripts/fig05_prediction_maps.py [--split val]
+  python paper_entre_cuencas/figscripts/fig06_prediction_maps.py [--split val]
 """
 import argparse
 from pathlib import Path
@@ -128,11 +128,11 @@ def main():
         cb.ax.tick_params(labelsize=8, length=2)
         cb.set_label("HS (m)", fontsize=8, labelpad=2)
     sfx = "" if a.split == "test" else f"_{a.split}"
-    fig.savefig(OUT / f"fig05_prediction_maps{sfx}.pdf", bbox_inches="tight",
+    fig.savefig(OUT / f"fig06_prediction_maps{sfx}.pdf", bbox_inches="tight",
                 pad_inches=0.01, dpi=300)
-    fig.savefig(OUT / f"fig05_prediction_maps{sfx}.png", bbox_inches="tight",
+    fig.savefig(OUT / f"fig06_prediction_maps{sfx}.png", bbox_inches="tight",
                 pad_inches=0.01, dpi=200)
-    print("saved", OUT / f"fig05_prediction_maps{sfx}.pdf")
+    print("saved", OUT / f"fig06_prediction_maps{sfx}.pdf")
 
 
 if __name__ == "__main__":
