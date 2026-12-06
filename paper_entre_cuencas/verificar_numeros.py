@@ -189,6 +189,15 @@ def main():
         p = semillas(f'ec_{origen}_rel', origen)
         lit = None if p is None else f'{p.mean():.3f}~$\\pm$~{p.std(ddof=1):.3f}'
         chk_lit(f'rel {origen} propia media±sd', lit, '05_results.tex')
+    for p in ('ec_davos_rel', 'ec_davos_B'):
+        v = semillas(p, 'davos', 'r2_nivel')
+        chk(f'{p} propia R2 nivel', None if v is None else v.mean(), '05_results.tex',
+            ctx='rises from \\dev{{}} to' if p == 'ec_davos_B' else 'to \\dev{{}}.')
+    r = semillas('ec_davos_rel', 'izas')
+    if r is not None:
+        ok = bool((r > metrica('rf_davos', 'izas')).all())
+        res['OK' if ok else 'FALLO'] += 1
+        print(f"{'OK' if ok else 'FALLO':6} rel davos->izas > RF en las 3 semillas: {np.round(r, 4)}")
     r = semillas('ec_izas_rel', 'davos')
     if r is not None:
         print('   rel izas->davos por semilla', np.round(r, 4), 'todas < RF:',

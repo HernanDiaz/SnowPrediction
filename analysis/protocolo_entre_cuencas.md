@@ -702,3 +702,26 @@ Es descriptiva: no cambia el veredicto ni ninguna decisión.
 
 Nota (6-12-2026, mismo día): el script se renombra a `fig06_prediction_maps.py`
 por la numeración de figuras del artículo; la regla y el código no cambian.
+
+## Registro — 6-12-2026, 21:45: resultados de la red relativa de Davos (paso 2, no decide)
+
+Bloque `ec_davos_rel_s{42,7,123}` terminado (463/462/468 min), evaluado con el
+peso best-val sin fallos (`results/entre_cuencas/eval/ec_davos_rel_*`). Como
+la de Izas, se informa y no cambia el veredicto. Correlación media por
+tesela, validación:
+
+| | s7 | s42 | s123 | media ± sd | red B | RF |
+|---|---|---|---|---|---|---|
+| Davos → Izas (destino) | 0,444 | 0,436 | 0,444 | 0,441 ± 0,005 | 0,465 ± 0,013 | 0,415 |
+| Davos propia | 0,738 | 0,732 | 0,743 | 0,738 ± 0,006 | 0,687 ± 0,039 | 0,577 |
+
+Secundarias en Izas (red relativa / red B): SPAEF 0,151 / 0,190; r a 5 m
+0,449 / 0,476; R² nivel 0,184 / 0,172; MAE nivel 0,364 / 0,365 m. Izas 2025
+(descriptivo): 0,561 (red B 0,570). En Davos propia: SPAEF 0,613 / 0,555;
+R² nivel 0,627 / 0,538; MAE nivel 0,297 / 0,332 m.
+
+Lectura: en las dos cuencas la red relativa mejora en su propia cuenca y no
+mejora la transferencia; en Davos → Izas baja la correlación (sigue por
+encima del RF en las tres semillas). El usuario para la cola a las 21:30
+tras esta evaluación: las redes conjuntas (`ec_conj_*`) y la cola extra
+quedan sin lanzar hasta nueva orden.
