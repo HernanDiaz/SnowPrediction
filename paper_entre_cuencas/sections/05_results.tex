@@ -238,6 +238,33 @@ and does not help the transfer in either direction. \pend{Joint network.}
 \subsection{Transferred pattern with station level}
 \label{subsec:res_stations}
 
-\pend{Davos validation and confirmation: $R^2$, MAE and bias for the
-station, factor and observed levels; flat-map floor and within-basin
-ceiling.}
+In Davos, a transferred pattern combined with the level from the IMIS
+stations gives a snow depth map with an error of about half a metre
+(Fig.~\ref{fig:stations}). With the station level, the transferred network
+B reaches $R^2$ = \dev{0.168} and an MAE of \dev{0.469}\,m, and the RF of
+Izas \dev{0.297} and \dev{0.433}\,m; the flat map at the same level reaches
+\dev{0.029} and \dev{0.532}\,m. The pattern therefore adds to the level
+alone, and in this direction the RF adds more than the network, as for the
+correlation (Table~\ref{tab:main}). The stations overestimate the observed
+mean of the surveyed area on both validation dates (\dev{1.33} against
+\dev{1.12}\,m in 2022 and \dev{0.99} against \dev{0.82}\,m in 2023), and all
+models inherit a positive bias, between \dev{0.09} (flat map) and
+\dev{0.18}\,m. The station factor
+multiplied by the historical level of Davos, which needs earlier surveys of
+the basin, matches the observed mean almost exactly on these two dates
+(\dev{1.12} and \dev{0.83}\,m) and gives the same results as the oracle
+level: \dev{0.291} and \dev{0.423}\,m for the transferred network. Networks
+trained in Davos, with the same station level, reach \dev{0.433} (network
+B) and \dev{0.520} (relative network). With only two validation dates
+these figures are descriptive. \pend{Joint network; confirmation on the
+Davos test (2024--2026).}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig08_station_level_val.pdf}
+  \caption{Snow depth in metres in Davos from a pattern rescaled to a level
+  (\ItoD{}, development, two validation dates): (a) $R^2$ and (b) MAE for
+  three sources of the level. Flat map, the level in every pixel; error
+  bars, standard deviation over three seeds.}
+  \label{fig:stations}
+\end{figure}

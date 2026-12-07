@@ -727,3 +727,26 @@ mejora la transferencia; en Davos → Izas baja la correlación (sigue por
 encima del RF en las tres semillas). El usuario para la cola a las 21:30
 tras esta evaluación: las redes conjuntas (`ec_conj_*`) y la cola extra
 quedan sin lanzar hasta nueva orden.
+
+## Registro — 7-12-2026: patrón transferido × nivel de estaciones, validación (descriptivo)
+
+`scripts/entre_cuencas_nivel_estaciones.py --split val` (registro del
+3-12-2026, 18:00), sin la red conjunta (aún entrenando; se repite al
+terminar). Cambio de implementación sin cambio de cálculo: el R² y el MAE
+del conjunto se acumulan con sumas por fecha y cada modelo se procesa por
+separado (con todos los píxeles en memoria no cabía); en una prueba con 60
+teselas los resultados son idénticos. Izas → Davos, 2 fechas, píxeles con
+HS > 0,01 m, R² / MAE (m) / sesgo (m), media de semillas:
+
+| | estaciones | factor × histórico | observado |
+|---|---|---|---|
+| Plano | 0,029 / 0,532 / +0,094 | 0,030 / 0,513 / −0,092 | 0,029 / 0,513 / −0,096 |
+| RF de Izas | 0,297 / 0,433 / +0,128 | 0,342 / 0,407 / −0,063 | 0,341 / 0,407 / −0,067 |
+| Red B de Izas | 0,168 / 0,469 / +0,151 | 0,291 / 0,423 / −0,044 | 0,291 / 0,423 / −0,048 |
+| Relativa de Izas | 0,144 / 0,474 / +0,151 | 0,275 / 0,428 / −0,044 | 0,276 / 0,428 / −0,048 |
+| Red B de Davos (techo) | 0,433 / 0,382 / +0,175 | 0,562 / 0,330 / −0,024 | 0,562 / 0,330 / −0,028 |
+| Relativa de Davos (techo) | 0,520 / 0,350 / +0,182 | 0,649 / 0,296 / −0,018 | 0,649 / 0,296 / −0,022 |
+
+Niveles: estaciones 1,33 / 0,99 m; observado (todos los píxeles volados)
+1,12 / 0,82 m; factor × histórico 1,12 / 0,83 m. Las estaciones
+sobrestiman el nivel de la zona volada en las dos fechas.

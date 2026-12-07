@@ -128,4 +128,7 @@ $\tilde M = \hat M \, L / \overline{\hat M}$. Three levels are compared:
 the mean HS of the nine IMIS stations on the survey date; a station factor
 for the date multiplied by the mean HS of the Davos training dates; and the
 observed mean (oracle). A flat map at the same level is the floor and the
-within-basin networks are the ceiling.
+within-basin networks are the ceiling. The mean is taken over all surveyed
+pixels of the date, including those without snow, because this is the
+quantity that stations estimate. $R^2$, MAE and bias are computed on the
+pixels with observed HS above 0.01\,m, pooling all pixels of all dates.

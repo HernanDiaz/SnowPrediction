@@ -250,6 +250,37 @@ def main():
     else:
         chk_lit('bydate I->D', None, '05_results.tex')
 
+    # Seccion 6.5: patron transferido x nivel de estaciones (Izas -> Davos)
+    pe = os.path.join('results', 'entre_cuencas', 'nivel_estaciones_val.csv')
+    pf = os.path.join('results', 'entre_cuencas', 'nivel_estaciones_val_fecha.csv')
+    if os.path.exists(pe) and os.path.exists(pf):
+        C = pd.read_csv(pe); C['g'] = C.modelo.str.replace(r'_s\d+$', '', regex=True)
+        G = C.groupby(['g', 'nivel'])[['r2_conjunto', 'mae', 'sesgo']].mean()
+        for g, lv, col in (('ec_izas_B', 'estaciones', 'r2_conjunto'), ('ec_izas_B', 'estaciones', 'mae'),
+                           ('rf_izas', 'estaciones', 'r2_conjunto'), ('rf_izas', 'estaciones', 'mae'),
+                           ('plano', 'estaciones', 'r2_conjunto'), ('plano', 'estaciones', 'mae'),
+                           ('ec_izas_B', 'observado', 'r2_conjunto'), ('ec_izas_B', 'observado', 'mae'),
+                           ('ec_davos_B', 'estaciones', 'r2_conjunto'), ('ec_davos_rel', 'estaciones', 'r2_conjunto')):
+            chk_lit(f'estaciones {g} {lv} {col}', f'{G.loc[(g, lv), col]:.3f}', '05_results.tex')
+        ses = G.xs('estaciones', level='nivel').sesgo
+        chk_lit('estaciones sesgo min (plano)', f'{ses.min():.2f}', '05_results.tex')
+        chk_lit('estaciones sesgo max', f'{ses.max():.2f}', '05_results.tex')
+        ok = ses.idxmin() == 'plano' and bool((ses > 0).all())
+        res['OK' if ok else 'FALLO'] += 1
+        print(f"{'OK' if ok else 'FALLO':6} estaciones: sesgo > 0 en todos, minimo el plano")
+        # mismo resultado con factor y con oraculo (red B de Izas)
+        ok = all(f"{G.loc[('ec_izas_B', 'factor'), c]:.3f}" == f"{G.loc[('ec_izas_B', 'observado'), c]:.3f}"
+                 for c in ('r2_conjunto', 'mae'))
+        res['OK' if ok else 'FALLO'] += 1
+        print(f"{'OK' if ok else 'FALLO':6} estaciones: factor = oraculo (R2 y MAE red B, 3 decimales)")
+        F = pd.read_csv(pf, dtype={'date': str})
+        F = F[(F.modelo == 'plano')].pivot(index='date', columns='nivel', values='nivel_m')
+        for d_ in F.index:
+            for k in ('estaciones', 'observado', 'factor'):
+                chk_lit(f'nivel {k} {d_}', f'{F.loc[d_, k]:.2f}', '05_results.tex')
+    else:
+        chk_lit('seccion 6.5', None, '05_results.tex')
+
     # control de la permutacion con el mejor canal
     chk('canal davos en Izas, topo1 permutado',
         metrica('canal_davos', 'izas', extra='_perm_topo1'), '06_analysis.tex')
