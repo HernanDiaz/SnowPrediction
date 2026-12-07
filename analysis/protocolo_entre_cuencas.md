@@ -750,3 +750,16 @@ HS > 0,01 m, R² / MAE (m) / sesgo (m), media de semillas:
 Niveles: estaciones 1,33 / 0,99 m; observado (todos los píxeles volados)
 1,12 / 0,82 m; factor × histórico 1,12 / 0,83 m. Las estaciones
 sobrestiman el nivel de la zona volada en las dos fechas.
+
+## Registro — 7-12-2026: descomposición del SPAEF (descriptivo, antes de verla)
+
+Para la sección 7.4 del artículo («patrón frente a amplitud»).
+`scripts/entre_cuencas_spaef_componentes.py`: en la validación de destino
+de cada dirección, por tesela, los tres términos del SPAEF de
+`utils/metrics.compute_spaef` (ρ correlación; α = CV predicha / CV
+observada; β intersección de histogramas estandarizados) para la red B
+transferida (3 semillas) y el RF del origen, con los mismos píxeles que la
+evaluación. Control: el SPAEF recompuesto debe coincidir con el de
+`tesela.csv` (salvo el redondeo de las predicciones guardadas en float16).
+Se informan medias y medianas por modelo y la fracción de teselas con
+α < 1. No decide nada; en la confirmación se repite igual sobre los test.
