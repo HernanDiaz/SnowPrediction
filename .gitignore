@@ -76,3 +76,6 @@ desktop.ini
 *.h5
 *.hdf5
 datos jesus/ 
+
+# valores sellados hasta la confirmacion (protocolo de 2026, 7-12-2026)
+analysis/_sellado_hasta_confirmacion/

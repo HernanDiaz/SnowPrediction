@@ -10,11 +10,13 @@ o mas; prediccion con negativas a 0):
 y comprueba que el SPAEF recompuesto coincide con el de tesela.csv (las
 predicciones guardadas son float16).
 
-Lee results/entre_cuencas/pred/<modelo>__<destino>_val_ec_<destino>_B_s42.npz
-y las mascaras observadas. No abre ningun test.
+Lee results/entre_cuencas/pred/<modelo>__<destino>_<split>_<datos>.npz
+y las mascaras observadas. Sin --split test no abre ningun test.
 
-    python scripts/entre_cuencas_spaef_componentes.py
-Salida: results/entre_cuencas/spaef_componentes_val.csv (una fila por modelo
+    python scripts/entre_cuencas_spaef_componentes.py [--split test]
+--split test (confirmacion): mismo candado que la evaluacion
+(CONGELADO.json); Izas = 2025-26 (ec_izas_2026), Davos = test 2024-2026.
+Salida: results/entre_cuencas/spaef_componentes_<split>.csv (una fila por modelo
 y tesela) y resumen por modelo en pantalla.
 """
 import os
@@ -51,9 +53,18 @@ def componentes(obs, sim):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--split', default='val', choices=['val', 'test'])
+    split_ = ap.parse_args().split
+    if split_ == 'test':
+        sys.path.insert(0, os.path.join(os.getcwd(), 'scripts'))
+        from entre_cuencas_eval import candado_confirmacion
+        candado_confirmacion()
+    datos = {'izas': 'ec_izas_2026' if split_ == 'test' else 'ec_izas_B_s42', 'davos': 'ec_davos_B_s42'}
     filas = []
     for origen, destino in (('davos', 'izas'), ('izas', 'davos')):
-        et = f'{destino}_val_ec_{destino}_B_s42'
+        et = f'{destino}_{split_}_{datos[destino]}'
         modelos = [f'ec_{origen}_B_s{s}' for s in SEEDS] + [f'rf_{origen}']
         ref = {m: pd.read_csv(os.path.join(OUT, 'eval', f'{m}__{et}', 'tesela.csv')).set_index('tile_id')
                for m in modelos}
@@ -73,7 +84,7 @@ def main():
             if k % 300 == 0:
                 print(f'  {origen}->{destino}: {k}/{len(ids)}', flush=True)
     F = pd.DataFrame(filas)
-    F.to_csv(os.path.join(OUT, 'spaef_componentes_val.csv'), index=False)
+    F.to_csv(os.path.join(OUT, f'spaef_componentes_{split_}.csv'), index=False)
     dif = (F.spaef - F.spaef_eval).abs()
     print('control: |SPAEF recompuesto - tesela.csv| max', round(float(dif.max()), 4),
           'mediana', round(float(dif.median()), 6))

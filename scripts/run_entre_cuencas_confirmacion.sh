@@ -79,5 +79,8 @@ if [ "${CONF_SOLO:-}" != davos ]; then
   if [ -f "$IZ26" ]; then bloque izas $IZ26 v3_davos_1m
   else echo "NO: falta $IZ26 (Izas 2025-26 sin preparar); Davos -> Izas sin confirmar"; FALLOS=$((FALLOS + 1)); fi
 fi
+echo "[$(date '+%F %T')] descomposicion del SPAEF (registro del 7-12-2026)"
+$PY scripts/entre_cuencas_spaef_componentes.py --split test > $OUT/logs/spaef_componentes_test.log 2>&1   || { echo "FALLO descomposicion del SPAEF"; FALLOS=$((FALLOS + 1)); }
+$PY scripts/entre_cuencas_resumen.py --fase confirmacion
 echo "[$(date '+%F %T')] fin confirmacion: $FALLOS fallos"
 exit $FALLOS

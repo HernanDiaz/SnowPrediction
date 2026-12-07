@@ -161,7 +161,12 @@ def main():
 
     # --- control 1: igualdad con el experimento B (fold 2025)
     clim_all = climatology(train_seasons)
-    clim_b, n_b = build_climatology(geo[['tile_id', 'date', 'row_real', 'col_real']], '2025',
+    # B (fold 2025) solo conocia las temporadas hasta 2025; su build_climatology
+    # excluye por anyo natural (2024 y 2025), asi que las teselas de 2025-26
+    # (protocolo de 2026, enmienda 4) se quitan aqui para que el control
+    # compare lo mismo que antes. No cambia la climatologia que se escribe.
+    geo_b = geo[geo['season'] <= 2025]
+    clim_b, n_b = build_climatology(geo_b[['tile_id', 'date', 'row_real', 'col_real']], '2025',
                                     masks_dir, shape)
     both = np.isfinite(clim_all) & np.isfinite(clim_b)
     same_cov = bool(np.array_equal(np.isfinite(clim_all), np.isfinite(clim_b)))

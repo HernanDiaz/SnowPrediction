@@ -32,8 +32,14 @@ NAME = {"davos": "Davos", "izas": "Izas"}
 COL = {"chan": "#bdbdbd", "rf": "#7f7f7f", "net": "#1f77b4", "own": "#2ca02c"}
 
 
+
+def datos(dest, split):
+    """Datos de destino: el test de Izas de la confirmacion es 2025-26
+    (protocolo de 2026, enmienda 4; config ec_izas_2026), no 2025."""
+    return "ec_izas_2026" if (dest, split) == ("izas", "test") else f"ec_{dest}_B_s42"
+
 def r_of(model, dest, split):
-    p = RES / "eval" / f"{model}__{dest}_{split}_ec_{dest}_B_s42" / "tesela.csv"
+    p = RES / "eval" / f"{model}__{dest}_{split}_{datos(dest, split)}" / "tesela.csv"
     if not p.exists():
         raise SystemExit(f"missing {p} (for --split test this needs the confirmation run)")
     return pd.read_csv(p).set_index("tile_id")["r"]

@@ -1,0 +1,105 @@
+{
+  "descripcion": "Teselas de Izas 2025-26 (protocolo de 2026, enmienda 4, 8.21).",
+  "mapas": {
+    "20251209": {
+      "md5": "8963d8affbc13994793267392c683efc",
+      "pixeles_validos": 1509405,
+      "nodata_original": -9999.0
+    },
+    "20260223": {
+      "md5": "f435db60c7cd696880a52efeca615442",
+      "pixeles_validos": 6470486,
+      "nodata_original": -9999.0
+    },
+    "20260304": {
+      "md5": "96dd53eae1b0da031c249591ec8730cf",
+      "pixeles_validos": 2147772,
+      "nodata_original": -9999.0
+    },
+    "20260312": {
+      "md5": "f6519b3a2dd63ca253995c55ac6259c3",
+      "pixeles_validos": 4774187,
+      "nodata_original": -9999.0
+    },
+    "20260324": {
+      "md5": "72a766228b9742e171aa289cd002e73b",
+      "pixeles_validos": 4776014,
+      "nodata_original": -9999.0
+    },
+    "20260409": {
+      "md5": "8da9287b83761c503631573d4dbbf0cc",
+      "pixeles_validos": 4776073,
+      "nodata_original": -9999.0
+    },
+    "20260507": {
+      "md5": "3a6025284ab89a50c2da6e9997296425",
+      "pixeles_validos": 1590228,
+      "nodata_original": -9999.0
+    },
+    "20260513": {
+      "md5": "b0a13a553262dfd939254856468abdb6",
+      "pixeles_validos": 1443627,
+      "nodata_original": -9999.0
+    }
+  },
+  "control_regeneracion": {
+    "fecha": "20240213",
+    "teselas": 95,
+    "existentes": 95,
+    "diferencia_maxima": 0.0,
+    "superado": true
+  },
+  "fechas": {
+    "20251209": {
+      "teselas": 25,
+      "georef_dif_mediana_max_m": 0.0
+    },
+    "20260223": {
+      "teselas": 94,
+      "georef_dif_mediana_max_m": 0.0
+    },
+    "20260304": {
+      "teselas": 34,
+      "georef_dif_mediana_max_m": 0.0
+    },
+    "20260312": {
+      "teselas": 72,
+      "georef_dif_mediana_max_m": 0.0
+    },
+    "20260324": {
+      "teselas": 72,
+      "georef_dif_mediana_max_m": 0.0
+    },
+    "20260409": {
+      "teselas": 72,
+      "georef_dif_mediana_max_m": 0.0
+    },
+    "20260507": {
+      "teselas": 29,
+      "georef_dif_mediana_max_m": 0.0
+    },
+    "20260513": {
+      "teselas": 25,
+      "georef_dif_mediana_max_m": 0.0
+    }
+  },
+  "controles": {
+    "posicion_mde": {
+      "peor_mediana_m": 0.0,
+      "superado": true
+    },
+    "objetivos_sin_nodata": {
+      "superado": true
+    },
+    "mapas_duplicados": {
+      "parejas_identicas": [],
+      "superado": true
+    }
+  },
+  "csv": {
+    "fichero": "E:\\PycharmProjects\\SnowPrediction\\.worktrees\\davos\\dataset_v4_ms_sx200\\dataset_v4_ms_sx200_2026.csv",
+    "train": 4241,
+    "val": 465,
+    "test_2025_26": 423
+  }
+}

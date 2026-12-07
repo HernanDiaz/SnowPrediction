@@ -774,3 +774,14 @@ preparación concreta de las teselas. Las teselas se generan y se controlan
 sin evaluar ningún modelo; la evaluación es la confirmación, con todo
 congelado (`results/entre_cuencas/CONGELADO.json`). Borrador previo:
 `analysis/propuesta_confirmacion_entre_cuencas.md`.
+
+## Registro — 7-12-2026: Izas 2025-26 preparada para la confirmación
+
+Teselas, canales y controles de Izas 2025-26 hechos sin evaluar ningún
+modelo (detalle en el registro del 7-12-2026 de
+`analysis/protocolo_test_2026.md`): 423 teselas de test, config
+`configs/entre_cuencas/ec_izas_2026.yaml`. Los scripts de figuras 5 a 7, el
+resumen (`--fase confirmacion`) y la descomposición del SPAEF (`--split
+test`) leen 2025-26 como test de Izas en la confirmación; la regla de los
+mapas (registro del 6-12-2026) no cambia. Todo sigue tras el candado de
+`CONGELADO.json`.

@@ -13,6 +13,10 @@ Criterio, para cada direccion (en la validacion de destino):
   Positivo solo si H1 se cumple en las dos direcciones.
 
     python scripts/entre_cuencas_resumen.py
+    python scripts/entre_cuencas_resumen.py --fase confirmacion
+        mismos calculos sobre los test de la confirmacion (apartado 8): test de
+        Davos (2024-2026) y, en Izas, 2025-26 (config ec_izas_2026, enmienda 4
+        del protocolo de 2026); escribe resumen_confirmacion.json
 """
 import glob
 import json
@@ -120,5 +124,46 @@ def main():
     print('veredicto (desarrollo):', out['veredicto'])
 
 
+def confirmacion():
+    """Mismos criterios en los test de la confirmacion. Solo lee resumenes
+    ya calculados por scripts/run_entre_cuencas_confirmacion.sh."""
+    dat = {'davos': 'ec_davos_B_s42', 'izas': 'ec_izas_2026'}
+    out = {'fase': 'confirmacion', 'direcciones': {}}
+    for origen in ('davos', 'izas'):
+        destino = OTRA[origen]
+        kw = dict(split='test', datos=dat[destino])
+        rf = lee(f'rf_{origen}', destino, **kw); ca = lee(f'canal_{origen}', destino, **kw)
+        b = red(f'ec_{origen}_B', destino, **kw)
+        norma = 'v3_davos_1m' if destino == 'izas' else 'v3'
+        out['direcciones'][f'{origen}->{destino}'] = {
+            'red_B': b, 'rf': rf and rf['r_tesela'], 'mejor_canal': ca and ca['r_tesela'],
+            'H1': criterio(b, rf and rf['r_tesela']), 'H2': criterio(b, ca and ca['r_tesela']),
+            'paso2_relativa': red(f'ec_{origen}_rel', destino, **kw),
+            'paso2_conjunta': red('ec_conj', destino, **kw),
+            'paso2_relativa_propia': red(f'ec_{destino}_rel', destino, **kw),
+            'H3_red_B_propia': red(f'ec_{destino}_B', destino, **kw),
+            'H3_rf_propio': (lee(f'rf_{destino}', destino, **kw) or {}).get('r_tesela'),
+            'secundarias_red_B': {m: red(f'ec_{origen}_B', destino, m, **kw) for m in
+                                  ('spaef_tesela', 'r5_tesela', 'r10_tesela', 'r2_nivel', 'mae_nivel')},
+            'secundarias_rf': rf and {m: rf[m] for m in
+                                      ('spaef_tesela', 'r5_tesela', 'r10_tesela', 'r2_nivel', 'mae_nivel')},
+            'sensibilidad_normalizacion': {
+                'red_B': red(f'ec_{origen}_B', destino, extra=f'_norma_{norma}', **kw),
+                'rf': (lee(f'rf_{origen}', destino, extra=f'_norma_{norma}', **kw) or {}).get('r_tesela')}}
+    h1 = [d['H1'] and d['H1']['cumplida'] for d in out['direcciones'].values()]
+    out['veredicto'] = (None if any(x is None for x in h1) else
+                        'positivo' if all(h1) else 'en una direccion' if any(h1) else 'negativo')
+    json.dump(out, open('results/entre_cuencas/resumen_confirmacion.json', 'w'), indent=1)
+    for k, d in out['direcciones'].items():
+        print(k, '| red B', d['red_B'] and round(d['red_B']['media'], 3), '| RF', d['rf'] and round(d['rf'], 3),
+              '| canal', d['mejor_canal'] and round(d['mejor_canal'], 3))
+        print('   H1', d['H1']); print('   H2', d['H2'])
+    print('veredicto (confirmacion):', out['veredicto'])
+
+
 if __name__ == '__main__':
-    main()
+    import sys
+    if '--fase' in sys.argv and sys.argv[sys.argv.index('--fase') + 1] == 'confirmacion':
+        confirmacion()
+    else:
+        main()

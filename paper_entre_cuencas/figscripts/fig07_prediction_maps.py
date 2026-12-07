@@ -46,8 +46,14 @@ MIN_VALID = 0.90
 PCTS = (50, 25)
 
 
+
+def datos(dest, split):
+    """Datos de destino: el test de Izas de la confirmacion es 2025-26
+    (protocolo de 2026, enmienda 4; config ec_izas_2026), no 2025."""
+    return "ec_izas_2026" if (dest, split) == ("izas", "test") else f"ec_{dest}_B_s42"
+
 def tag(dest, split):
-    return f"{dest}_{split}_ec_{dest}_B_s42"
+    return f"{dest}_{split}_{datos(dest, split)}"
 
 
 def tesela(model, dest, split):

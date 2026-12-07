@@ -549,6 +549,49 @@ y 9) para sus modelos; los de este protocolo (apartados 5 y 6, enmiendas 1 y
   duplicados) antes de evaluar. Del contenido de nieve solo se registra si
   se superan o no; ninguna estadística.
 
+### Registro — 7-12-2026: teselas de 2025-26 generadas (aplica 8.21)
+
+Sin evaluar ningún modelo. Resumen en `analysis/teselas_2026.json`.
+- *Mapas:* los 8 vigentes se leyeron de la copia del envío de Moisés
+  (`datos moises/extraido/4_temporada_2025_26/mapas/`; la carpeta
+  `SnowDepth_2025_26/` citada en 8.4 y 8.21 ya no está en esa ruta). Las 8
+  huellas coinciden con el apartado 9 y 8.4 (13-05-2026 corregido).
+- *Imágenes de cobertura:* las 118 del zip, huellas iguales a
+  `analysis/sce_2025_26_md5.txt`; copiadas a `images_SCE/` sin sobrescribir
+  nada (431 → 549 ficheros; ningún nombre coincidía).
+- *Control de regeneración (2024-02-13):* 95 teselas, idénticas
+  (diferencia 0). *Teselas:* 423 (25, 94, 34, 72, 72, 72, 29 y 25 por fecha,
+  paso 256). Posición frente al MDE: diferencia mediana 0 m. Ningún valor
+  < −100 en los objetivos. Ninguna pareja de mapas idéntica.
+- *CSV:* `dataset_v4_ms_sx200/dataset_v4_ms_sx200_2026.csv` (entrenamiento
+  4241 y validación 465, iguales al CSV vigente; test = las 423 de 2025-26,
+  año 2026). `data/tile_georef.csv` ampliado (copia previa en
+  `data/tile_georef_antes2026.csv`).
+- *Canales:* `sat_v2` (control del script superado: canal 5 6·10⁻⁸,
+  persistencia 1·10⁻⁵; 423 escritas), `clim_v1` (temporadas 2021-2023;
+  423 escritas) y `sx_maxus` (423 escritas; opción nueva `--izas-csv`).
+  Carga con la config `configs/entre_cuencas/ec_izas_2026.yaml`: 423
+  teselas de test, 26 canales finitos, normalizados en [−3, 3].
+- *Incidencia en el control de la climatología:* el primer intento se
+  detuvo sin escribir nada: el control rehace la climatología del
+  experimento B excluyendo por año natural (2024 y 2025), y las fechas de
+  2026 entraban en ella. Se corrige el control para usar solo las
+  temporadas hasta 2025, como antes; la climatología que se escribe no
+  cambia (control superado, 15 fechas, diferencia 1·10⁻⁶). Ese primer
+  intento sí leyó mapas de 2026 para la comparación; solo se imprimió la
+  diferencia máxima entre las dos climatologías.
+- *Sellado:* el diagnóstico de alineación de `patch_clim_channels.py`
+  calcula, en 5 teselas por fecha, la correlación entre la climatología y
+  la HS observada, también en las fechas de 2025-26. Es casi una métrica
+  de la «climatología sola» en 2026. Esos valores no se han leído: el
+  resumen y el registro originales se han movido a
+  `analysis/_sellado_hasta_confirmacion/` (fuera de git) y en su sitio
+  quedan copias sin esos valores. Por pantalla solo salió el mejor
+  desplazamiento de alineación de cada fecha (un par de enteros).
+- *Figuras de la confirmación:* en los scripts de figuras del artículo entre
+  cuencas, `--split test` en Izas lee ahora 2025-26 (config
+  `ec_izas_2026`) en vez de 2025; la regla de selección no cambia.
+
 ## 9. Huellas MD5 de los mapas recibidos
 
 ```

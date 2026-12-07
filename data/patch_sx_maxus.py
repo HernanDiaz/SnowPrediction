@@ -59,7 +59,7 @@ def izas(args):
     t = time.time(); sx = sx_maxus_8(dem, DMAX, 1.0, nd, entero=ENTERO)
     print(f'Izas: MDE {dem.shape}, Sx 8 acimuts en {time.time() - t:.0f} s', flush=True)
     filas = list(csv.DictReader(open(args.georef, encoding='utf-8')))
-    ids = {r['tile_id'] for r in csv.DictReader(open(root / 'dataset_v4_ms_sx200.csv', encoding='utf-8'))}
+    ids = {r['tile_id'] for r in csv.DictReader(open(root / args.izas_csv, encoding='utf-8'))}
     n = 0
     for f in filas:
         if f['tile_id'] not in ids:
@@ -109,6 +109,8 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('cuenca', choices=['izas', 'davos'])
     ap.add_argument('--izas-dataset', default='dataset_v4_ms_sx200')
+    ap.add_argument('--izas-csv', default='dataset_v4_ms_sx200.csv',
+                    help='CSV de teselas (dataset_v4_ms_sx200_2026.csv: Izas 2025-26, enmienda 4)')
     ap.add_argument('--izas-dem', default='Articulo 1/Data/izas/LiDAR/Topografia/DEMbigIzas_1m.tif')
     ap.add_argument('--georef', default='.worktrees/davos/data/tile_georef.csv')
     ap.add_argument('--davos-dataset', default='dataset_davos_1m_v1')
