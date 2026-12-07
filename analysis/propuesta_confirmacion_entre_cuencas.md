@@ -66,7 +66,7 @@ Qué entra (lo mismo que en desarrollo; `scripts/run_entre_cuencas_confirmacion.
 
 Decisiones pendientes:
 
-5. **Exploratorios** (`ec_izas_sinsolape_B`, `ec_davos_n1074_B`): propuesta,
+5. **Exploratorios** (`ec_izas_sinsolape_B`, `ec_davos_n1074_B`): DECIDIDO 7-12-2026 (registro del protocolo), fuera. Propuesta original,
    que **no** entren en la confirmación. Son análisis de la asimetría
    decididos después del veredicto de desarrollo; meterlos en el test
    multiplica las lecturas. Se informan solo en validación.

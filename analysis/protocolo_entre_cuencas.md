@@ -785,3 +785,14 @@ resumen (`--fase confirmacion`) y la descomposición del SPAEF (`--split
 test`) leen 2025-26 como test de Izas en la confirmación; la regla de los
 mapas (registro del 6-12-2026) no cambia. Todo sigue tras el candado de
 `CONGELADO.json`.
+
+## Registro — 7-12-2026: modelos exploratorios fuera de la confirmación
+
+Decisión de Hernán Díaz, antes de congelar y sin haber abierto ningún test:
+los modelos exploratorios (`ec_izas_sinsolape_B`, `ec_davos_n1074_B`) **no**
+entran en la confirmación. Se decidieron después del veredicto de desarrollo
+para analizar la asimetría; meterlos en el test multiplicaría las lecturas.
+Se informan solo en validación. El H3 espacial (`ec_*_esp_B`) tampoco tiene
+test de confirmación (su test es otra zona de la misma cuenca) y se queda en
+validación. `scripts/run_entre_cuencas_confirmacion.sh` ya evalúa solo los
+modelos de la tabla del apartado 8.
