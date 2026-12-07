@@ -281,6 +281,25 @@ def main():
     else:
         chk_lit('seccion 6.5', None, '05_results.tex')
 
+    # Seccion 7.4: descomposicion del SPAEF (mediana por tesela; red = 3 semillas juntas)
+    pc = os.path.join('results', 'entre_cuencas', 'spaef_componentes_val.csv')
+    if os.path.exists(pc):
+        F = pd.read_csv(pc); F['g'] = F.modelo.str.replace(r'_s\d+$', '', regex=True)
+        ok = float((F.spaef - F.spaef_eval).abs().max()) < 0.005
+        res['OK' if ok else 'FALLO'] += 1
+        print(f"{'OK' if ok else 'FALLO':6} SPAEF recompuesto = tesela.csv (tolerancia float16)")
+        M = F.groupby(['direccion', 'g'])[['alpha', 'beta']].median()
+        for d_, g in (('davos->izas', 'rf_davos'), ('davos->izas', 'ec_davos_B'),
+                      ('izas->davos', 'rf_izas'), ('izas->davos', 'ec_izas_B')):
+            for c in ('alpha', 'beta'):
+                chk_lit(f'spaef {c} {d_} {g}', f'{M.loc[(d_, g), c]:.3f}', '06_analysis.tex')
+        fr = F.groupby('g').alpha.apply(lambda a: (a < 1).mean())
+        ok = bool((fr > 0.5).all())
+        res['OK' if ok else 'FALLO'] += 1
+        print(f"{'OK' if ok else 'FALLO':6} alpha < 1 en la mayoria de teselas para todos: {fr.round(3).to_dict()}")
+    else:
+        chk_lit('seccion 7.4', None, '06_analysis.tex')
+
     # control de la permutacion con el mejor canal
     chk('canal davos en Izas, topo1 permutado',
         metrica('canal_davos', 'izas', extra='_perm_topo1'), '06_analysis.tex')
