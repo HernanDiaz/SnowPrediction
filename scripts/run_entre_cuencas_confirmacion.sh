@@ -29,6 +29,8 @@ FALLOS=0
 for r in ec_izas_B ec_davos_B ec_izas_rel ec_davos_rel ec_conj; do
   for s in $SEEDS; do
     [ -f "$W/${r}_s$s.pth" ] || { echo "NO: faltan los pesos de ${r}_s$s"; exit 2; }
+    # _last.pth se escribe al terminar el entrenamiento: sin el, la red aun entrena
+    [ -f "$W/${r}_s${s}_last.pth" ] || { echo "NO: ${r}_s$s no ha terminado de entrenar"; exit 2; }
   done
 done
 
@@ -42,7 +44,10 @@ ev() {  # modelo datos [norma] [config-modelo]; un reintento
   [ -n "$cm" ] && args+=(--config-modelo "$cm")
   for intento in 1 2; do
     [ -f "$EV/${nombre}__${et}/resumen.json" ] && { [ $intento = 1 ] && echo "ya: $nombre $et"; return; }
-    $PY scripts/entre_cuencas_eval.py "${args[@]}" 2>&1 | grep -E '^\{|Traceback|Error|NO:'
+    local salida; salida=$($PY scripts/entre_cuencas_eval.py "${args[@]}" 2>&1 | grep -E '^\{|Traceback|Error|NO:')
+    echo "$salida"
+    # el candado se niega: no tiene sentido reintentar nada
+    echo "$salida" | grep -q '^NO:' && { echo "STOP: candado de la confirmacion"; exit 2; }
     [ -f "$EV/${nombre}__${et}/resumen.json" ] && return
     echo "FALLO (intento $intento) $nombre $et"; sleep 60
   done
@@ -58,7 +63,7 @@ bloque() {  # destino datos norma-del-origen
   ev rf_$origen $d; ev canal_$origen $d
   # sensibilidad a la normalizacion (constantes del origen)
   for s in $SEEDS; do ev ec_${origen}_B_s$s $d $norma; done
-  ev rf_$origen $d $norma
+  ev rf_$origen $d $norma; ev canal_$origen $d $norma
   # paso 2 (no decide): relativa y conjunta
   for s in $SEEDS; do
     ev ec_${origen}_rel_s$s $d
@@ -66,7 +71,7 @@ bloque() {  # destino datos norma-del-origen
   done
   # H3: referencias dentro del destino
   for s in $SEEDS; do ev ec_${destino}_B_s$s $d; ev ec_${destino}_rel_s$s $d; done
-  ev rf_$destino $d
+  ev rf_$destino $d; ev canal_$destino $d
 }
 
 if [ "${CONF_SOLO:-}" != izas ]; then

@@ -19,6 +19,7 @@ Uso:
 
 import argparse
 import os
+import sys
 from pathlib import Path
 import yaml
 import torch
@@ -245,6 +246,14 @@ def run_evaluate(config: dict):
         source=cfg_data['source'],
         split_type=cfg_data['split_type'],
     )
+    # Test sellados (protocolo entre cuencas, apartado 8; protocolo de 2026,
+    # enmienda 4): el test de Davos (2024-2026) e Izas 2025-26 solo se abren en
+    # la confirmacion, con scripts/run_entre_cuencas_confirmacion.sh.
+    fechas = test_df['date'].astype(str)
+    if cfg_data['source'] == 'davos' and 'valcomotest' not in str(csv_path) and (fechas >= '20240101').any():
+        sys.exit('NO: el test de Davos (2024-2026) es la confirmacion; main.py no lo evalua')
+    if cfg_data['source'] == 'lidar' and (fechas >= '20251001').any():
+        sys.exit('NO: Izas 2025-26 es la confirmacion; main.py no la evalua')
 
     n_channels      = config.get('model', {}).get('in_channels', None)
     channel_indices = cfg_data.get('channel_indices', None)

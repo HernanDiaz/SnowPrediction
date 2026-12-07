@@ -150,6 +150,10 @@ def confirmacion():
             'sensibilidad_normalizacion': {
                 'red_B': red(f'ec_{origen}_B', destino, extra=f'_norma_{norma}', **kw),
                 'rf': (lee(f'rf_{origen}', destino, extra=f'_norma_{norma}', **kw) or {}).get('r_tesela')}}
+        if destino == 'izas':
+            out['direcciones'][f'{origen}->{destino}']['zona_comun'] = {
+                'red_B': red(f'ec_{origen}_B', destino, 'r_tesela_zona_comun', **kw),
+                'rf': rf and rf.get('r_tesela_zona_comun')}
     h1 = [d['H1'] and d['H1']['cumplida'] for d in out['direcciones'].values()]
     out['veredicto'] = (None if any(x is None for x in h1) else
                         'positivo' if all(h1) else 'en una direccion' if any(h1) else 'negativo')

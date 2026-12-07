@@ -71,14 +71,37 @@ def candado_confirmacion():
     f = os.path.join(OUT, 'CONGELADO.json')
     if not os.path.exists(f):
         sys.exit('NO: falta results/entre_cuencas/CONGELADO.json (la confirmacion no se ha congelado)')
+    import hashlib
+    import re
     c = json.load(open(f, encoding='utf-8'))
+    com = str(c.get('commit', ''))
+    if not re.fullmatch(r'[0-9a-f]{7,40}', com):
+        sys.exit(f'NO: commit congelado no valido ({com!r})')
     head = subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
-    if not head.startswith(c.get('commit', '-')):
-        sys.exit(f"NO: el commit congelado ({c.get('commit')}) no es el HEAD ({head[:7]})")
-    sucio = subprocess.run(['git', 'status', '--porcelain', '--', 'scripts', 'data', 'models', 'training',
-                            'utils', 'main.py', 'configs'], capture_output=True, text=True).stdout.strip()
+    if not head.startswith(com):
+        sys.exit(f"NO: el commit congelado ({com}) no es el HEAD ({head[:7]})")
+    # codigo: cualquier cambio, tambien ficheros nuevos; CSV del dataset: solo
+    # los controlados por git (hay CSV auxiliares fuera de git a proposito)
+    sucio = (subprocess.run(['git', 'status', '--porcelain', '--', 'scripts', 'data', 'models', 'training',
+                             'utils', 'main.py', 'configs'], capture_output=True, text=True).stdout
+             + subprocess.run(['git', 'status', '--porcelain', '--untracked-files=no', '--',
+                               'dataset_v4_ms_sx200'], capture_output=True, text=True).stdout).strip()
     if sucio:
         sys.exit('NO: hay cambios sin comitear en el codigo: ' + sucio.replace('\n', '; '))
+    # huellas de lo que git no controla (pesos, RF, mejor canal, CSV de Davos...),
+    # escritas por scripts/entre_cuencas_congelar.py al congelar
+    huellas = c.get('huellas') or {}
+    if not huellas:
+        sys.exit('NO: CONGELADO.json sin huellas (usar scripts/entre_cuencas_congelar.py)')
+    for p, h in huellas.items():
+        if not os.path.exists(p):
+            sys.exit(f'NO: falta {p}, congelado con huella')
+        d = hashlib.sha256()
+        with open(p, 'rb') as fh:
+            for b in iter(lambda: fh.read(1 << 22), b''):
+                d.update(b)
+        if d.hexdigest() != h:
+            sys.exit(f'NO: {p} ha cambiado desde la congelacion')
     return c
 
 
