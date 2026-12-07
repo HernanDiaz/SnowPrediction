@@ -216,6 +216,30 @@ def main():
         else:
             chk_lit(f'rdist {origen}->{destino}', None, '05_results.tex')
 
+    # Tabla tab:data (03_data.tex): teselas y fechas por conjunto, desde los CSV
+    t3 = texto('03_data.tex')
+    pdv = os.path.join('dataset_davos_1m_v1', 'dataset_davos_1m_v1_sub.csv')
+    piz = os.path.join('dataset_v4_ms_sx200', 'dataset_v4_ms_sx200_2026.csv')
+    piz25 = os.path.join('dataset_v4_ms_sx200', 'dataset_v4_ms_sx200.csv')
+    if t3 is not None and all(os.path.exists(p) for p in (pdv, piz, piz25)):
+        miles = lambda n: f'{n:,}'.replace(',', '\\,')
+        dv = pd.read_csv(pdv, dtype={'date': str}); iz = pd.read_csv(piz, dtype={'date': str})
+        i25 = pd.read_csv(piz25, dtype={'date': str}); i25 = i25[i25.exp_temporal_split == 'test']
+        lits = [f'& {miles((dv.exp_temporal_split == "train").sum())} & {miles((iz.exp_temporal_split == "train").sum())} (',
+                f'& {miles((dv.exp_temporal_split == "val").sum())} & {miles((iz.exp_temporal_split == "val").sum())} \\\\',
+                f'& {miles((dv.exp_temporal_split == "test").sum())} & {miles((iz.exp_temporal_split == "test").sum())} \\\\',
+                f'({dv[dv.exp_temporal_split == "train"].date.nunique()} dates) & 2021--2023 ({iz[iz.exp_temporal_split == "train"].date.nunique()} dates)',
+                f'({dv[dv.exp_temporal_split == "val"].date.nunique()} dates) & 2024 ({iz[iz.exp_temporal_split == "val"].date.nunique()} dates)',
+                f'({dv[dv.exp_temporal_split == "test"].date.nunique()} dates) & 2025--26 ({iz[iz.exp_temporal_split == "test"].date.nunique()} dates)',
+                f'2025 ({i25.date.nunique()} dates, {len(i25)} tiles)']
+        tt = ' '.join(t3.split())
+        for l in lits:
+            ok = ' '.join(l.split()) in tt
+            res['OK' if ok else 'FALLO'] += 1
+            print(f'{"OK   " if ok else "FALLO"}  tab:data {l}')
+    else:
+        chk_lit('tab:data', None, '03_data.tex')
+
     # Fig. bydate: r medio por tesela de cada fecha (red: media de semillas)
     # y media de HS predicha antes de corregir el nivel
     def por_fecha(modelo, destino, col):

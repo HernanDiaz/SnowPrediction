@@ -1,6 +1,11 @@
 # Propuesta (borrador, 7-12-2026): enmienda Izas 2025-26 y congelación de la confirmación
 
-**Estado: BORRADOR para Hernán Díaz. No está en ningún protocolo y no se ha
+**Actualización 7-12-2026: superado en lo esencial.** Hernán Díaz aprobó
+abrir Izas 2025-26 (enmienda 4 del protocolo de 2026, 8.18-8.21) y las
+teselas están generadas (registro del 7-12-2026). Siguen abiertas las
+decisiones 5 a 7 de la parte B y el procedimiento de congelación.
+
+**Estado original: BORRADOR para Hernán Díaz. No está en ningún protocolo y no se ha
 aplicado nada.** Cuando se apruebe, el texto de la parte A pasa como enmienda
 fechada a `analysis/protocolo_test_2026.md` (apartado 8) y como registro a
 `analysis/protocolo_entre_cuencas.md`, **antes** de generar ninguna tesela de
