@@ -216,6 +216,40 @@ def main():
         else:
             chk_lit(f'rdist {origen}->{destino}', None, '05_results.tex')
 
+    # Fig. bydate: r medio por tesela de cada fecha (red: media de semillas)
+    # y media de HS predicha antes de corregir el nivel
+    def por_fecha(modelo, destino, col):
+        f = 'tesela.csv' if col == 'r' else 'fecha.csv'
+        p = os.path.join(carpeta(modelo, destino), f)
+        if not os.path.exists(p):
+            return None
+        t = pd.read_csv(p, dtype={'date': str})
+        return t.groupby('date')['r'].mean() if col == 'r' else t.set_index('date')[col]
+
+    def red_fecha(prefijo, destino, col):
+        v = [por_fecha(f'{prefijo}_s{s}', destino, col) for s in SEEDS]
+        return None if any(x is None for x in v) else pd.concat(v, axis=1).mean(axis=1)
+
+    net, rf = red_fecha('ec_davos_B', 'izas', 'r'), por_fecha('rf_davos', 'izas', 'r')
+    if net is not None and rf is not None:
+        chk_lit('bydate D->I n fechas', f'{len(net)}', '05_results.tex')
+        ok = bool((net > rf).all())
+        res['OK' if ok else 'FALLO'] += 1
+        print(f"{'OK' if ok else 'FALLO':6} bydate D->I red > RF en todas las fechas")
+        mp = red_fecha('ec_davos_B', 'izas', 'media_pred'); mo = por_fecha('rf_davos', 'izas', 'media_obs')
+        for nom, v in (('pred min', mp.min()), ('pred max', mp.max()), ('obs min', mo.min()), ('obs max', mo.max())):
+            chk_lit(f'bydate D->I {nom}', f'{v:.2f}', '05_results.tex')
+    else:
+        chk_lit('bydate D->I', None, '05_results.tex')
+    net, rf = red_fecha('ec_izas_B', 'davos', 'r'), por_fecha('rf_izas', 'davos', 'r')
+    if net is not None and rf is not None:
+        for d_ in net.index:
+            # chk_lit envuelve en \dev{...}: literal = 'red} against \dev{RF'
+            lit = f'{net[d_]:.3f}' + '} against \\dev{' + f'{rf[d_]:.3f}'
+            chk_lit(f'bydate I->D {d_} red / RF', lit, '05_results.tex')
+    else:
+        chk_lit('bydate I->D', None, '05_results.tex')
+
     # control de la permutacion con el mejor canal
     chk('canal davos en Izas, topo1 permutado',
         metrica('canal_davos', 'izas', extra='_perm_topo1'), '06_analysis.tex')

@@ -702,6 +702,8 @@ Es descriptiva: no cambia el veredicto ni ninguna decisión.
 
 Nota (6-12-2026, mismo día): el script se renombra a `fig06_prediction_maps.py`
 por la numeración de figuras del artículo; la regla y el código no cambian.
+Nota (7-12-2026): vuelve a renombrarse, a `fig07_prediction_maps.py`, al
+entrar antes en el texto la figura por fechas; la regla y el código no cambian.
 
 ## Registro — 6-12-2026, 21:45: resultados de la red relativa de Davos (paso 2, no decide)
 

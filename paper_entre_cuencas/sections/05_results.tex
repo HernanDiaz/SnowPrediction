@@ -35,6 +35,29 @@ destination basin lies clearly above all of them.
   \label{fig:rdist}
 \end{figure}
 
+The ranking also holds date by date (Fig.~\ref{fig:bydate}a, b). In
+Izas, the \DtoI{} network is above the RF on all \dev{7} validation
+dates, from January to June 2024, and all models follow the same seasonal
+course, with the lowest correlation at the start and the end of the
+season. In Davos the \ItoD{} network is above the RF on the 2022 date
+(\dev{0.562} against \dev{0.540}) and below it on the 2023 date
+(\dev{0.426} against \dev{0.467}). The mean snow depth that the transferred
+models predict is that of the origin basin
+(Fig.~\ref{fig:bydate}c): in Izas, the \DtoI{} network predicts between
+\dev{1.14} and \dev{2.05}\,m on dates with an observed mean between
+\dev{0.22} and \dev{1.58}\,m, and it does not follow the seasonal course
+of the observations. This is why the metres are evaluated after a level
+correction (Sections~\ref{subsec:res_secondary} and~\ref{subsec:res_stations}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig06_by_date_val.pdf}
+  \caption{Results by survey date in each destination basin (development).
+  (a, b) Mean per-tile correlation $r$. (c, d) Mean observed HS and mean
+  predicted HS before level correction. Networks: mean over three seeds.}
+  \label{fig:bydate}
+\end{figure}
+
 \begin{table}[t]
   \centering
   \caption{Mean per-tile correlation $\rt$ in the destination basin.
@@ -137,7 +160,7 @@ average (Table~\ref{tab:main}).
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{fig06_prediction_maps_val.pdf}
+  \includegraphics[width=\linewidth]{fig07_prediction_maps_val.pdf}
   \caption{Observed HS and predictions for two validation tiles of each
   destination basin (development): transferred network, RF trained in the
   origin basin, and network trained in the destination basin. P50 and P25,
