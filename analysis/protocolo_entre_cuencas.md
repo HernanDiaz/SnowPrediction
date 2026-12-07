@@ -763,3 +763,14 @@ evaluación. Control: el SPAEF recompuesto debe coincidir con el de
 `tesela.csv` (salvo el redondeo de las predicciones guardadas en float16).
 Se informan medias y medianas por modelo y la fracción de teselas con
 α < 1. No decide nada; en la confirmación se repite igual sobre los test.
+
+## Registro — 7-12-2026: enmienda para Izas 2025-26 (antes de abrirla)
+
+Hernán Díaz aprueba usar Izas 2025-26 como test de confirmación de Davos →
+Izas (apartado 8). Se añade la enmienda 4 (8.18 a 8.21) al protocolo de
+2026 (`analysis/protocolo_test_2026.md`): una sola apertura para los dos
+protocolos, modelos entre cuencas añadidos, criterios sin cambios y
+preparación concreta de las teselas. Las teselas se generan y se controlan
+sin evaluar ningún modelo; la evaluación es la confirmación, con todo
+congelado (`results/entre_cuencas/CONGELADO.json`). Borrador previo:
+`analysis/propuesta_confirmacion_entre_cuencas.md`.

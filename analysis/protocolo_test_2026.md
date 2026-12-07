@@ -501,6 +501,54 @@ Fuentes: `results/dos_cabezas_v2/*/*_metrics.json`, `*_history.json`,
 `results/dos_cabezas/*/*_history.json` y
 `analysis/clim_v1_hibrido_regen2024.json` (bloque B_paso1).
 
+### Enmienda 4 — 7-12-2026 (antes de abrir los datos de 2026)
+
+Motivo: el experimento entre cuencas (`analysis/protocolo_entre_cuencas.md`,
+apartado 8) usa la temporada 2025-26 de Izas como test de confirmación de la
+dirección Davos → Izas, y exige esta enmienda antes de abrir esos datos.
+Aprobada por Hernán Díaz (7-12-2026).
+
+**8.18. Una sola apertura para los dos protocolos.** Las teselas de 2025-26
+se generan una vez, según el apartado 3 (mismo generador, canales y
+controles, sin mirar métricas de ningún modelo). Con esas teselas se evalúan
+los modelos de este protocolo (apartado 4, con dc2 según 8.17) y los del
+experimento entre cuencas, cada uno con su código de evaluación. Una vez
+vistos los resultados de cualquiera de los dos, no se cambia ningún modelo,
+dato ni criterio de ninguno.
+
+**8.19. Modelos que se añaden** (congelados, mejor época, semillas 7, 42 y
+123): red B de Davos (`ec_davos_B`), RF y mejor canal de Davos, red relativa
+de Davos (`ec_davos_rel`) y red conjunta (`ec_conj`); como referencias
+dentro de Izas, `ec_izas_B`, `ec_izas_rel` y el RF de Izas. Entradas de
+Izas normalizadas con `v3` (y `v3_davos_1m` como sensibilidad), como en el
+desarrollo del experimento entre cuencas.
+
+**8.20. Métricas y criterios.** Los del protocolo entre cuencas (apartados 7
+y 9) para sus modelos; los de este protocolo (apartados 5 y 6, enmiendas 1 y
+2) para los suyos. Ninguno cambia.
+
+**8.21. Preparación concreta (apartado 3, sin cambios de fondo).**
+- Mapas: los 8 vigentes de `Articulo 1/Data/izas/LiDAR/SnowDepth_2025_26/`
+  (13-05-2026 en su versión corregida, 8.4); se comprueban sus huellas antes
+  de leerlos. −9999 y −9998 son «sin dato».
+- Teselas con el generador de `dataset_v4_ms_sx200` (copia de su bucle en
+  `data/regen_mapas_2024.py`), paso 256 como en validación y test (sin
+  solape), mismos filtros. Antes de escribir nada, el control de
+  regeneración de una fecha existente (2024-02-13) debe salir idéntico.
+- Imágenes de cobertura: las 118 de `Izas_SCF_2025-26.zip`, comprobadas
+  con `analysis/sce_2025_26_md5.txt`; regla del fichero sin sufijo (8.8).
+- Canales de satélite v2, climatología v1 (temporadas 2021-2023, apartado
+  3.3) y Sx V1 (`sx_maxus`, el que usa el experimento entre cuencas) con
+  sus scripts, que solo escriben las teselas que faltan.
+- Las teselas nuevas no cambian `dataset_v4_ms_sx200.csv`: van a un CSV
+  aparte, `dataset_v4_ms_sx200_2026.csv`, con las mismas filas de
+  entrenamiento y validación y, como test, solo las de 2025-26 (año de
+  temporada 2026). Su posición se añade a `data/tile_georef.csv`.
+- Controles del apartado 3.4 (posición frente al MDE, control de
+  `patch_sat_channels.py`, ningún −9999/−9998 en los objetivos, mapas
+  duplicados) antes de evaluar. Del contenido de nieve solo se registra si
+  se superan o no; ninguna estadística.
+
 ## 9. Huellas MD5 de los mapas recibidos
 
 ```
