@@ -54,7 +54,10 @@ def main():
     ap.add_argument('--max-teselas', type=int, default=None)
     a = ap.parse_args()
     if a.split == 'test':
-        sys.exit('NO: el test de Davos es la confirmacion; se abrira con todo congelado')
+        # confirmacion: mismo candado que la evaluacion (CONGELADO.json, HEAD, codigo limpio)
+        sys.path.insert(0, os.path.join(os.getcwd(), 'scripts'))
+        from entre_cuencas_eval import candado_confirmacion
+        candado_confirmacion()
     et = f'davos_{a.split}_ec_davos_B_s42'
     disp = [m for m in MODELOS if os.path.exists(os.path.join(OUT, 'pred', f'{m}__{et}.npz'))]
     print('modelos con predicciones:', disp, flush=True)
@@ -72,19 +75,18 @@ def main():
     acc = {}                                           # (modelo, nivel) -> listas
     for f in fechas:
         ids = list(d[d.date == f].tile_id)
-        obs, ok, huella = [], [], []
-        pred = {m: [] for m in disp + ['plano']}
+        obs, ok, val = [], [], []
         for t in ids:
             o = load_tile(os.path.join(ROOT, 'masks'), t).astype(np.float64)
             v = np.isfinite(o)
-            obs.append(np.where(v, np.maximum(o, 0), 0)[v]); ok.append((o > 0.01)[v])
-            for m in disp:
-                pred[m].append(np.maximum(P[m][t].astype(np.float64), 0)[v])
-            pred['plano'].append(np.ones(int(v.sum())))
+            obs.append(np.where(v, np.maximum(o, 0), 0)[v]); ok.append((o > 0.01)[v]); val.append(v)
         obs = np.concatenate(obs); ok = np.concatenate(ok)
         n_obs = {'observado': float(obs.mean())}
-        for m, lp in pred.items():
-            p = np.concatenate(lp); mp = p.mean()
+        for m in disp + ['plano']:
+            # un modelo cada vez, para no tener todas las predicciones de la fecha en memoria
+            p = (np.ones(obs.size) if m == 'plano' else
+                 np.concatenate([np.maximum(P[m][t].astype(np.float64), 0)[v] for t, v in zip(ids, val)]))
+            mp = p.mean()
             for k, lv in {'estaciones': niv['estaciones'][f], 'factor': niv['factor'][f], **n_obs}.items():
                 q = p * (lv / mp) if mp > 0 else p * 0
                 o_, q_ = obs[ok], q[ok]
@@ -92,17 +94,18 @@ def main():
                 r2 = 1 - float((e ** 2).sum()) / float(((o_ - o_.mean()) ** 2).sum())
                 filas.append({'modelo': m, 'nivel': k, 'date': f, 'nivel_m': lv, 'media_obs_m': n_obs['observado'],
                               'r2': r2, 'mae': float(np.abs(e).mean()), 'sesgo': float(e.mean()), 'n': int(ok.sum())})
-                z = acc.setdefault((m, k), [[], []]); z[0].append(o_); z[1].append(q_)
+                z = acc.setdefault((m, k), np.zeros(6))   # n, so, so2, see, sabs, se
+                z += [o_.size, o_.sum(), (o_ ** 2).sum(), (e ** 2).sum(), np.abs(e).sum(), e.sum()]
         print(f'  fecha {f}: {len(ids)} teselas', flush=True)
 
     F = pd.DataFrame(filas)
     C = []
-    for (m, k), (lo, lq) in acc.items():
-        o_, q_ = np.concatenate(lo), np.concatenate(lq); e = q_ - o_
+    for (m, k), (n, so, so2, see, sabs, se) in acc.items():
+        # sumas acumuladas por fecha (no se guardan los pixeles: no cabrian en memoria)
         C.append({'modelo': m, 'nivel': k,
-                  'r2_conjunto': 1 - float((e ** 2).sum()) / float(((o_ - o_.mean()) ** 2).sum()),
+                  'r2_conjunto': 1 - see / (so2 - so ** 2 / n),
                   'r2_medio_fechas': float(F[(F.modelo == m) & (F.nivel == k)].r2.mean()),
-                  'mae': float(np.abs(e).mean()), 'sesgo': float(e.mean())})
+                  'mae': sabs / n, 'sesgo': se / n})
     C = pd.DataFrame(C)
     suf = f'_prueba{a.max_teselas}' if a.max_teselas else ''
     F.to_csv(os.path.join(OUT, f'nivel_estaciones_{a.split}{suf}_fecha.csv'), index=False)

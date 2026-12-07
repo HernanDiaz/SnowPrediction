@@ -62,6 +62,26 @@ GRUPOS = {'topo1': [0, 1, 2, 3, 4], 'sx': list(range(5, 13)), 'topo5': list(rang
           'sat_nieve': [18, 20, 21, 22], 'sat_nubes': [19, 23, 24, 25]}
 
 
+def candado_confirmacion():
+    """La confirmacion (apartado 8) solo se abre si existe
+    results/entre_cuencas/CONGELADO.json (lo escribe el usuario al congelar,
+    registro del protocolo), su commit es el HEAD actual y el codigo no tiene
+    cambios sin comitear. Si no, se detiene sin leer ningun dato de test."""
+    import subprocess
+    f = os.path.join(OUT, 'CONGELADO.json')
+    if not os.path.exists(f):
+        sys.exit('NO: falta results/entre_cuencas/CONGELADO.json (la confirmacion no se ha congelado)')
+    c = json.load(open(f, encoding='utf-8'))
+    head = subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    if not head.startswith(c.get('commit', '-')):
+        sys.exit(f"NO: el commit congelado ({c.get('commit')}) no es el HEAD ({head[:7]})")
+    sucio = subprocess.run(['git', 'status', '--porcelain', '--', 'scripts', 'data', 'models', 'training',
+                            'utils', 'main.py', 'configs'], capture_output=True, text=True).stdout.strip()
+    if sucio:
+        sys.exit('NO: hay cambios sin comitear en el codigo: ' + sucio.replace('\n', '; '))
+    return c
+
+
 def cuenca_de(config):
     return 'izas' if config['data']['source'] == 'lidar' else 'davos'
 
@@ -158,7 +178,13 @@ def main():
     ap.add_argument('--norma', default=None, help='norm_version alternativa (sensibilidad)')
     ap.add_argument('--etiqueta', default=None)
     ap.add_argument('--permuta', default=None, choices=sorted(GRUPOS))
+    ap.add_argument('--confirmacion', action='store_true',
+                    help='abre el test de confirmacion (solo con CONGELADO.json, ver candado_confirmacion)')
     a = ap.parse_args()
+    if a.confirmacion:
+        if a.split != 'test' or a.permuta:
+            sys.exit('NO: --confirmacion es solo para --split test, sin permutaciones')
+        candado_confirmacion()
 
     dc = load_config(a.datos)
     dc['data']['root'] = str(_resolve(dc['data']['root']))
@@ -168,9 +194,9 @@ def main():
     df = va if a.split == 'val' else te
     if a.split == 'test':
         anos = sorted(df.year.unique())
-        if destino == 'davos' and 'valcomotest' not in csv:
+        if destino == 'davos' and 'valcomotest' not in csv and not a.confirmacion:
             sys.exit('NO: el test de Davos es la confirmacion (apartado 8); no se abre aqui')
-        if destino == 'izas' and any(y > 2025 for y in anos):
+        if destino == 'izas' and any(y > 2025 for y in anos) and not a.confirmacion:
             sys.exit('NO: la temporada 2025-26 de Izas es la confirmacion')
     if a.norma:
         dc['data']['norm_version'] = a.norma
