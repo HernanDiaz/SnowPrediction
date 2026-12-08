@@ -144,11 +144,21 @@ The secondary metrics do not all rank the models in the same way
 (Table~\ref{tab:secondary}). In both directions the transferred network has
 a higher \SPAEF{} than the RF (\DtoI{} 0.379 against 0.315; \ItoD{} 0.363
 against 0.313), and a lower $R^2$ with the observed level (0.215 against 0.240;
-0.223 against 0.318) with a higher MAE. After aggregation to 5 and 10\,m,
-the \DtoI{} network stays above the RF, and in the \ItoD{} direction the
+0.223 against 0.318) with a higher MAE.
+
+To test whether the comparison depends on the 1\,m resolution, $\rt$ is
+also computed after averaging observed and predicted HS over blocks of
+$5\times5$ and $10\times10$ pixels (blocks with at least half of their
+pixels valid, tiles with at least ten blocks). At these resolutions the
+\DtoI{} network stays above the RF, and in the \ItoD{} direction the
 network moves ahead of the RF (0.511 against 0.496 at 5\,m, 0.500 against
-0.478 at 10\,m), while the two are level at 1\,m. On the Izas area common to
-all surveys, the \DtoI{} network reaches 0.655 against 0.605 for the RF.
+0.478 at 10\,m), while the two are level at 1\,m.
+
+In Izas the surveyed area changes between dates, so part of the
+differences between dates could come from the area covered rather than
+from the snow. Restricting $\rt$ to the pixels surveyed on all 27 dates of
+2021--2025 removes this effect: there the \DtoI{} network reaches 0.655
+against 0.605 for the RF.
 
 \begin{table}[t]
   \centering
