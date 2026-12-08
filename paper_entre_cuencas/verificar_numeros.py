@@ -193,6 +193,13 @@ def main():
         v = semillas(p, 'davos', 'r2_nivel')
         chk(f'{p} propia R2 nivel', None if v is None else v.mean(), '05_results.tex',
             ctx='rises from \\dev{{}} to' if p == 'ec_davos_B' else 'to \\dev{{}}.')
+    # 5.1 dentro de cada cuenca (tab:within): red relativa en metros y mejor canal propio
+    for cuenca in ('izas', 'davos'):
+        for m in ('r2_nivel', 'mae_nivel'):
+            v = semillas(f'ec_{cuenca}_rel', cuenca, m)
+            chk_lit(f'{cuenca} rel propia {m}',
+                    None if v is None else f'{v.mean():.3f}'.replace('-', '$-$'), '05_results.tex')
+        chk(f'{cuenca} mejor canal propio', metrica(f'canal_{cuenca}', cuenca), '05_results.tex')
     r = semillas('ec_davos_rel', 'izas')
     if r is not None:
         ok = bool((r > metrica('rf_davos', 'izas')).all())

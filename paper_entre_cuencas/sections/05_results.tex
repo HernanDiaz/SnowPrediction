@@ -1,6 +1,60 @@
 \section{Results}
 \label{sec:results}
 
+\subsection{Performance within each basin}
+\label{subsec:res_within}
+
+The models trained and evaluated in the same basin set the reference
+against which the transfer is measured (Table~\ref{tab:within}). Under the
+temporal split, network B reaches \dev{0.600~$\pm$~0.004} in Izas and
+\dev{0.687~$\pm$~0.039} in Davos, above the RF (\dev{0.504} and
+\dev{0.577}) and the best channel (\dev{0.391} and \dev{0.500}). The
+relative network is higher in both basins (\dev{0.619~$\pm$~0.020} and
+\dev{0.738~$\pm$~0.006}). On areas never seen in training (spatial split),
+network B reaches \dev{0.638~$\pm$~0.021} in Izas and
+\dev{0.606~$\pm$~0.007} in Davos. The temporal and spatial references are
+evaluated on different validation sets and are not directly comparable
+with each other. Both basins select the same best channel
+(Section~\ref{subsec:baselines}), so its values here coincide with those of
+the transferred channel in Table~\ref{tab:main}. \pend{Joint network.}
+
+In metres, once each date is rescaled to its observed mean, network B
+reaches a level-corrected $R^2$ of \dev{0.538} and an MAE of
+\dev{0.332}\,m in Davos (temporal split), and \dev{0.397} and
+\dev{0.307}\,m on unseen Davos areas. In Izas it reaches \dev{0.272} and
+\dev{0.428}\,m on unseen areas, but $R^2$ is negative on the 2024
+validation season (\dev{$-$0.407}), as it is for the RF (\dev{$-$0.261})
+and the relative network (\dev{$-$0.752}): since $\rt$ stays at
+\dev{0.600}, the error lies in the amount assigned to each tile or in the
+amplitude of the variations, not in the pattern within tiles.
+
+\begin{table}[t]
+  \centering
+  \caption{Performance within each basin: $\rt$, level-corrected $R^2$ and
+  MAE (m), development. Networks: mean over three seeds ($\rt$ with
+  standard deviation). --, not defined for a single channel.}
+  \label{tab:within}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lcccccc}
+    \toprule
+    & \multicolumn{3}{c}{Izas} & \multicolumn{3}{c}{Davos} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    & $\rt$ & $R^2$ & MAE & $\rt$ & $R^2$ & MAE \\
+    \midrule
+    \multicolumn{7}{l}{\emph{Temporal split}} \\
+    Network B & \dev{0.600~$\pm$~0.004} & \dev{$-$0.407} & \dev{0.433} & \dev{0.687~$\pm$~0.039} & \dev{0.538} & \dev{0.332} \\
+    Relative network & \dev{0.619~$\pm$~0.020} & \dev{$-$0.752} & \dev{0.436} & \dev{0.738~$\pm$~0.006} & \dev{0.627} & \dev{0.297} \\
+    Joint network & \pend{} & \pend{} & \pend{} & \pend{} & \pend{} & \pend{} \\
+    RF & \dev{0.504} & \dev{$-$0.261} & \dev{0.416} & \dev{0.577} & \dev{0.423} & \dev{0.370} \\
+    Best channel & \dev{0.391} & -- & -- & \dev{0.500} & -- & -- \\
+    \midrule
+    \multicolumn{7}{l}{\emph{Spatial split}} \\
+    Network B & \dev{0.638~$\pm$~0.021} & \dev{0.272} & \dev{0.428} & \dev{0.606~$\pm$~0.007} & \dev{0.397} & \dev{0.307} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 \subsection{Decision on transfer (H1, H2)}
 \label{subsec:res_main}
 
@@ -126,24 +180,14 @@ network and the RF are equal (\dev{0.570} and \dev{0.573}).
 \label{subsec:res_h3}
 
 Networks trained in the destination basin are better than the transferred
-ones (Table~\ref{tab:h3}). Under the temporal split the gap is \dev{0.135}
-in Izas (\dev{0.600} against \dev{0.465}) and \dev{0.194} in Davos
-(\dev{0.687} against \dev{0.493}). The spatial split, which evaluates on
-areas never seen in training, is closer to the transfer setting: there the
-gap is \dev{0.172} in Izas and \dev{0.113} in Davos. The within-basin RF
-reaches \dev{0.504} in Izas and \dev{0.577} in Davos. The temporal and
-spatial references are evaluated on different validation sets and are not
-directly comparable with each other.
-
-In metres, once each date is rescaled to its observed mean, the
-within-basin network reaches a level-corrected $R^2$ of \dev{0.538} and an
-MAE of \dev{0.332}\,m in Davos (temporal split), and \dev{0.397} and
-\dev{0.307}\,m on unseen Davos areas. In Izas it reaches \dev{0.272} and
-\dev{0.428}\,m on unseen areas, but $R^2$ is negative on the 2024
-validation season (\dev{$-$0.407}), as it is for the RF (\dev{$-$0.261}):
-since $\rt$ stays at \dev{0.600}, the error lies in the amount assigned
-to each tile or in the amplitude of the variations, not in the pattern
-within tiles.
+ones (Tables~\ref{tab:within} and~\ref{tab:main}). Under the temporal
+split the gap is \dev{0.135} in Izas (\dev{0.600} against \dev{0.465}) and
+\dev{0.194} in Davos (\dev{0.687} against \dev{0.493}). The spatial split,
+which evaluates on areas never seen in training, is closer to the transfer
+setting: there the gap is \dev{0.172} in Izas and \dev{0.113} in Davos. In
+metres, the transferred network reaches a level-corrected $R^2$ of
+\dev{0.172} in Izas and \dev{0.230} in Davos
+(Table~\ref{tab:secondary}).
 
 Figure~\ref{fig:maps} shows two destination tiles per direction, chosen by
 a rule fixed in advance: the tiles at the median and at the 25th percentile
@@ -169,28 +213,6 @@ average (Table~\ref{tab:main}).
   colour scale per row; $r$, per-tile correlation; white, no data.}
   \label{fig:maps}
 \end{figure}
-
-\begin{table}[t]
-  \centering
-  \caption{Within-basin references and transferred network in each basin:
-  $\rt$, level-corrected $R^2$ and MAE (m), mean over three seeds ($\rt$
-  with standard deviation), development.}
-  \label{tab:h3}
-  \footnotesize
-  \setlength{\tabcolsep}{3pt}
-  \begin{tabular}{lcccccc}
-    \toprule
-    & \multicolumn{3}{c}{Izas} & \multicolumn{3}{c}{Davos} \\
-    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
-    & $\rt$ & $R^2$ & MAE & $\rt$ & $R^2$ & MAE \\
-    \midrule
-    Network, temporal & \dev{0.600~$\pm$~0.004} & \dev{$-$0.407} & \dev{0.433} & \dev{0.687~$\pm$~0.039} & \dev{0.538} & \dev{0.332} \\
-    RF, temporal & \dev{0.504} & \dev{$-$0.261} & \dev{0.416} & \dev{0.577} & \dev{0.423} & \dev{0.370} \\
-    Network, spatial & \dev{0.638~$\pm$~0.021} & \dev{0.272} & \dev{0.428} & \dev{0.606~$\pm$~0.007} & \dev{0.397} & \dev{0.307} \\
-    Transferred network & \dev{0.465~$\pm$~0.013} & \dev{0.172} & \dev{0.365} & \dev{0.493~$\pm$~0.005} & \dev{0.230} & \dev{0.428} \\
-    \bottomrule
-  \end{tabular}
-\end{table}
 
 \subsection{Relative and joint networks (H4)}
 \label{subsec:res_h4}
