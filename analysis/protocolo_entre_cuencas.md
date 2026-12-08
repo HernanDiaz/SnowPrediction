@@ -807,3 +807,15 @@ Izas 2025-26 solo los modelos de este experimento; los del protocolo de 2026
 artículo y no se evalúan. Registro correspondiente en
 `analysis/protocolo_test_2026.md` (8-12-2026). Nada más cambia: modelos,
 métricas, criterios y procedimiento de congelación son los ya registrados.
+
+## Registro — 8-12-2026: congelación de la confirmación
+
+Todos los entrenamientos han terminado (redes B, relativas y conjunta, semillas
+7, 42 y 123; RF y mejor canal de cada cuenca). Se congela con el commit de
+este registro: `scripts/entre_cuencas_congelar.py` escribe
+`results/entre_cuencas/CONGELADO.json` con ese commit y las huellas SHA-256 de
+pesos, RF, canal, zona común de Izas y ficheros de nivel de Davos. A
+continuación se ejecuta una sola vez `scripts/run_entre_cuencas_confirmacion.sh`:
+Izas → Davos en el test de Davos (2024-2026) y Davos → Izas en Izas 2025-26,
+con los modelos de la tabla del apartado 8 (sin exploratorios, registro del
+7-12-2026). Después no se cambia ningún modelo, dato ni criterio.
