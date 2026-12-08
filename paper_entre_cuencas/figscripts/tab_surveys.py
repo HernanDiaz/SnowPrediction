@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE.parents[1] / 'analysis' / 'tabla_vuelos.csv'
 OUT = HERE.parent / 'sections' / 'tab_surveys.tex'
 BS = chr(92)
-NOMBRE = {'train': 'training', 'val': 'validation', 'test': 'test', 'spatial only': 'spatial split only'}
+NOMBRE = {'train': 'training', 'val': 'validation', 'test': 'test', 'spatial only': 'only spatial split'}
 # bloque izquierdo y derecho: (cuenca, particion)
 IZQ = [('Davos', 'train'), ('Davos', 'val'), ('Davos', 'test'), ('Izas', 'train')]
 DER = [('Izas', 'val'), ('Izas', 'test'), ('Izas', 'spatial only')]
