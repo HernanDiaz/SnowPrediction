@@ -256,12 +256,25 @@ def main():
         n_tes = pd.concat([dv.groupby('date').size(), iz.groupby('date').size()])
         chk_bool('tab:data: 40 vuelos del split temporal (10 Davos + 30 Izas), mismas fechas que el dataset',
                  len(n_tes) == 40 and set(n_tes.index) <= set(vu.index))
-        for f, n in n_tes.items():
-            r = vu.loc[f]
-            fila = f'{f[:4]}-{f[4:6]}-{f[6:]} & {r.area_km2:.2f} & {r.hs_media:.2f} & {miles(int(n))} \\\\'
-            chk_bool(f'tab:data fila {f}', fila in t3)
-        chk_bool('tab:data: 2025 (solo split espacial) fuera de la tabla',
-                 not any(f'{f[:4]}-{f[4:6]}-{f[6:]} &' in t3 for f in i25.date.unique()))
+        # una fila por temporada (diciembre cuenta para el invierno siguiente)
+        mes = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+        dia = lambda f: f'{int(f[6:])} {mes[int(f[4:6]) - 1]}'
+        V = vu.loc[n_tes.index].copy(); V['teselas_ds'] = n_tes
+        V['temp'] = [f'{y - 1}--{str(y)[2:]}' for y in
+                     (int(f[:4]) + (int(f[4:6]) >= 9) for f in V.index)]
+
+        def rg(s, d):
+            a, b = f'{s.min():.{d}f}', f'{s.max():.{d}f}'
+            return a if a == b else f'{a}--{b}'
+        for (cu, t), S in V.sort_index().groupby(['cuenca', 'temp']):
+            fe = list(S.index)
+            fechas = dia(fe[0]) if len(fe) == 1 else f'{len(fe)}: {dia(fe[0])}--{dia(fe[-1])}'
+            fila = (f'{t} & {fechas} & {rg(S.area_km2, 2)} & {rg(S.hs_media, 2)} & '
+                    f'{rg(100 * S.frac_nieve, 0)} & {miles(int(S.teselas_ds.sum()))} \\\\')
+            chk_bool(f'tab:data {cu} {t}: {fila}', fila in t3)
+        chk_bool('tab:data: 15 temporadas (10 Davos + 5 Izas)', V.groupby(['cuenca', 'temp']).ngroups == 15)
+        # 2024--25 solo aparece una vez (Davos test); Izas 2025 (solo split espacial) no esta
+        chk_bool('tab:data: Izas 2025 (solo split espacial) fuera de la tabla', t3.count('2024--25 &') == 1)
         nombre = {'train': 'training', 'val': 'validation', 'test': 'test'}
         for df_, nom in ((dv, 'Davos'), (iz, 'Izas')):
             for s in ('train', 'val', 'test'):
