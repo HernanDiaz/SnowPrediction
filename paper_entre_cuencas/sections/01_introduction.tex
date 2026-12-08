@@ -24,15 +24,29 @@ survey technique and satellite conditions all change between basins, and
 no labelled data from the target domain are available for training or
 model selection.
 
-Two quantities are missing in an unsurveyed basin. The level of the
-snowpack on a given date (how much snow there is) depends on the weather
-of each winter and cannot be inferred from terrain; it can come from
-automatic stations. The spatial pattern (where there is more or less snow)
-has to come entirely from what was learned elsewhere. This work tests
-whether the HS pattern learned by a deep network in one basin transfers to
-another, between two basins with repeated 1\,m HS maps and very different
-settings: Davos in the Swiss Alps and Izas in the Central Pyrenees. The
-transfer is evaluated in both directions. The research questions are:
+An HS map on a given date combines two quantities: the level of the
+snowpack (how much snow there is on average) and its spatial distribution
+(where there is more and where there is less). The level depends on the
+weather of each winter and cannot be inferred from terrain; in an
+unsurveyed basin it can come from automatic weather stations. The
+distribution is shaped by terrain and wind and is similar from one winter
+to the next, so it is what a model can learn from terrain and satellite
+inputs. What is
+predicted and evaluated in this work is therefore the distribution of
+snow, not its level: the main metric ignores the level, and maps in metres
+are obtained by combining the predicted distribution with a level from the
+observations or from stations.
+
+The question is whether a network trained in a basin with LiDAR or
+photogrammetric surveys can be transferred to a basin without them, under
+which conditions, and how large the error is compared with a network
+trained on surveys of that basin. If the transfer works, the distribution
+of snow in a new basin could be mapped without flying it, and only the
+level would have to be estimated, from stations. If it does not, the size
+of the loss tells how much the surveys of the destination basin are
+needed. We test this between two basins with repeated 1\,m HS maps and very
+different settings, Davos in the Swiss Alps and Izas in the Central
+Pyrenees, in both directions. The research questions are:
 \begin{enumerate}
   \item[RQ1.] Can a deep network predict HS maps at 1\,m from terrain and
   satellite inputs alone, within a surveyed basin?
