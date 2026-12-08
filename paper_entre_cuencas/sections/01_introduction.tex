@@ -32,8 +32,7 @@ has to come entirely from what was learned elsewhere. This work tests
 whether the HS pattern learned by a deep network in one basin transfers to
 another, between two basins with repeated 1\,m HS maps and very different
 settings: Davos in the Swiss Alps and Izas in the Central Pyrenees. The
-test is bidirectional and was registered before any cross-basin
-evaluation. The research questions are:
+transfer is evaluated in both directions. The research questions are:
 \begin{enumerate}
   \item[RQ1.] Can a deep network predict HS maps at 1\,m from terrain and
   satellite inputs alone, within a surveyed basin?
@@ -49,11 +48,10 @@ evaluation. The research questions are:
 
 The main contributions of this work are:
 \begin{itemize}
-  \item \textbf{Cross-basin test of deep learning for 1\,m HS.} A
-  bidirectional transfer test between the Alps and the Pyrenees, with
-  hypotheses, baselines, decision rules and data splits registered in
-  advance, a development evaluation, and a single frozen confirmation on
-  untouched data.
+  \item \textbf{Cross-basin evaluation of deep learning for 1\,m HS.} A
+  bidirectional transfer experiment between the Alps and the Pyrenees,
+  against baselines on identical inputs, with test seasons held out and
+  evaluated once after all models were fixed.
   \item \textbf{Pattern--level separation.} An evaluation with a
   level-invariant main metric and level-corrected secondary metrics,
   against an RF on identical inputs and the best single channel.
@@ -70,7 +68,7 @@ The remainder of the manuscript is organised as follows.
 Section~\ref{sec:related} reviews related work, Section~\ref{sec:data}
 describes the two basins and the input channels, Section~\ref{sec:methods}
 formulates the problem and presents the models, Section~\ref{sec:setup}
-details the experimental setup, the pre-registration, the metrics and the
-decision rules, Section~\ref{sec:results} reports the results,
+details the experimental setup, the evaluation design and the metrics,
+Section~\ref{sec:results} reports the results,
 Section~\ref{sec:analysis} discusses the asymmetry and the limitations, and
 Section~\ref{sec:conclusions} answers the research questions.

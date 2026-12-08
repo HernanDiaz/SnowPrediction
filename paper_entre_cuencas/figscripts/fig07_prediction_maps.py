@@ -91,9 +91,11 @@ def main():
     rows = []
     for orig, dest in (("davos", "izas"), ("izas", "davos")):
         seed, tiles = select(orig, dest, a.split)
-        src = {f"Transferred network ({NAME[orig]})": f"ec_{orig}_B_s{seed}",
-               f"Random Forest ({NAME[orig]})": f"rf_{orig}",
-               f"Within-basin network ({NAME[dest]})": f"ec_{dest}_B_s{seed}"}
+        # column titles are shared by both directions, so they name the role
+        # of the basin (origin/destination), not the basin itself
+        src = {"Transferred network (origin)": f"ec_{orig}_B_s{seed}",
+               "Random Forest (origin)": f"rf_{orig}",
+               "Within-basin network (destination)": f"ec_{dest}_B_s{seed}"}
         Z = {k: np.load(RES / "pred" / f"{m}__{tag(dest, a.split)}.npz")
              for k, m in src.items()}
         for q, t in tiles:

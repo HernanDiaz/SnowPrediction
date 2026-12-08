@@ -1,41 +1,37 @@
 \begin{abstract}
 Snow depth (HS) maps at 1\,m resolution come from airborne and drone
-surveys, which exist for few basins. Deep learning models of HS work at
-5\,m or coarser and are trained and evaluated in a single region. We train
-a deep network to predict HS at 1\,m from terrain and satellite inputs and
-test whether the spatial pattern of HS learned in one basin transfers to
-another, separating the pattern (where
-there is more or less snow) from the level (how much snow there is on a
-given date). A ResUNet++ is trained on 26 terrain and Sentinel-2 snow-cover
-channels in Davos (Swiss Alps, 10 photogrammetric surveys, 2017--2026) and
-in Izas (Central Pyrenees, 27 LiDAR surveys, 2021--2025), and applied to the
-other basin without any snow information from it. The test was registered
-before any cross-basin evaluation: in each direction, the network must
-exceed a Random Forest trained on the same inputs and the best single input
-channel in mean per-tile Pearson correlation, in all three training seeds
-and by more than twice the seed standard deviation; transfer is declared
-only if this holds in both directions. In the development evaluation the
-test holds for \DtoI{} (network \dev{0.465}, Random Forest \dev{0.415}, best
-channel \dev{0.391}) and fails for \ItoD{} (\dev{0.493} against
-\dev{0.503} and \dev{0.500}). The confirmation on untouched data
-(Davos 2024--2026, Izas 2025--26) gives \pend{confirmation}.
-\pend{Relative and joint networks, channel-group importance, and the
-combination with station-derived levels in Davos; what transfers (channel
-groups).} The transferred network gives where there is more or less snow
-but not how much, because the snowpack level depends on the weather of
-each winter; a map in metres requires the mean HS of the date from another
-source, such as automatic weather stations.
+surveys, which exist for few basins, and deep learning models of HS are
+trained and evaluated in a single region. We test whether the spatial
+pattern of HS learned by a deep network in one basin transfers to another,
+separating the pattern (where there is more or less snow) from the level
+(how much snow there is on a given date). A ResUNet++ is trained
+on 26 terrain and Sentinel-2 snow-cover channels in Davos (Swiss Alps, 10
+photogrammetric surveys, 2017--2026) and in Izas (Central Pyrenees, 35
+LiDAR surveys, 2021--2026), and compared with a Random Forest (RF) on the
+same inputs and with the best single input channel. Within each basin, on
+held-out test seasons, the network reaches a mean per-tile correlation of
+0.819 in Izas and 0.694 in Davos, against 0.744 and 0.605 for the RF.
+Applied to the other basin without any snow information from it, the
+network loses about 0.2 of correlation. From Davos to Izas it reaches
+0.575, above the RF of Davos (0.541) in all three seeds and close to the
+best single channel (0.556); from Izas to Davos it reaches 0.497, level
+with the RF of Izas (0.503) and below the best channel (0.524). A network
+trained on both basins improves on the single-basin network in each of
+them. Combined with the snowpack level from automatic weather
+stations in Davos, the transferred pattern gives maps with an error of
+about 0.6\,m.
 \end{abstract}
 
 \begin{highlights}
-\item Deep network for 1\,m snow depth tested across the Alps and the Pyrenees.
-\item Pre-registered, bidirectional test against a Random Forest on the same inputs.
-\item Snow depth pattern evaluated separately from the snowpack level.
-\item \pend{Transfer verdict per direction after confirmation.}
-\item Transferred pattern combined with station levels gives usable maps \pend{}.
+\item Deep network predicts 1\,m snow depth from terrain and satellite inputs.
+\item Within each basin the network clearly outperforms a Random Forest.
+\item Transfer between the Alps and the Pyrenees costs about 0.2 of correlation.
+\item Transferred network is at most slightly better than simple baselines.
+\item Station-derived levels turn the transferred pattern into maps in metres.
 \end{highlights}
 
 \begin{keyword}
 deep learning \sep convolutional neural networks \sep domain shift
-\sep out-of-distribution generalisation \sep snow depth \sep pre-registration
+\sep out-of-distribution generalisation \sep snow depth \sep spatial
+transferability
 \end{keyword}

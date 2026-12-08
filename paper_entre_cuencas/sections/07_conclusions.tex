@@ -6,31 +6,45 @@ conclusions can be drawn.
 
 \textit{RQ1. Can a deep network predict HS maps at 1\,m from terrain and
 satellite inputs alone, within a surveyed basin?}
-Yes for the spatial pattern, with limits in metres. Trained and evaluated
-within each basin, the network reaches a mean per-tile correlation of
-\dev{0.600} in Izas and \dev{0.687} in Davos on new seasons, and
-\dev{0.638} and \dev{0.606} on unseen areas, above an RF on the same inputs
-(\dev{0.504} and \dev{0.577} on new seasons).
-With the observed level of each date, the maps reach a level-corrected
-$R^2$ of \dev{0.538} in Davos, but it is negative in the Izas 2024
-season. \pend{Update after confirmation if needed.}
+Yes. Trained and evaluated within each basin on held-out seasons, the
+network reaches a mean per-tile correlation of 0.819 in Izas and 0.694 in
+Davos, above an RF on the same inputs (0.744 and 0.605), and 0.638 and
+0.606 on areas not seen in training. With the observed level of each date,
+the maps reach a level-corrected $R^2$ of 0.594 in Izas and 0.552 in
+Davos; this value depends on the season and was negative in the Izas 2024
+validation season.
 
 \textit{RQ2. Does a network trained only in basin A reproduce the HS
 pattern in basin B better than an RF trained on the same data of A, and
 better than the best single input channel?}
-\pend{Answer from the confirmation. Development: yes for \DtoI{}, no for
-\ItoD{}.}
+Only marginally, and in one direction. From Davos to Izas the network
+reaches 0.575, above the RF (0.541) in all three seeds and above the best
+single channel (0.556) on average, by margins of the order of the spread
+between seeds. From Izas to Davos it is level with the RF (0.497 against
+0.503) and below the best single channel (0.524). The pattern learned in
+Davos, the larger and more varied basin, transfers better than that
+learned in Izas.
 
 \textit{RQ3. How much is lost relative to a network trained in basin B?}
-\pend{Gap to the within-basin networks under temporal and spatial splits.}
+About 0.2 of correlation: 0.244 in Izas and 0.197 in Davos. The
+transferred network places the main accumulation and scour areas but
+smooths them and misses single drifts.
 
 \textit{RQ4. Does a level-free target, or training on both basins, change
 the answer?}
-\pend{Relative and joint networks.}
+A level-free target improves the networks within each basin, most clearly
+in Davos, and does not improve the transfer. Training on both basins gives
+a single network that is as good as or better than network B in each
+basin, with a smaller spread between seeds.
 
 \textit{RQ5. What does the transferred network rely on, and can its
 pattern be combined with station-derived levels into a usable map?}
-\pend{Channel-group importance; Davos maps with the station level.}
+\pend{Channel-group importance.} In Davos, the transferred pattern rescaled
+to the level of the automatic stations gives maps with an MAE of 0.62\,m
+and an $R^2$ of 0.28, better than a flat map at the same level but below
+the RF of Izas. Part of the error comes from the stations overestimating
+the mean of the surveyed area: with the observed level, the MAE of the
+transferred network falls to 0.55\,m.
 
 Several avenues for further study are identified. First, the number of
 automatic stations, and their placement in elevation, aspect and shelter,

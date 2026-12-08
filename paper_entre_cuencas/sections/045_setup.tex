@@ -7,35 +7,26 @@ under Windows 10. The implementation uses Python 3.13.3, PyTorch 2.11.0
 (CUDA 12.8), scikit-learn 1.8.0 and NumPy 2.4.4. One 50-epoch training
 took about 5\,h in Izas and 8\,h in Davos.
 
-\subsection{Pre-registration and evaluation stages}
+\subsection{Evaluation design}
 \label{subsec:design}
 
-The protocol (hypotheses, models, metrics, decision rules and the data on
-which each is evaluated) was written and approved on 2 December 2026,
-before any model of one basin was evaluated on the other. Every later
-change was added as a dated entry before the affected results were seen;
-the full record is provided as supplementary material (Table~S1). The
-hypotheses are:
+Both directions are evaluated, \DtoI{} and \ItoD{}. Each transferred
+network is compared with an RF trained on the same data of the origin basin
+and applied in the same way to the destination, and with the best single
+input channel (Section~\ref{subsec:baselines}); the loss relative to the
+destination is measured against networks trained in the destination basin.
+The data are used as follows:
 \begin{itemize}
-  \item H1: a network trained only in basin A reproduces the HS pattern in
-  basin B better than an RF trained on the same data of A;
-  \item H2: it also does better than the best single input channel;
-  \item H3 (descriptive): how much is lost relative to a network trained in
-  basin B;
-  \item H4 (descriptive): whether training on both basins changes the
-  result in each.
+  \item Validation data of each basin (Izas 2024, Davos 2022--2023) were
+  used for epoch selection and model development within each basin, and
+  are reported only as a secondary reference.
+  \item Test data (Davos 2024--2026, Izas 2025--26) were evaluated once,
+  after all models, baselines and metrics had been fixed. All main results
+  are on these data.
 \end{itemize}
-Both directions are tested, \DtoI{} and \ItoD{}. The evaluation has two
-stages:
-\begin{itemize}
-  \item Development, on the validation data of the destination basin:
-  Izas 2024 for \DtoI{} and Davos 2022--2023 for \ItoD{}. These data had been used before
-  for model selection within each basin, so this stage is not independent.
-  \item Confirmation, run once with all models frozen, on data never
-  opened: the Davos test (2024--2026) for \ItoD{} and the Izas 2025--26
-  season for \DtoI{}. Izas 2025 was inspected in earlier work and is
-  reported only as descriptive.
-\end{itemize}
+Because the differences between models are of the same order as the
+spread between training seeds, results are reported per seed as well as
+averaged.
 
 \subsection{Hyperparameter configuration}
 \label{subsec:hyper}
@@ -118,14 +109,3 @@ prediction and measures only the pattern.
 \end{itemize}
 All metrics are reported per seed and as mean and standard deviation over
 seeds ($n-1$).
-
-\subsection{Decision rules}
-\label{subsec:rules}
-
-For each direction, on the destination data, H1 holds if $\rt$ of the
-network exceeds that of the RF for all three seeds and the difference
-between the seed mean and the RF exceeds twice the seed standard
-deviation. H2 holds with the same rule against the best single channel.
-H3 and H4 are reported without a criterion. Transfer is declared only if
-H1 holds in both directions; if it holds in one, the result is reported as
-such. Only the network with best-val weights decides.

@@ -1,29 +1,29 @@
 \section{Discussion}
 \label{sec:analysis}
 
-\subsection{Sensitivity of the decision}
+\subsection{Sensitivity analyses}
 \label{subsec:sens}
 
 \paragraph{Epoch} With the weights of the last epoch instead of best-val,
-the transferred networks lose a little (\DtoI{} \dev{0.448}~$\pm$~\dev{0.006},
-\ItoD{} \dev{0.488}~$\pm$~\dev{0.004}) while the same networks gain in their
-own basin (Davos \dev{0.687}$\rightarrow$\dev{0.740}, Izas
-\dev{0.600}$\rightarrow$\dev{0.625}). Longer training fits the origin basin
-better and transfers slightly worse. The decision does not change:
-\DtoI{} still exceeds the RF in all seeds by more than twice the standard
-deviation, and \ItoD{} still does not.
+on the validation data, the transferred networks lose a little (\DtoI{}
+$0.448\pm0.006$, \ItoD{} $0.488\pm0.004$) while the same networks gain in
+their own basin (Davos 0.687$\rightarrow$0.740, Izas
+0.600$\rightarrow$0.625). Longer training fits the origin basin better and
+transfers slightly worse. The ranking of network and RF in each direction
+does not change.
 
 \paragraph{Normalisation} Normalising the destination inputs with the
-constants of the origin basin lowers both models: \DtoI{} network
-\dev{0.440} and RF \dev{0.380}; \ItoD{} network \dev{0.435} and RF
-\dev{0.482}. The ranking of network and RF in each direction is the same
-as with the destination's own constants.
+constants of the origin basin lowers both models on the test data:
+\DtoI{} network $0.461\pm0.036$ and RF 0.452; \ItoD{} network
+$0.444\pm0.007$ and RF 0.478. The ranking of network and RF in each
+direction is the same as with the destination's own constants.
 
-\paragraph{Tiling and training size} \pend{Izas network trained on the
-1\,074 non-overlapping tiles (H1, H2 recomputed); Davos network trained on
-1\,074 tiles.} If, with 1\,074 tiles, \DtoI{} still exceeds the Davos RF
-and \ItoD{} still falls below the Izas RF, the asymmetry is not explained
-by the overlap or by the amount of training data.
+\paragraph{Tiling and training size} Trained on the 1\,074
+non-overlapping grid tiles, the Izas network reaches $0.497\pm0.003$ in
+Davos and $0.602\pm0.007$ in Izas (validation data), against 0.493 and
+0.600 with the overlapping tiles; the overlap of the Izas training tiles
+does not explain the result of the \ItoD{} direction. \pend{Davos network
+trained on 1\,074 tiles (training size).}
 
 \subsection{What the transferred networks use}
 \label{subsec:importance}
@@ -31,41 +31,41 @@ by the overlap or by the amount of training data.
 \pend{Permutation importance of the five channel groups (terrain 1\,m,
 $S_x$, terrain 5\,m, satellite snow, satellite clear-sky) for the six B
 networks, in origin and destination.} As a check of the procedure, the best
-single channel (1\,m TPI) applied to Izas falls from \dev{0.391} to
-\dev{0.002} when the 1\,m terrain group is permuted and is unchanged when
+single channel (1\,m TPI) applied to Izas (validation data) falls from 0.391 to
+0.002 when the 1\,m terrain group is permuted and is unchanged when
 $S_x$ is permuted.
 
 \subsection{Why the transfer is asymmetric}
 \label{subsec:asym}
 
-\pend{Discussion after the tiling, size and importance analyses: diversity
-of the training terrain (Davos covers a larger and more varied area with
-fewer dates; Izas is a small catchment with many dates), the role of
-terrain in what transfers, and the different difficulty of the spatial and
-temporal splits in the two basins.}
+\pend{Discussion after the training-size and importance analyses:
+diversity of the training terrain (Davos covers a larger and more varied
+area with fewer dates; Izas is a small catchment with many dates), the role
+of terrain in what transfers, and the different difficulty of the spatial
+and temporal splits in the two basins.}
 
 \subsection{Pattern against amplitude}
 
-The network ranks better than the RF by \SPAEF{} and correlation and worse
-by level-corrected $R^2$ in both directions. Correlation and \SPAEF{} reward
+The network ranks better than the RF by \SPAEF{} and worse by
+level-corrected $R^2$ in both directions. Correlation and \SPAEF{} reward
 the arrangement of high and low values; level-corrected $R^2$ also
 penalises the amplitude of the deviations from the mean. Decomposing
 \SPAEF{} tile by tile shows where the two rankings part. Both models
 produce smoother maps than the observations, with a ratio $\alpha$ of the
 predicted to the observed coefficient of variation below one in most tiles,
-but the RF smooths much more: median $\alpha$ is \dev{0.448} for the RF and
-\dev{0.698} for the network in \DtoI{}, and \dev{0.593} against
-\dev{0.820} in \ItoD{}. The histogram term is also higher for the network
-(medians \dev{0.823} against \dev{0.807}, and \dev{0.877} against
-\dev{0.822}). \SPAEF{} rewards a variability close to the observed one, so
-the network gains on both terms. The squared error does the opposite: when
-a prediction correlates with the observations only at $r\approx0.5$, the
-amplitude that minimises the squared error is about $r$ times the observed
-one, and a smoother map loses less where the pattern is wrong. The RF,
-with $\alpha$ near that value, therefore obtains a higher level-corrected
-$R^2$, and the network, closer to the observed variability, a higher
-\SPAEF{}. The two metrics answer different questions: whether the map
-looks like the observed one, and how far each pixel is from it.
+but the RF smooths much more: median $\alpha$ is 0.567 for the RF and
+0.771 for the network in \DtoI{}, and 0.608 against 0.894 in \ItoD{}
+(test data). The histogram term is also higher for the network (medians
+0.866 against 0.841, and 0.873 against 0.832). \SPAEF{} rewards a
+variability close to the observed one, so the network gains on both terms.
+The squared error does the opposite: when a prediction correlates with the
+observations only at $r\approx0.5$, the amplitude that minimises the
+squared error is about $r$ times the observed one, and a smoother map loses
+less where the pattern is wrong. The RF, with $\alpha$ near that value,
+therefore obtains a higher level-corrected $R^2$, and the network, closer
+to the observed variability, a higher \SPAEF{}. The two metrics answer
+different questions: whether the map looks like the observed one, and how
+far each pixel is from it.
 
 \subsection{Limitations}
 \begin{enumerate}
@@ -76,8 +76,10 @@ looks like the observed one, and how far each pixel is from it.
   \item The level is not evaluated in Izas, where no reliable independent
   level is available for all years; the conclusions on the level rest on
   Davos only.
-  \item The development data had been used for model selection within each
-  basin; only the confirmation is independent.
+  \item Three seeds per configuration: in the \DtoI{} direction the
+  advantage of the network over the RF (0.034) is of the same order as the
+  spread between seeds (0.025), and a single seed can fall below the best
+  single channel.
   \item Hyperparameters come from a search in Izas and are used unchanged in
   Davos.
   \item The training tiling differs between basins (Section~\ref{subsec:splits}).
