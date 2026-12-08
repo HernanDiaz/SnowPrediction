@@ -253,22 +253,21 @@ def main():
         dv = pd.read_csv(pdv, dtype={'date': str}); iz = pd.read_csv(piz, dtype={'date': str})
         i25 = pd.read_csv(piz25, dtype={'date': str}); i25 = i25[i25.exp_temporal_split == 'test']
         vu = pd.read_csv(pvu, dtype={'fecha': str}).set_index('fecha')
-        n_tes = pd.concat([dv.groupby('date').size(), iz.groupby('date').size(), i25.groupby('date').size()])
-        chk_bool('tab:data: 45 vuelos (10 Davos + 35 Izas) y mismas fechas que el dataset',
-                 len(vu) == 45 and set(vu.index) == set(n_tes.index))
+        n_tes = pd.concat([dv.groupby('date').size(), iz.groupby('date').size()])
+        chk_bool('tab:data: 40 vuelos del split temporal (10 Davos + 30 Izas), mismas fechas que el dataset',
+                 len(n_tes) == 40 and set(n_tes.index) <= set(vu.index))
         for f, n in n_tes.items():
             r = vu.loc[f]
-            fila = (f'{f[:4]}-{f[4:6]}-{f[6:]} & {r.area_km2:.2f} & {r.hs_media:.2f} & '
-                    f'{100 * r.frac_nieve:.0f} & {miles(int(n))} \\\\')
+            fila = f'{f[:4]}-{f[4:6]}-{f[6:]} & {r.area_km2:.2f} & {r.hs_media:.2f} & {miles(int(n))} \\\\'
             chk_bool(f'tab:data fila {f}', fila in t3)
+        chk_bool('tab:data: 2025 (solo split espacial) fuera de la tabla',
+                 not any(f'{f[:4]}-{f[4:6]}-{f[6:]} &' in t3 for f in i25.date.unique()))
         nombre = {'train': 'training', 'val': 'validation', 'test': 'test'}
         for df_, nom in ((dv, 'Davos'), (iz, 'Izas')):
             for s in ('train', 'val', 'test'):
                 chk_bool(f'tab:data total {nom} {s}',
                          f'\\textit{{{nom}, {nombre[s]}}}}} & '
                          f'\\textit{{{miles(int((df_.exp_temporal_split == s).sum()))}}} \\\\' in t3)
-        chk_bool('tab:data total Izas espacial',
-                 f'\\textit{{Izas, only spatial split}}}} & \\textit{{{miles(len(i25))}}} \\\\' in t3)
         # resumen: campanas de Izas = las del CSV de 2026 (train+val+test) + 2025
         n_iz = iz.date.nunique() + i25.date.nunique()
         chk_lit('resumen: campanas de Izas', f'{n_iz} LiDAR surveys', A)

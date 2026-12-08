@@ -1,84 +1,73 @@
 % generado por figscripts/tab_surveys.py desde analysis/tabla_vuelos.csv; no editar a mano
 \begin{table}[t]
   \centering
-  \caption{Snow depth surveys and data splits. Area, surface with data at 1\,m;
-  HS, mean snow depth over that surface, negative values set to zero; snow, percentage
-  of it with HS above 0.01\,m; tiles, $256\times256$ tiles at 1\,m used from
-  each survey, with the total of each split in italics (Davos validation and test, one
-  in three tile positions; Izas training, 1\,074 of them on a non-overlapping grid).}
+  \caption{Snow depth surveys of the temporal split: area with data at 1\,m, mean HS
+  over that area and $256\times256$ tiles used from each survey; in italics, total
+  tiles of each split (Davos validation and test, one in three tile positions).}
   \label{tab:data}
   \footnotesize
   \setlength{\tabcolsep}{3.5pt}
-  \begin{tabular}[t]{lrrrr}
+  \begin{tabular}[t]{lrrr}
   \toprule
-  Date & Area & HS & Snow & Tiles \\
-  & (km$^2$) & (m) & (\%) & \\
+  Date & Area (km$^2$) & HS (m) & Tiles \\
   \midrule
-  \multicolumn{4}{l}{\textit{Davos, training}} & \textit{12\,396} \\
-  2017-03-16 & 250.68 & 1.22 & 100 & 4\,306 \\
-  2018-04-11 & 34.73 & 1.50 & 98 & 606 \\
-  2019-03-16 & 155.86 & 2.38 & 100 & 2\,592 \\
-  2020-04-06 & 151.05 & 1.43 & 94 & 2\,512 \\
-  2021-04-16 & 141.82 & 1.71 & 98 & 2\,380 \\
+  \multicolumn{3}{l}{\textit{Davos, training}} & \textit{12\,396} \\
+  2017-03-16 & 250.68 & 1.22 & 4\,306 \\
+  2018-04-11 & 34.73 & 1.50 & 606 \\
+  2019-03-16 & 155.86 & 2.38 & 2\,592 \\
+  2020-04-06 & 151.05 & 1.43 & 2\,512 \\
+  2021-04-16 & 141.82 & 1.71 & 2\,380 \\
   \midrule
-  \multicolumn{4}{l}{\textit{Davos, validation}} & \textit{1\,830} \\
-  2022-03-23 & 163.64 & 1.11 & 92 & 896 \\
-  2023-03-22 & 167.38 & 0.81 & 89 & 934 \\
+  \multicolumn{3}{l}{\textit{Davos, validation}} & \textit{1\,830} \\
+  2022-03-23 & 163.64 & 1.11 & 896 \\
+  2023-03-22 & 167.38 & 0.81 & 934 \\
   \midrule
-  \multicolumn{4}{l}{\textit{Davos, test}} & \textit{2\,815} \\
-  2024-04-11 & 168.46 & 1.92 & 97 & 932 \\
-  2025-04-10 & 170.57 & 0.74 & 81 & 941 \\
-  2026-04-05 & 167.96 & 1.17 & 96 & 942 \\
+  \multicolumn{3}{l}{\textit{Davos, test}} & \textit{2\,815} \\
+  2024-04-11 & 168.46 & 1.92 & 932 \\
+  2025-04-10 & 170.57 & 0.74 & 941 \\
+  2026-04-05 & 167.96 & 1.17 & 942 \\
   \midrule
-  \multicolumn{4}{l}{\textit{Izas, training}} & \textit{4\,241} \\
-  2021-02-02 & 1.91 & 1.07 & 93 & 118 \\
-  2021-03-04 & 3.00 & 1.26 & 99 & 194 \\
-  2021-03-23 & 2.99 & 1.03 & 96 & 194 \\
-  2021-04-14 & 3.01 & 0.59 & 84 & 195 \\
-  2021-05-04 & 4.21 & 0.38 & 62 & 257 \\
-  2021-12-16 & 6.64 & 1.12 & 100 & 374 \\
-  2022-01-12 & 5.35 & 0.93 & 96 & 319 \\
-  2022-01-28 & 4.51 & 1.03 & 99 & 280 \\
-  2022-02-18 & 7.06 & 0.90 & 98 & 379 \\
-  2022-04-17 & 4.68 & 0.65 & 79 & 270 \\
-  2022-05-16 & 3.73 & 0.25 & 56 & 219 \\
-  2022-12-01 & 5.67 & 0.24 & 91 & 335 \\
-  2023-02-13 & 6.54 & 0.87 & 98 & 367 \\
-  2023-03-16 & 6.17 & 0.50 & 82 & 363 \\
-  2023-03-28 & 6.66 & 0.36 & 89 & 377 \\
+  \multicolumn{3}{l}{\textit{Izas, training}} & \textit{4\,241} \\
+  2021-02-02 & 1.91 & 1.07 & 118 \\
+  2021-03-04 & 3.00 & 1.26 & 194 \\
+  2021-03-23 & 2.99 & 1.03 & 194 \\
+  2021-04-14 & 3.01 & 0.59 & 195 \\
+  2021-05-04 & 4.21 & 0.38 & 257 \\
+  2021-12-16 & 6.64 & 1.12 & 374 \\
+  2022-01-12 & 5.35 & 0.93 & 319 \\
+  2022-01-28 & 4.51 & 1.03 & 280 \\
+  2022-02-18 & 7.06 & 0.90 & 379 \\
+  2022-04-17 & 4.68 & 0.65 & 270 \\
+  2022-05-16 & 3.73 & 0.25 & 219 \\
+  2022-12-01 & 5.67 & 0.24 & 335 \\
+  2023-02-13 & 6.54 & 0.87 & 367 \\
+  2023-03-16 & 6.17 & 0.50 & 363 \\
+  2023-03-28 & 6.66 & 0.36 & 377 \\
   \bottomrule
   \end{tabular}
   \hfill
-  \begin{tabular}[t]{lrrrr}
+  \begin{tabular}[t]{lrrr}
   \toprule
-  Date & Area & HS & Snow & Tiles \\
-  & (km$^2$) & (m) & (\%) & \\
+  Date & Area (km$^2$) & HS (m) & Tiles \\
   \midrule
-  \multicolumn{4}{l}{\textit{Izas, validation}} & \textit{465} \\
-  2024-01-25 & 6.34 & 0.17 & 75 & 95 \\
-  2024-02-13 & 6.54 & 0.60 & 99 & 95 \\
-  2024-03-07 & 3.39 & 1.34 & 99 & 56 \\
-  2024-03-14 & 5.51 & 1.57 & 98 & 82 \\
-  2024-04-05 & 1.79 & 1.49 & 99 & 29 \\
-  2024-05-08 & 4.04 & 0.68 & 84 & 75 \\
-  2024-06-05 & 2.10 & 0.17 & 38 & 33 \\
+  \multicolumn{3}{l}{\textit{Izas, validation}} & \textit{465} \\
+  2024-01-25 & 6.34 & 0.17 & 95 \\
+  2024-02-13 & 6.54 & 0.60 & 95 \\
+  2024-03-07 & 3.39 & 1.34 & 56 \\
+  2024-03-14 & 5.51 & 1.57 & 82 \\
+  2024-04-05 & 1.79 & 1.49 & 29 \\
+  2024-05-08 & 4.04 & 0.68 & 75 \\
+  2024-06-05 & 2.10 & 0.17 & 33 \\
   \midrule
-  \multicolumn{4}{l}{\textit{Izas, test}} & \textit{423} \\
-  2025-12-09 & 1.51 & 0.53 & 100 & 25 \\
-  2026-02-23 & 6.47 & 2.16 & 100 & 94 \\
-  2026-03-04 & 2.15 & 2.23 & 100 & 34 \\
-  2026-03-12 & 4.77 & 2.52 & 100 & 72 \\
-  2026-03-24 & 4.78 & 1.92 & 100 & 72 \\
-  2026-04-09 & 4.78 & 1.55 & 100 & 72 \\
-  2026-05-07 & 1.59 & 0.58 & 59 & 29 \\
-  2026-05-13 & 1.44 & 0.54 & 83 & 25 \\
-  \midrule
-  \multicolumn{4}{l}{\textit{Izas, only spatial split}} & \textit{220} \\
-  2025-03-17 & 3.56 & 1.27 & 100 & 57 \\
-  2025-03-27 & 5.95 & 1.19 & 97 & 87 \\
-  2025-04-01 & 1.48 & 1.40 & 97 & 23 \\
-  2025-04-24 & 1.43 & 0.94 & 93 & 23 \\
-  2025-05-21 & 1.98 & 0.35 & 72 & 30 \\
+  \multicolumn{3}{l}{\textit{Izas, test}} & \textit{423} \\
+  2025-12-09 & 1.51 & 0.53 & 25 \\
+  2026-02-23 & 6.47 & 2.16 & 94 \\
+  2026-03-04 & 2.15 & 2.23 & 34 \\
+  2026-03-12 & 4.77 & 2.52 & 72 \\
+  2026-03-24 & 4.78 & 1.92 & 72 \\
+  2026-04-09 & 4.78 & 1.55 & 72 \\
+  2026-05-07 & 1.59 & 0.58 & 29 \\
+  2026-05-13 & 1.44 & 0.54 & 25 \\
   \bottomrule
   \end{tabular}
 \end{table}
