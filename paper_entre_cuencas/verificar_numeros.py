@@ -239,23 +239,36 @@ def main():
             chk_lit(f'rdist {origen}->{destino}', None, R)
 
     # --- Tabla tab:data (03_data.tex) -------------------------------------
-    t3 = texto('03_data.tex')
+    # la tabla esta en tab_surveys.tex (una fila por vuelo). Teselas: desde los
+    # CSV del dataset (independiente del generador). Area, HS media y nieve:
+    # desde analysis/tabla_vuelos.csv, calculado de los rasters completos por
+    # scripts/tabla_vuelos.py (recalcularlo aqui tarda; se comprueba fila a fila)
+    t3 = texto('tab_surveys.tex')
     pdv = os.path.join('dataset_davos_1m_v1', 'dataset_davos_1m_v1_sub.csv')
     piz = os.path.join('dataset_v4_ms_sx200', 'dataset_v4_ms_sx200_2026.csv')
     piz25 = os.path.join('dataset_v4_ms_sx200', 'dataset_v4_ms_sx200.csv')
-    if t3 is not None and all(os.path.exists(p) for p in (pdv, piz, piz25)):
+    pvu = os.path.join('analysis', 'tabla_vuelos.csv')
+    if t3 is not None and all(os.path.exists(p) for p in (pdv, piz, piz25, pvu)):
         miles = lambda n: f'{n:,}'.replace(',', '\\,')
         dv = pd.read_csv(pdv, dtype={'date': str}); iz = pd.read_csv(piz, dtype={'date': str})
         i25 = pd.read_csv(piz25, dtype={'date': str}); i25 = i25[i25.exp_temporal_split == 'test']
-        lits = [f'& {miles((dv.exp_temporal_split == "train").sum())} & {miles((iz.exp_temporal_split == "train").sum())} (',
-                f'& {miles((dv.exp_temporal_split == "val").sum())} & {miles((iz.exp_temporal_split == "val").sum())} \\\\',
-                f'& {miles((dv.exp_temporal_split == "test").sum())} & {miles((iz.exp_temporal_split == "test").sum())} \\\\',
-                f'({dv[dv.exp_temporal_split == "train"].date.nunique()} dates) & 2021--2023 ({iz[iz.exp_temporal_split == "train"].date.nunique()} dates)',
-                f'({dv[dv.exp_temporal_split == "val"].date.nunique()} dates) & 2024 ({iz[iz.exp_temporal_split == "val"].date.nunique()} dates)',
-                f'({dv[dv.exp_temporal_split == "test"].date.nunique()} dates) & 2025--26 ({iz[iz.exp_temporal_split == "test"].date.nunique()} dates)',
-                f'2025 ({i25.date.nunique()} dates, {len(i25)} tiles)']
-        for l in lits:
-            chk_bool(f'tab:data {l}', ' '.join(l.split()) in t3)
+        vu = pd.read_csv(pvu, dtype={'fecha': str}).set_index('fecha')
+        n_tes = pd.concat([dv.groupby('date').size(), iz.groupby('date').size(), i25.groupby('date').size()])
+        chk_bool('tab:data: 45 vuelos (10 Davos + 35 Izas) y mismas fechas que el dataset',
+                 len(vu) == 45 and set(vu.index) == set(n_tes.index))
+        for f, n in n_tes.items():
+            r = vu.loc[f]
+            fila = (f'{f[:4]}-{f[4:6]}-{f[6:]} & {r.area_km2:.2f} & {r.hs_media:.2f} & '
+                    f'{100 * r.frac_nieve:.0f} & {miles(int(n))} \\\\')
+            chk_bool(f'tab:data fila {f}', fila in t3)
+        nombre = {'train': 'training', 'val': 'validation', 'test': 'test'}
+        for df_, nom in ((dv, 'Davos'), (iz, 'Izas')):
+            for s in ('train', 'val', 'test'):
+                chk_bool(f'tab:data total {nom} {s}',
+                         f'\\textit{{{nom}, {nombre[s]}}}}} & '
+                         f'\\textit{{{miles(int((df_.exp_temporal_split == s).sum()))}}} \\\\' in t3)
+        chk_bool('tab:data total Izas espacial',
+                 f'\\textit{{Izas, spatial split only}}}} & \\textit{{{miles(len(i25))}}} \\\\' in t3)
         # resumen: campanas de Izas = las del CSV de 2026 (train+val+test) + 2025
         n_iz = iz.date.nunique() + i25.date.nunique()
         chk_lit('resumen: campanas de Izas', f'{n_iz} LiDAR surveys', A)

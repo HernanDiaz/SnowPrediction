@@ -46,26 +46,7 @@ snow-free surface model; reference)}. We use 27 surveys from February 2021
 to May 2025 at several dates per season (Table~\ref{tab:data}); the
 2025--26 season is used only as test data (Section~\ref{subsec:design}).
 
-\begin{table}[t]
-  \centering
-  \caption{Data splits. Tiles are $256\times256$ pixels at 1\,m. Davos
-  validation and test use one in three tile positions (fixed lattice).}
-  \label{tab:data}
-  \small
-  \begin{tabular}{llll}
-    \toprule
-    & & Davos & Izas \\
-    \midrule
-    \multirow{2}{*}{Training} & seasons & 2017--2021 (5 dates) & 2021--2023 (15 dates) \\
-                              & tiles   & 12\,396 & 4\,241 (1\,074 on the grid) \\
-    \multirow{2}{*}{Validation} & seasons & 2022--2023 (2 dates) & 2024 (7 dates) \\
-                              & tiles   & 1\,830 & 465 \\
-    \multirow{2}{*}{Test} & seasons & 2024--2026 (3 dates) & 2025--26 (8 dates) \\
-                              & tiles   & 2\,815 & 423 \\
-    Spatial split only & & -- & 2025 (5 dates, 220 tiles) \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+\input{sections/tab_surveys}
 
 \subsection{Input channels}
 \label{subsec:channels}
