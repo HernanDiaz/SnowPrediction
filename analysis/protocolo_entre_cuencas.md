@@ -796,3 +796,14 @@ Se informan solo en validación. El H3 espacial (`ec_*_esp_B`) tampoco tiene
 test de confirmación (su test es otra zona de la misma cuenca) y se queda en
 validación. `scripts/run_entre_cuencas_confirmacion.sh` ya evalúa solo los
 modelos de la tabla del apartado 8.
+
+## Registro — 8-12-2026: Izas 2025-26 se abre solo para este experimento
+
+Decisión de Hernán Díaz, antes de congelar y sin haber abierto ningún test:
+se retira la apertura conjunta de la enmienda 4 del protocolo de 2026 (8.18).
+La confirmación (`scripts/run_entre_cuencas_confirmacion.sh`) evalúa en
+Izas 2025-26 solo los modelos de este experimento; los del protocolo de 2026
+(climatología, combinación, red de dos cabezas) no forman parte de este
+artículo y no se evalúan. Registro correspondiente en
+`analysis/protocolo_test_2026.md` (8-12-2026). Nada más cambia: modelos,
+métricas, criterios y procedimiento de congelación son los ya registrados.

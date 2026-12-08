@@ -618,3 +618,16 @@ fechas. No se pide un fichero corregido, para que la huella MD5 registrada en
 el apartado 9 siga siendo válida. Al leer el mapa del 13-05-2026, el −9998 se
 trata como "sin dato", igual que el −9999. Quedan pendientes la referencia sin
 nieve, el procesado y el dron (pregunta reformulada el 16-11-2026).
+
+### Registro — 8-12-2026: se retira la apertura conjunta de 8.18 (antes de abrir los datos de 2026)
+
+Decisión de Hernán Díaz (8-12-2026), tomada antes de evaluar ningún modelo
+sobre Izas 2025-26. Los modelos de este protocolo (apartado 4 y dc2) no se
+usan en el artículo entre cuencas, y sus pesos se entrenaron en Vast.ai y no
+están en el equipo local. Por eso Izas 2025-26 se abre **solo** para el
+experimento entre cuencas (`analysis/protocolo_entre_cuencas.md`, apartado
+8), sin evaluar a la vez los modelos de este protocolo. Consecuencia: este
+protocolo pierde su test independiente. Si alguna vez se evalúan sus modelos
+en 2025-26, se declarará que esos datos ya se habían abierto para otro
+experimento. 8.19-8.21 (modelos entre cuencas, métricas y preparación de las
+teselas) siguen vigentes.
