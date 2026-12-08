@@ -15,11 +15,11 @@ Applied to the other basin without any snow information from it, the
 network loses about 0.2 of correlation. From Davos to Izas it reaches
 0.575, above the RF of Davos (0.541) in all three seeds and close to the
 best single channel (0.556); from Izas to Davos it reaches 0.497, level
-with the RF of Izas (0.503) and below the best channel (0.524). A network
-trained on both basins improves on the single-basin network in each of
-them. Combined with the snowpack level from automatic weather
-stations in Davos, the transferred pattern gives maps with an error of
-about 0.6\,m.
+with the RF of Izas (0.503) and below the best channel (0.524). Training on
+both basins improves on single-basin training in each. With the snowpack
+level from automatic weather stations in Davos, the transferred pattern
+gives maps with a mean error of 0.62\,m, against 0.70\,m for a uniform
+map.
 \end{abstract}
 
 \begin{highlights}
@@ -27,7 +27,7 @@ about 0.6\,m.
 \item Within each basin the network clearly outperforms a Random Forest.
 \item Transfer between the Alps and the Pyrenees costs about 0.2 of correlation.
 \item Transferred network is at most slightly better than simple baselines.
-\item Station-derived levels turn the transferred pattern into maps in metres.
+\item With station levels, transferred maps beat uniform maps only slightly.
 \end{highlights}
 
 \begin{keyword}

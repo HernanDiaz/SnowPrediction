@@ -19,11 +19,11 @@ coincide with those of the transferred channel in Table~\ref{tab:main}.
 On areas never seen in training (spatial split, validation data), network
 B reaches $0.638\pm0.021$ in Izas and $0.606\pm0.007$ in Davos.
 
-In metres, once each date is rescaled to its observed mean, network B
-reaches a level-corrected $R^2$ of 0.594 and an MAE of 0.467\,m in Izas,
+In metres, given the observed level of each date (Eq.~\eqref{eq:r2_level}),
+network B reaches an $R^2$ of 0.594 and an MAE of 0.467\,m in Izas,
 and 0.552 and 0.420\,m in Davos, again above the RF in both basins. In
 Davos the relative network gives the best maps in metres ($R^2=0.654$,
-MAE 0.355\,m). The level-corrected $R^2$ depends on the season: on the
+MAE 0.355\,m). This $R^2$ depends on the season: on the
 Izas 2024 validation season it is negative for all models (network B
 $-0.407$, RF $-0.261$), while $\rt$ stays at 0.600, so the error there lies
 in the amount assigned to each tile or in the amplitude of the variations,
@@ -32,7 +32,7 @@ not in the pattern within tiles.
 \begin{table}[t]
   \centering
   \caption{Performance within each basin on the test data: $\rt$,
-  level-corrected $R^2$ and MAE (m). Networks: mean over three seeds ($\rt$
+  and $R^2$ and MAE (m) with the observed level. Networks: mean over three seeds ($\rt$
   with standard deviation). --, not defined for a single channel.}
   \label{tab:within}
   \footnotesize
@@ -143,7 +143,7 @@ is thinnest. This is why the metres are evaluated after a level correction
 The secondary metrics do not all rank the models in the same way
 (Table~\ref{tab:secondary}). In both directions the transferred network has
 a higher \SPAEF{} than the RF (\DtoI{} 0.379 against 0.315; \ItoD{} 0.363
-against 0.313), and a lower level-corrected $R^2$ (0.215 against 0.240;
+against 0.313), and a lower $R^2$ with the observed level (0.215 against 0.240;
 0.223 against 0.318) with a higher MAE. After aggregation to 5 and 10\,m,
 the \DtoI{} network stays above the RF, and in the \ItoD{} direction the
 network moves ahead of the RF (0.511 against 0.496 at 5\,m, 0.500 against
@@ -165,8 +165,8 @@ all surveys, the \DtoI{} network reaches 0.655 against 0.605 for the RF.
     \SPAEF{} & 0.379 & 0.315 & 0.363 & 0.313 \\
     $\rt$ at 5\,m & 0.581 & 0.548 & 0.511 & 0.496 \\
     $\rt$ at 10\,m & 0.570 & 0.541 & 0.500 & 0.478 \\
-    $R^2$, level corrected & 0.215 & 0.240 & 0.223 & 0.318 \\
-    MAE, level corrected (m) & 0.708 & 0.688 & 0.555 & 0.525 \\
+    $R^2$, observed level & 0.215 & 0.240 & 0.223 & 0.318 \\
+    MAE, observed level (m) & 0.708 & 0.688 & 0.555 & 0.525 \\
     $\rt$, Izas common area & 0.655 & 0.605 & -- & -- \\
     \bottomrule
   \end{tabular}
@@ -178,7 +178,7 @@ all surveys, the \DtoI{} network reaches 0.655 against 0.605 for the RF.
 Networks trained in the destination basin are much better than the
 transferred ones (Table~\ref{tab:main}). The gap in $\rt$ is 0.244 in Izas
 (0.819 against 0.575) and 0.197 in Davos (0.694 against 0.497). In metres,
-the level-corrected $R^2$ falls from 0.594 to 0.215 in Izas and from 0.552
+with the observed level, $R^2$ falls from 0.594 to 0.215 in Izas and from 0.552
 to 0.223 in Davos (Tables~\ref{tab:within} and~\ref{tab:secondary}).
 
 Figure~\ref{fig:maps} shows two destination tiles per direction, chosen by
@@ -214,7 +214,7 @@ Table~\ref{tab:h4} compares the relative networks, trained on HS divided by
 the observed mean of each date, and the joint network with network B.
 Within each basin the relative network improves on network B, more
 clearly in Davos ($0.747\pm0.001$ against $0.694\pm0.034$, with a much
-smaller spread between seeds, and a level-corrected $R^2$ of 0.654 against
+smaller spread between seeds, and an $R^2$ with the observed level of 0.654 against
 0.552) than in Izas ($0.828\pm0.021$ against $0.819\pm0.013$). Transferred,
 it does not help: the relative network of Davos reaches $0.547\pm0.004$ in
 Izas, below network B (0.575) and above the RF (0.541), and that of Izas
@@ -257,30 +257,50 @@ $0.702\pm0.014$ in Davos, against 0.600 and 0.687 for network B).
 \subsection{Transferred pattern with station level}
 \label{subsec:res_stations}
 
-In Davos, a transferred pattern combined with the level from the IMIS
-stations gives a snow depth map with an error of about 0.6\,m
-(Fig.~\ref{fig:stations}). With the station level, the transferred network
-B reaches $R^2=0.283$ and an MAE of 0.623\,m, and the RF of Izas 0.412 and
-0.570\,m; the flat map at the same level reaches 0.174 and 0.704\,m. The
-pattern therefore adds to the level alone, and in this direction the RF
-adds more than the network, as for the correlation (Table~\ref{tab:main}).
-The stations overestimate the observed mean of the surveyed area on all
-three test dates (2.29 against 1.96\,m in 2024, 0.93 against 0.75\,m in
-2025 and 1.42 against 1.19\,m in 2026), and all models inherit a positive
-bias, between 0.17 (flat map) and 0.25\,m. The station factor multiplied
-by the historical level of Davos, which needs earlier surveys of the
-basin, matches the observed mean closely (1.95, 0.76 and 1.20\,m) and gives
-the same results as the observed level: 0.425 and 0.551\,m for the
-transferred network. Networks trained in Davos, with the same station
-level, reach 0.545 (network B), 0.648 (relative network) and 0.639 (joint
-network). With three test dates these figures are descriptive.
+Table~\ref{tab:stations} gives the maps in metres obtained in Davos when
+the level of each date comes from the survey (the best possible level) and
+from the IMIS stations, which are available without a survey.
 
-\begin{figure}[t]
+The stations overestimate the mean HS of the surveyed area on all three
+test dates: 2.29 against 1.96\,m in 2024, 0.93 against 0.75\,m in 2025 and
+1.42 against 1.19\,m in 2026. With the station level all models therefore
+overestimate HS, with a bias between 0.17 (flat map) and 0.25\,m, and their
+errors grow.
+
+With the station level, the network transferred from Izas gives maps with
+an MAE of 0.623\,m, against 0.704\,m for a flat map at the same level. The
+transferred pattern thus reduces the error of the level alone, but explains
+little of the variation within each date ($R^2=0.062$). The RF of Izas
+does better (0.570\,m, $R^2=0.240$), as with the observed level. The
+network trained in Davos, with the same station level, reaches 0.495\,m and
+$R^2=0.408$.
+
+The station level calibrated with earlier surveys of Davos
+(Section~\ref{subsec:stations_method}) gives 1.95, 0.76 and 1.20\,m, close
+to the observed level, and practically the same errors as the observed
+level (0.551\,m for the transferred network). It removes the bias of the
+stations but needs surveys of the basin, so it is not available for an
+unsurveyed one. With three test dates these figures are descriptive.
+
+\begin{table}[t]
   \centering
-  \includegraphics[width=\linewidth]{fig08_station_level.pdf}
-  \caption{Snow depth in metres in Davos from a pattern rescaled to a level
-  (\ItoD{}, three test dates): (a) $R^2$ and (b) MAE for three sources of
-  the level. Flat map, the level in every pixel; error bars, standard
-  deviation over three seeds.}
-  \label{fig:stations}
-\end{figure}
+  \caption{Snow depth in metres in Davos with the level of each date taken
+  from the survey (observed) or from the IMIS stations, \ItoD{}, test data
+  (three dates). Bias, mean of prediction minus observation. Networks: mean
+  over three seeds.}
+  \label{tab:stations}
+  \small
+  \begin{tabular}{lccccc}
+    \toprule
+    & \multicolumn{2}{c}{Observed level} & \multicolumn{3}{c}{Station level} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-6}
+    Model & $R^2$ & MAE (m) & $R^2$ & MAE (m) & Bias (m) \\
+    \midrule
+    Flat map (level only) & $-0.030$ & 0.670 & $-0.037$ & 0.704 & 0.165 \\
+    RF of Izas & 0.309 & 0.525 & 0.240 & 0.570 & 0.205 \\
+    Network B of Izas & 0.232 & 0.550 & 0.062 & 0.623 & 0.223 \\
+    \midrule
+    Network B of Davos & 0.552 & 0.418 & 0.408 & 0.495 & 0.243 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

@@ -303,26 +303,48 @@ def main():
     pf = os.path.join(RES, 'nivel_estaciones_test_fecha.csv')
     if os.path.exists(pe) and os.path.exists(pf):
         G0 = pd.read_csv(pe); G0['g'] = G0.modelo.str.replace(r'_s\d+$', '', regex=True)
-        G = G0.groupby(['g', 'nivel'])[['r2_conjunto', 'mae', 'sesgo']].mean()
-        for g, lv, col in (('ec_izas_B', 'estaciones', 'r2_conjunto'), ('ec_izas_B', 'estaciones', 'mae'),
-                           ('rf_izas', 'estaciones', 'r2_conjunto'), ('rf_izas', 'estaciones', 'mae'),
-                           ('plano', 'estaciones', 'r2_conjunto'), ('plano', 'estaciones', 'mae'),
-                           ('ec_davos_B', 'estaciones', 'r2_conjunto'),
-                           ('ec_davos_rel', 'estaciones', 'r2_conjunto'),
-                           ('ec_conj', 'estaciones', 'r2_conjunto')):
-            chk_lit(f'estaciones {g} {lv} {col}', f'{G.loc[(g, lv), col]:.3f}', R)
-        for col in ('r2_conjunto', 'mae'):
-            chk_lit(f'estaciones red B {col} (conclusiones)',
-                    f"{G.loc[('ec_izas_B', 'estaciones'), col]:.2f}", C)
-        chk_lit('red B MAE nivel observado (conclusiones)', f"{G.loc[('ec_izas_B', 'observado'), 'mae']:.2f}", C)
+        # mismo R2 que el resto del articulo: media de los R2 por fecha
+        G = G0.groupby(['g', 'nivel'])[['r2_medio_fechas', 'mae', 'sesgo']].mean()
+
+        def tx(v):
+            return f'${v:.3f}$' if v < 0 else f'{v:.3f}'
+
+        # tabla tab:stations, fila a fila
+        for g, etiq in (('plano', 'Flat map (level only)'), ('rf_izas', 'RF of Izas'),
+                        ('ec_izas_B', 'Network B of Izas'), ('ec_davos_B', 'Network B of Davos')):
+            o, e = G.loc[(g, 'observado')], G.loc[(g, 'estaciones')]
+            fila = ' & '.join([etiq, tx(o.r2_medio_fechas), f'{o.mae:.3f}', tx(e.r2_medio_fechas),
+                               f'{e.mae:.3f}', f'{e.sesgo:.3f}'])
+            chk_lit(f'tab:stations {g}', fila, R)
+        # texto 5.6
+        e, o = G.loc[('ec_izas_B', 'estaciones')], G.loc[('ec_izas_B', 'observado')]
+        chk_lit('5.6 red B MAE estaciones', f'{e.mae:.3f}', R, ctx='an MAE of {}\\,m, against')
+        chk_lit('5.6 plano MAE estaciones', f"{G.loc[('plano', 'estaciones'), 'mae']:.3f}", R,
+                ctx='against {}\\,m for a flat map')
+        chk_lit('5.6 red B R2 estaciones', f'{e.r2_medio_fechas:.3f}', R, ctx='($R^2={}$)')
+        rf = G.loc[('rf_izas', 'estaciones')]
+        chk_lit('5.6 RF estaciones', f'{rf.mae:.3f}\\,m, $R^2={rf.r2_medio_fechas:.3f}$', R)
+        dv = G.loc[('ec_davos_B', 'estaciones')]
+        chk_lit('5.6 red Davos estaciones', f'{dv.mae:.3f}\\,m and $R^2={dv.r2_medio_fechas:.3f}$', R)
+        chk_bool('5.6 RF mejor que la red con estaciones y con observado',
+                 rf.mae < e.mae and G.loc[('rf_izas', 'observado'), 'mae'] < o.mae)
+        # conclusiones y resumen
+        chk_lit('conclusiones MAE estaciones red B', f'{e.mae:.2f}', C, ctx='MAE of {}\\,m,')
+        chk_lit('conclusiones MAE plano', f"{G.loc[('plano', 'estaciones'), 'mae']:.2f}", C,
+                ctx='against {}\\,m for a flat map')
+        chk_lit('conclusiones MAE RF', f'{rf.mae:.2f}', C, ctx='{}\\,m for the RF')
+        chk_lit('conclusiones R2 estaciones', f'{e.r2_medio_fechas:.2f}', C, ctx='($R^2={}$)')
+        chk_lit('red B MAE nivel observado (conclusiones)', f'{o.mae:.2f}', C, ctx='falls to {}\\,m')
+        chk_lit('resumen MAE estaciones / plano',
+                f"{e.mae:.2f}\\,m, against {G.loc[('plano', 'estaciones'), 'mae']:.2f}\\,m", A)
         ses = G.xs('estaciones', level='nivel').sesgo
         chk_lit('estaciones sesgo min-max', f'between {ses.min():.2f} (flat map) and {ses.max():.2f}', R)
         chk_bool('estaciones: sesgo > 0 en todos, minimo el plano',
                  ses.idxmin() == 'plano' and bool((ses > 0).all()))
-        fa, ob = G.loc[('ec_izas_B', 'factor')], G.loc[('ec_izas_B', 'observado')]
+        fa = G.loc[('ec_izas_B', 'factor')]
         chk_bool('estaciones: factor = oraculo (R2 y MAE red B, diferencia < 0.0015)',
-                 abs(fa.r2_conjunto - ob.r2_conjunto) < 0.0015 and abs(fa.mae - ob.mae) < 0.0015)
-        chk_lit('estaciones factor red B R2 / MAE', f'{fa.r2_conjunto:.3f} and {fa.mae:.3f}', R)
+                 abs(fa.r2_medio_fechas - o.r2_medio_fechas) < 0.0015 and abs(fa.mae - o.mae) < 0.0015)
+        chk_lit('estaciones factor red B MAE', f'{fa.mae:.3f}', R, ctx='({}\\,m for the transferred network)')
         F = pd.read_csv(pf, dtype={'date': str})
         F = F[(F.modelo == 'plano')].pivot(index='date', columns='nivel', values='nivel_m')
         chk_bool('estaciones sobreestiman en las 3 fechas', bool((F.estaciones > F.observado).all()))

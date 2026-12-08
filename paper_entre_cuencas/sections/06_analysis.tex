@@ -47,8 +47,8 @@ and temporal splits in the two basins.}
 \subsection{Pattern against amplitude}
 
 The network ranks better than the RF by \SPAEF{} and worse by
-level-corrected $R^2$ in both directions. Correlation and \SPAEF{} reward
-the arrangement of high and low values; level-corrected $R^2$ also
+$R^2$ with the observed level in both directions. Correlation and \SPAEF{}
+reward the arrangement of high and low values; this $R^2$ also
 penalises the amplitude of the deviations from the mean. Decomposing
 \SPAEF{} tile by tile shows where the two rankings part. Both models
 produce smoother maps than the observations, with a ratio $\alpha$ of the
@@ -62,7 +62,7 @@ The squared error does the opposite: when a prediction correlates with the
 observations only at $r\approx0.5$, the amplitude that minimises the
 squared error is about $r$ times the observed one, and a smoother map loses
 less where the pattern is wrong. The RF, with $\alpha$ near that value,
-therefore obtains a higher level-corrected $R^2$, and the network, closer
+therefore obtains a higher $R^2$, and the network, closer
 to the observed variability, a higher \SPAEF{}. The two metrics answer
 different questions: whether the map looks like the observed one, and how
 far each pixel is from it.

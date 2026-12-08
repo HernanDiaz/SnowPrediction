@@ -95,15 +95,28 @@ prediction and measures only the pattern.
   (100 bins) of the z-scored maps; negative predictions are set to zero;
   averaged over tiles.
   \item $\rt$ after aggregating observed and predicted HS to 5 and 10\,m.
-  \item Level-corrected $R^2$ and mean absolute error (MAE, m): each date's
-  prediction is rescaled so that its mean equals the observed mean of that
-  date, $\tilde M = \hat M\,\overline{M}_d/\overline{\hat M}_d$, and
+  \item $R^2$ and mean absolute error (MAE, m) with the observed level. A
+  model applied to another basin cannot know how much snow there is on a
+  given date. These metrics give it the observed level and measure the
+  error that remains, which is due to the pattern. Each predicted map of
+  date $d$ is multiplied by the ratio of the observed level $L_d$ (the mean
+  observed HS of the date over the evaluated pixels) to the mean of the
+  prediction over the same pixels, $\overline{\hat M}_d$, so that both maps
+  have the same mean:
   \begin{equation}
-    R^2 = 1-\frac{\sum_p (M_p-\tilde M_p)^2}{\sum_p (M_p-\overline{M}_d)^2},
+    \begin{gathered}
+    \tilde M_p = \hat M_p\,\frac{L_d}{\overline{\hat M}_d},\\
+    R^2 = 1-\frac{\sum_p (M_p-\tilde M_p)^2}{\sum_p (M_p-L_d)^2},
     \qquad
     \mathrm{MAE} = \frac{1}{n}\sum_p |M_p-\tilde M_p| .
+    \end{gathered}
+    \label{eq:r2_level}
   \end{equation}
-  $R^2$ is computed per date and averaged; MAE is computed over all pixels.
+  $R^2$ is computed per date and averaged over dates; MAE is computed over
+  all pixels. Unlike $\rt$, these metrics penalise a pattern with too
+  little or too much contrast. Because $L_d$ comes from the survey, they
+  are an upper bound for an unsurveyed basin, where the level has to come
+  from another source (Section~\ref{subsec:stations_method}).
   \item In Izas, $\rt$ on the area common to all 27 surveys, because the
   surveyed area changes between dates.
 \end{itemize}

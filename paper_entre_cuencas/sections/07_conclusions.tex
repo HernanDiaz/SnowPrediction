@@ -9,9 +9,8 @@ satellite inputs alone, within a surveyed basin?}
 Yes. Trained and evaluated within each basin on held-out seasons, the
 network reaches a mean per-tile correlation of 0.819 in Izas and 0.694 in
 Davos, above an RF on the same inputs (0.744 and 0.605), and 0.638 and
-0.606 on areas not seen in training. With the observed level of each date,
-the maps reach a level-corrected $R^2$ of 0.594 in Izas and 0.552 in
-Davos; this value depends on the season and was negative in the Izas 2024
+0.606 on areas not seen in training. Given the observed level of each
+date, the maps reach an $R^2$ of 0.594 in Izas and 0.552 in Davos; this value depends on the season and was negative in the Izas 2024
 validation season.
 
 \textit{RQ2. Does a network trained only in basin A reproduce the HS
@@ -40,10 +39,11 @@ basin, with a smaller spread between seeds.
 \textit{RQ5. What does the transferred network rely on, and can its
 pattern be combined with station-derived levels into a usable map?}
 \pend{Channel-group importance.} In Davos, the transferred pattern rescaled
-to the level of the automatic stations gives maps with an MAE of 0.62\,m
-and an $R^2$ of 0.28, better than a flat map at the same level but below
-the RF of Izas. Part of the error comes from the stations overestimating
-the mean of the surveyed area: with the observed level, the MAE of the
+to the level of the automatic stations gives maps with an MAE of 0.62\,m,
+against 0.70\,m for a flat map at the same level and 0.57\,m for the RF of
+Izas, but it explains little of the variation within each date
+($R^2=0.06$). Part of the error comes from the stations overestimating the
+mean of the surveyed area: with the observed level, the MAE of the
 transferred network falls to 0.55\,m.
 
 Several avenues for further study are identified. First, the number of
