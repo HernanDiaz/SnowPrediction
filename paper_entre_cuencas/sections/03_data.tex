@@ -137,27 +137,38 @@ criterion fixed in advance that used only the training seasons of each
 basin.
 
 \paragraph{Sentinel-2 snow cover (8 channels, the only dynamic inputs)}
-Each Sentinel-2 image is classified into not observed, snow-free and snow.
-In Davos the classification is a simplified Let-It-Snow
-\citep{gascoin2019} applied to Level-2A reflectances at 20\,m: a pixel is
-not observed if the scene classification marks it as no data, defective
-or cloud; it is snow if the normalised difference snow index (NDSI,
-bands 3 and 11) exceeds 0.40 with red reflectance above 0.20, or, above
-a snow line 200\,m below the lowest 100\,m elevation band with more than
-10\,\% snow, if NDSI exceeds 0.15 with red above 0.04, or if the scene
-classification marks it as snow.
+These channels tell the network where the satellite saw snow in the days
+and weeks before the survey. Each Sentinel-2 image is first classified,
+pixel by pixel, as snow, snow-free or not observed (cloud or no data).
 
-In Izas the classified images, at
-10\,m, were produced as the snow cover extent maps of MAPunet
-\citep{betato2025mapunet}, that is, with Let-It-Snow applied to
-Sentinel-2 \citep{gascoin2019} and clouds removed with the Sen2Cor scene
-classification. For a survey on day $t$ the channels are: the snow mask and
-the clear mask (observed, not under cloud) of the most recent image in $[t-2\,\mathrm{d},t]$; and,
-for windows $W=15$, 30 and 60 days over $[t-W,t)$, the snow persistence
-$n_{\mathrm{snow}}/n_{\mathrm{clear}}$ (0 when $n_{\mathrm{clear}}=0$) and
-the clear fraction $n_{\mathrm{clear}}/n_{\mathrm{images}}$. Masks and
-counts are resampled bilinearly to 1\,m before the ratios are taken, and
-the results are clipped to $[0,1]$.
+In Davos the images are classified with a simplified version of the
+Let-It-Snow algorithm \citep{gascoin2019}, applied to Level-2A reflectances
+at 20\,m. It uses the normalised difference snow index (NDSI) between the
+green and shortwave-infrared bands (Sentinel-2 bands 3 and 11). A pixel is
+not observed if the Sen2Cor scene classification of the Level-2A product
+marks it as cloud, defective or without data. An observed pixel is snow if
+the NDSI exceeds 0.40 and the red reflectance exceeds 0.20. A second, looser
+test (NDSI above 0.15, red above 0.04) is then applied only above a snow
+line, set 200\,m below the lowest 100\,m elevation band in which the first
+test finds more than 10\,\% snow. Pixels that the scene classification marks
+as snow are also snow.
+
+In Izas the classified images, at 10\,m, were produced in the same way as
+the snow cover maps of MAPunet \citep{betato2025mapunet}: Let-It-Snow
+applied to Sentinel-2 \citep{gascoin2019}, with clouds removed using the
+Sen2Cor scene classification.
+
+From the classified images, eight channels are computed for a survey on
+day $t$. Two describe the most recent image within two days before the
+survey, in $[t-2\,\mathrm{d},t]$: the snow mask and the clear mask (1 where
+the pixel was observed). The other six summarise the previous 15, 30 and
+60 days, $[t-W,t)$ with $W=15$, 30 and 60: the snow persistence, the
+share of the clear observations in which the pixel was snow,
+$n_{\mathrm{snow}}/n_{\mathrm{clear}}$ (0 when $n_{\mathrm{clear}}=0$), and
+the clear fraction, the share of the images in which it was observed,
+$n_{\mathrm{clear}}/n_{\mathrm{images}}$. Masks and counts are resampled
+bilinearly to 1\,m before the ratios are taken, and the results are
+clipped to $[0,1]$.
 
 \begin{table}[t]
   \centering
