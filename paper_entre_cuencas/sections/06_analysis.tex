@@ -138,7 +138,14 @@ far each pixel is from it.
   advantage of the network over the RF (0.034) is of the same order as the
   spread between seeds (0.025), and a single seed can fall below the best
   single channel.
-  \item Hyperparameters come from a search in Izas and are used unchanged in
-  Davos.
+  \item The hyperparameters were not tuned for this study. They come from
+  a search carried out in Izas in earlier work, with an earlier set of input
+  channels, and are used unchanged for all networks
+  (Section~\ref{subsec:hyper}). Tuning in the destination basin would need
+  the surveys that the transfer is meant to replace. If this setting
+  favours one basin it is Izas, whose networks transfer worse, so it does
+  not explain the asymmetry. The network trained in Davos may be below what
+  a search in Davos would give, and the loss with respect to it
+  (Section~\ref{subsec:res_h3}) may be underestimated in Davos.
   \item The training tiling differs between basins (Section~\ref{subsec:splits}).
 \end{enumerate}
