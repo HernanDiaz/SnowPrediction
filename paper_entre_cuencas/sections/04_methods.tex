@@ -19,7 +19,9 @@ We decompose the target as
   \label{eq:level_pattern}
 \end{equation}
 where $L_{b,d}$ is the mean observed HS of the date (level) and $S_{b,d}$
-the relative pattern. The level depends on the weather of each winter and
+the relative pattern. The pixels over which the level is averaged depend
+on its use and are given with each one (Sections~\ref{subsec:variants},
+\ref{subsec:stations_method} and~\ref{subsec:metrics}). The level depends on the weather of each winter and
 is not inferable from terrain; the transfer test concerns the pattern
 (Section~\ref{subsec:metrics}).
 
@@ -120,7 +122,9 @@ training data.
 
 \paragraph{Relative network} The same architecture trained on
 $S_{b,d}=M_{b,d}/L_{b,d}$ (Eq.~\ref{eq:level_pattern}), so that it learns
-only the pattern.
+only the pattern. The level $L_{b,d}$ used for this target is the mean
+observed HS of the date over all valid pixels of its tiles, snow-free ones
+included, with negative values set to zero.
 
 \paragraph{Joint network} The relative network trained on the union of
 the training sets of both basins, each with its own normalisation. Its

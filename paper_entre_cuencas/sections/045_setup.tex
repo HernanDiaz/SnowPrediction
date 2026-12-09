@@ -125,4 +125,7 @@ prediction and measures only the pattern.
   from another source (Section~\ref{subsec:stations_method}).
 \end{itemize}
 All metrics are reported per seed and as mean and standard deviation over
-seeds ($n-1$).
+seeds ($n-1$). Differences in $\rt$ between networks trained in the same
+basin are tested with a two-sided Welch $t$-test with the seed as the unit
+(three per network); with so few seeds the test detects only large
+differences, and the comparisons are not corrected for multiplicity.
