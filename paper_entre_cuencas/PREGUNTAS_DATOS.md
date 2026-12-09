@@ -7,13 +7,15 @@ Cada pregunta tiene su `\todo{}` en el texto (naranja en el PDF).
 1. **Plataforma y sensor de los vuelos 2021-2026.** ¿LiDAR en dron (qué dron y
    qué sensor, p. ej. DJI Matrice + Zenmuse L1/L2) o fotogrametría con dron?
    ¿Es igual en todas las campañas? (`03_data.tex`, párrafo Izas)
-   - Si no es LiDAR, hay que cambiar "35 LiDAR surveys" en el resumen.
+   - El resumen dice ahora solo "35 surveys"; si es LiDAR se puede volver a poner.
 2. **Superficie sin nieve.** ¿Con qué modelo se resta para obtener la HS
    (vuelo propio sin nieve, PNOA, otro)? (`03_data.tex`, párrafo Izas)
 3. **Precisión.** ¿Hay un error medido (RMSE frente a puntos de control,
    sondeos o TLS) y una referencia publicada que citar? (`03_data.tex`)
-4. **Referencia de los mapas y del MDE de 1 m y 5 m de Izas.** ¿Qué hay que
-   citar? (`03_data.tex`, tabla de fuentes `tab:sources`)
+4. **Origen y referencia del MDE de 1 m y 5 m de Izas** (`DEMbigIzas_1m.tif`,
+   sin metadatos de origen). ¿Láser aerotransportado (PNOA), vuelo propio,
+   otro? ¿Qué hay que citar? (`03_data.tex`, párrafo "Terrain at 1 m" y
+   tabla de fuentes `tab:sources`)
 5. **Disponibilidad de los datos.** ¿Bajo petición, repositorio con DOI, o
    según el acuerdo con IPE-CSIC? (`03_data.tex` y "Code and data
    availability" en `main.tex`)

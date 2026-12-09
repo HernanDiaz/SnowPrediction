@@ -5,7 +5,7 @@
   over hillshade of Davos and Izas; the red line outlines the area covered
   by the snow depth maps of the training and validation seasons, and the
   area outside it is faded. Coordinates in CH1903+/LV95 (Davos) and
-  UTM zone 30N (Izas).}
+  Universal Transverse Mercator zone 30N (Izas).}
   \label{fig:sites}
 \end{figure}
 
@@ -39,21 +39,21 @@ separately. We use the ten maps acquired at 0.5\,m from 2017 to
 2026, one per season, all in March or April (Table~\ref{tab:data}), and
 average them to 1\,m (a 1\,m cell is valid when at least two of its four
 0.5\,m cells have data). Earlier maps (2010--2016) are at 2\,m and are not
-used. Nine automatic stations of the IMIS network in and around the surveyed
+used. Nine automatic stations of the Intercantonal Measurement and Information
+System (IMIS) in and around the surveyed
 area give HS on each survey date. The maps of the training and validation
 seasons have data over 267\,km$^2$ between 1124 and 3227\,m a.s.l.
 (median 2417\,m); the valley floors are largely without data
 (Fig.~\ref{fig:sites}b).
 
 \paragraph{Izas} The Izas experimental catchment (Central Spanish
-Pyrenees) is monitored by IPE--CSIC and has a strongly wind-driven snowpack
+Pyrenees) is monitored by the Pyrenean Institute of Ecology (IPE--CSIC) and has a strongly wind-driven snowpack
 \citep{revuelto2014}. The maps of the training and validation seasons have
 data over 7.45\,km$^2$ between 1712 and 2312\,m a.s.l. (median 1993\,m),
 36 times less area than Davos. HS maps at 1\,m come
 from \todo{survey platform and sensor (drone LiDAR or drone
 photogrammetry), snow-free surface model subtracted, accuracy (RMSE) and
-reference; brief, as for Davos. If not LiDAR, change ``35 LiDAR surveys''
-in the abstract}. We use 27 surveys from February 2021
+reference; brief, as for Davos}. We use 27 surveys from February 2021
 to May 2025 at several dates per season; the 2025--26 season is used only
 as test data (Section~\ref{subsec:design}). The five surveys of 2025 were
 the test season of our earlier experiments in Izas and were examined
@@ -77,7 +77,7 @@ channel contains snow depth, and no snow-depth climatology is used.
 Figure~\ref{fig:channels} shows the channels of one training tile of each
 basin, with the observed HS in the last panel. The first 18 panels are the
 terrain and wind-shelter channels defined below; the suffix 5 marks the
-terrain at 5\,m, and the TPI is labelled with its window size in metres.
+terrain at 5\,m, and the topographic position index (TPI) is labelled with its window size in metres.
 The last row holds the satellite channels: the snow and clear masks of
 the latest image, and the snow persistence and clear fraction over 15, 30
 and 60 days.
@@ -91,8 +91,10 @@ and 60 days.
   \label{fig:channels}
 \end{figure}
 
-\paragraph{Terrain at 1\,m (5 channels)} The elevation model $z$ is the
-Izas 1\,m DEM and, in Davos, swissALTI3D at 0.5\,m averaged over
+\paragraph{Terrain at 1\,m (5 channels)} The elevation model $z$ is, in Izas, a 1\,m model 	odo{origin of the Izas elevation model
+(e.g. airborne laser scanning, PNOA, own survey) and reference} and, in
+Davos, swissALTI3D, the elevation model of Switzerland by the Federal Office
+of Topography (swisstopo) \citep{swissalti3d}, at 0.5\,m averaged over
 $2\times2$ cells. With the gradient $\nabla z=(\partial z/\partial E,
 \partial z/\partial N)$ from central differences, the channels are the
 elevation, the slope $\arctan|\nabla z|$ in degrees, the two components of
@@ -102,7 +104,7 @@ the unit uphill direction,
   a_N=\frac{\partial z/\partial N}{|\nabla z|}
   \label{eq:aspect}
 \end{equation}
-($a_E=1$, $a_N=0$ on flat cells), and the topographic position index,
+($a_E=1$, $a_N=0$ on flat cells), and the TPI,
 the elevation minus the mean of the surrounding $31\times31$ cells without
 the centre cell,
 \begin{equation}
@@ -179,7 +181,7 @@ for both resolutions) and clipped to $\pm3$; TPI is divided by a fixed
 scale (5\,m at 1\,m; 15\,m in Izas and 30\,m in Davos at 5\,m) and clipped
 to $\pm3$; slope and $S_x$ are divided by $90^\circ$; $a_E$, $a_N$ and
 the snow-cover channels are left as they are. Missing values are set to 0,
-and values outside physical limits (DEM edge artefacts) are treated as
+and values outside physical limits (edge artefacts of the elevation models) are treated as
 missing. Normalising the destination with
 the constants of the origin basin is a sensitivity analysis
 (Section~\ref{subsec:sens}).

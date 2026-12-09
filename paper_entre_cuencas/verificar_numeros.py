@@ -283,7 +283,7 @@ def main():
                          f'\\textit{{{miles(int((df_.exp_temporal_split == s).sum()))}}} \\\\' in t3)
         # resumen: campanas de Izas = las del CSV de 2026 (train+val+test) + 2025
         n_iz = iz.date.nunique() + i25.date.nunique()
-        chk_lit('resumen: campanas de Izas', f'{n_iz} LiDAR surveys', A)
+        chk_lit('resumen: campanas de Izas', f'{n_iz} surveys, 2021', A)
     else:
         chk_lit('tab:data', None, '03_data.tex')
 
