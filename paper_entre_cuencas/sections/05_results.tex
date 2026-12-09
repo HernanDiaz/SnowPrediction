@@ -45,11 +45,13 @@ $0.638\pm0.021$ in Izas and $0.606\pm0.007$ in Davos.
 \subsection{Transfer between basins}
 \label{subsec:res_main}
 
-Table~\ref{tab:main} gives the main metric for both directions. The Davos
-network applied to Izas reaches $\rt=0.575\pm0.025$ (seeds 0.547, 0.595
+In this section the transferred network is the base network trained in
+the origin basin; the relative and joint networks are compared in
+Section~\ref{subsec:res_h4}. Table~\ref{tab:main} gives the main metric
+for both directions. The base network of Davos applied to Izas reaches $\rt=0.575\pm0.025$ (seeds 0.547, 0.595
 and 0.583). It is above the Davos RF (0.541) in all three seeds, by 0.034
 on average, and above the best single channel (0.556) in two of the three
-seeds. The Izas network applied to Davos reaches $0.497\pm0.010$, at the
+seeds. The base network of Izas applied to Davos reaches $0.497\pm0.010$, at the
 level of the Izas RF (0.503; two seeds marginally above it and one below)
 and below the best single channel (0.524) in all seeds. The same ordering
 appears on the validation data, where the \DtoI{} margin over the RF is
@@ -59,7 +61,8 @@ below the RF (0.493 against 0.503).
 \begin{table}[t]
   \centering
   \caption{Mean per-tile correlation $\rt$ in the destination basin, on the
-  validation (Val.) and test data. Transferred network: per seed, and
+  validation (Val.) and test data. Transferred: base network of the origin
+  basin, per seed, and
   mean $\pm$ standard deviation over the three seeds. RF: trained in the
   origin basin. Destination network: the base network trained in the destination
   basin.}
@@ -97,11 +100,11 @@ above all of them.
   \centering
   \includegraphics[width=\linewidth]{fig05_r_distribution.pdf}
   \caption{Per-tile correlation $r$ in each destination basin (test data).
-  (a, b) Distribution for the best channel and the RF of the origin basin,
-  the transferred network and the network trained in the destination basin
-  (networks: mean over three seeds per tile); white dot, median; black bar,
-  interquartile range; red line, mean. (c, d) Per-tile difference between
-  the transferred network and the RF; red line, mean.}
+  (a, b) Best channel and RF of the origin basin, transferred base network
+  and base network trained in the destination basin (networks: mean over
+  three seeds per tile); box, interquartile range; black line, median;
+  diamond, mean; whiskers, 5th and 95th percentiles. (c, d) Per-tile
+  difference between the transferred network and the RF; red line, mean.}
   \label{fig:rdist}
 \end{figure}
 

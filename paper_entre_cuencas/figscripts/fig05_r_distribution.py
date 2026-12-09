@@ -55,7 +55,7 @@ def main():
     a = ap.parse_args()
 
     fig, axs = plt.subplots(2, 2, figsize=(5.4, 4.3),
-                            gridspec_kw=dict(height_ratios=[1.35, 1], hspace=0.55,
+                            gridspec_kw=dict(height_ratios=[1.2, 1], hspace=0.38,
                                              wspace=0.18))
     for j, (orig, dest) in enumerate((("davos", "izas"), ("izas", "davos"))):
         D = pd.concat({"chan": r_of(f"canal_{orig}", dest, a.split),
@@ -64,20 +64,24 @@ def main():
                        "own": seeds(f"ec_{dest}_B", dest, a.split)}, axis=1).dropna()
         print(f"{orig}->{dest}: {len(D)} tiles; means", D.mean().round(4).to_dict(),
               "min", D.min().round(3).to_dict())
-        labels = [f"Best\nchannel", f"RF", f"Transf.\nnetwork", f"Within-\nbasin"]
+        labels = ["Best channel (origin)", "RF (origin)", "Transferred network",
+                  "Destination network"]
         ax = axs[0, j]
-        parts = ax.violinplot([D[k] for k in COL], showextrema=False, widths=0.8)
-        for b, k in zip(parts["bodies"], COL):
-            b.set_facecolor(COL[k]); b.set_edgecolor("k"); b.set_linewidth(0.4)
-            b.set_alpha(0.75)
-        for i, k in enumerate(COL, 1):
-            q1, med, q3 = np.percentile(D[k], [25, 50, 75])
-            ax.plot([i, i], [q1, q3], color="k", lw=2.0, solid_capstyle="butt")
-            ax.plot(i, med, "o", ms=3.5, mfc="white", mec="k", mew=0.6)
-            ax.plot([i - 0.25, i + 0.25], [D[k].mean()] * 2, color="#d62728", lw=1.2)
-        ax.set_xticks(range(1, 5), labels)
-        ax.set_ylim(-0.7, 1.0)
-        ax.axhline(0, color="#999999", lw=0.5, zorder=0)
+        bp = ax.boxplot([D[k] for k in COL], whis=(5, 95), showfliers=False,
+                        widths=0.55, patch_artist=True, showmeans=True,
+                        medianprops=dict(color="k", lw=1.2),
+                        meanprops=dict(marker="D", ms=3.5, mfc="white", mec="k", mew=0.6),
+                        whiskerprops=dict(lw=0.8), capprops=dict(lw=0.8),
+                        boxprops=dict(lw=0.6))
+        for b, k in zip(bp["boxes"], COL):
+            b.set_facecolor(COL[k]); b.set_alpha(0.85)
+        ax.set_xticks([])
+        ax.set_xlim(0.45, 4.55)
+        ax.set_ylim(0, 1.0)
+        if j == 0:
+            fig.legend(bp["boxes"], labels, loc="upper center", ncol=4, frameon=False,
+                       bbox_to_anchor=(0.5, 1.02), handlelength=1.2, columnspacing=1.2,
+                       fontsize=8)
         if j == 0:
             ax.set_ylabel("Per-tile $r$")
         ax.set_title(f"({'ab'[j]}) {NAME[orig]} $\\rightarrow$ {NAME[dest]} "
