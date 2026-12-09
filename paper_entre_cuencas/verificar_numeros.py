@@ -114,8 +114,9 @@ def main():
             if b is None or own is None:
                 chk_lit(f'{tag} {split} red', None, R)
                 continue
-            for s, v in zip(SEEDS, b):
-                chk_lit(f'{tag} {split} red s{s}', f3(v), R, ctx='seed ' + str(s) + ' & ')
+            if (origen, split) == ('davos', 'test'):     # semillas citadas en el texto
+                chk_lit(f'{tag} {split} red por semilla (texto)',
+                        f'{f3(b[0])}, {f3(b[1])} and {f3(b[2])}', R, ctx='(seeds {})')
             chk_lit(f'{tag} {split} red media±sd (tabla)', pm_tab(b), R)
             chk_lit(f'{tag} {split} RF', f3(rf), R)
             chk_lit(f'{tag} {split} mejor canal', f3(ca), R)
