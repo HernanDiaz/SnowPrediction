@@ -80,7 +80,8 @@ Three seeds are trained per configuration.
 \label{subsec:metrics}
 
 All metrics use the pixels of a tile that are valid and have observed HS
-above 0.01\,m, and only tiles with at least 100 such pixels.
+above 0.01\,m, and only tiles with at least 100 such pixels. For a pixel
+$p$, $M_p$ is the observed HS and $\hat M_p$ the predicted HS (m).
 
 \paragraph{Main metric} The mean per-tile Pearson correlation
 \begin{equation}
@@ -89,8 +90,9 @@ above 0.01\,m, and only tiles with at least 100 such pixels.
   {\sqrt{\sum_{p}(M_p-\overline{M}_t)^2}\sqrt{\sum_{p}(\hat M_p-\overline{\hat M}_t)^2}},
   \label{eq:rt}
 \end{equation}
-where $T$ is the number of tiles and the inner sums run over the pixels
-$p$ of tile $t$. It is invariant to the level and the scale of the
+where $T$ is the number of tiles, the inner sums run over the pixels
+$p$ of tile $t$, and $\overline{M}_t$ and $\overline{\hat M}_t$ are the
+observed and predicted means over those pixels. It is invariant to the level and the scale of the
 prediction and measures only the pattern.
 
 \paragraph{Secondary metrics}
@@ -118,8 +120,9 @@ prediction and measures only the pattern.
     \end{gathered}
     \label{eq:r2_level}
   \end{equation}
-  $R^2$ is computed per date and averaged over dates; MAE is computed over
-  all pixels. Unlike $\rt$, these metrics penalise a pattern with too
+  The sums in $R^2$ run over the evaluated pixels of date $d$, and $R^2$
+  is averaged over dates; MAE is computed over all $n$ evaluated pixels of
+  all dates. Unlike $\rt$, these metrics penalise a pattern with too
   little or too much contrast. Because $L_d$ comes from the survey, they
   are an upper bound for an unsurveyed basin, where the level has to come
   from another source (Section~\ref{subsec:stations_method}).
