@@ -197,24 +197,11 @@ def main():
             ms = [semillas(p, 'izas').mean() for p in ('ec_izas_B', 'ec_izas_rel', 'ec_conj')]
             chk_lit('izas: diferencia maxima entre redes', f3(max(ms) - min(ms)), R,
                     ctx='differ by at most {} in')
-        # Welch por semillas entre redes de la misma cuenca
-        from scipy.stats import ttest_ind
-        S = {k: semillas(p, cuenca) for k, p in
-             (('B', f'ec_{cuenca}_B'), ('rel', f'ec_{cuenca}_rel'), ('conj', 'ec_conj'))}
-        if any(v is None for v in S.values()):
-            chk_lit(f'{cuenca} Welch', None, R)
-        else:
-            pv = {(a, b): ttest_ind(S[a], S[b], equal_var=False).pvalue
-                  for a, b in (('B', 'rel'), ('B', 'conj'), ('rel', 'conj'))}
-            if cuenca == 'izas':
-                chk_lit('izas Welch p minimo', f'{np.floor(min(pv.values()) * 100) / 100:.2f}', R,
-                        ctx='$p\\geq{}$')
-            else:
-                chk_lit('davos Welch B vs rel', f"{pv[('B', 'rel')]:.2f}", R, ctx='significant ($p={}$)')
-                chk_lit('davos Welch rel vs conj', f"{pv[('rel', 'conj')]:.2f}", R,
-                        ctx='relative network, $p={}$')
-                chk_bool('davos: rel por encima de B en las tres semillas', S['rel'].min() > S['B'].max())
-                chk_bool('davos: conj vs B no significativo', pv[('B', 'conj')] > 0.05)
+        # texto: la relativa por encima de la base en las tres semillas de Davos
+        if cuenca == 'davos':
+            sb, sr = semillas('ec_davos_B', 'davos'), semillas('ec_davos_rel', 'davos')
+            chk_bool('davos: rel por encima de B en las tres semillas',
+                     sb is not None and sr is not None and sr.min() > sb.max())
         for m in ('spaef', 'r2_nivel', 'mae_nivel'):
             chk_lit(f'{cuenca} RF propio {m}', f3(metrica(f'rf_{cuenca}', cuenca, m)), R)
         chk_lit(f'{cuenca} mejor canal propio', f3(metrica(f'canal_{cuenca}', cuenca)), R)

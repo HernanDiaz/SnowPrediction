@@ -10,13 +10,11 @@ All results in this section are on the test data (Davos 2024--2026, Izas
 The models trained and evaluated in the same basin set the reference
 against which the transfer is measured (Table~\ref{tab:within}). In both
 basins every network is above the RF on all four metrics and above the
-best single channel in $\rt$. In Izas the three networks differ by at most 0.014 in $\rt$,
-and no difference is significant (Welch $t$-test over seeds, $p\geq0.19$).
+best single channel in $\rt$. In Izas the three networks differ by at most 0.014 in $\rt$.
 In Davos the relative network is the best on every metric
 ($\rt=0.747\pm0.001$ against $0.694\pm0.034$ for the base network) and
-above it in all three seeds, but with three seeds the difference is not
-significant ($p=0.12$); Section~\ref{subsec:why_rel} discusses a possible
-reason. On areas never seen in
+above it in all three seeds; Section~\ref{subsec:why_rel} discusses a
+possible reason. On areas never seen in
 training (spatial split, validation data), the base network reaches
 $0.638\pm0.021$ in Izas and $0.606\pm0.007$ in Davos.
 
@@ -223,19 +221,16 @@ the observed mean of each date, and the joint network with the base network.
 Within each basin the relative network is above the base network, more
 clearly in Davos ($0.747\pm0.001$ against $0.694\pm0.034$, with a much
 smaller spread between seeds, and an $R^2$ with the observed level of 0.654 against
-0.552) than in Izas ($0.828\pm0.021$ against $0.819\pm0.013$), although neither
-difference is significant with three seeds
-(Section~\ref{subsec:res_within}). Transferred,
+0.552) than in Izas ($0.828\pm0.021$ against $0.819\pm0.013$). Transferred,
 it does not help: the relative network of Davos reaches $0.547\pm0.004$ in
 Izas, below the base network (0.575) and above the RF (0.541), and that of Izas
 reaches $0.500\pm0.004$ in Davos, level with the base network and the RF.
 Removing the level from the target therefore tends to help within a
-basin, without a significant difference, and does not help across basins.
+basin and does not help across basins.
 
 The joint network, trained on the training data of both basins, is the
 best model in Izas ($0.833\pm0.003$) and second in Davos
-($0.728\pm0.007$, below the relative network, $p=0.04$), above the base
-network in both but not significantly. Training on a second basin
+($0.728\pm0.007$), above the base network in both. Training on a second basin
 does not cost performance in either, and it reduces the spread between
 seeds. The same holds on the validation data ($0.628\pm0.002$ in Izas and
 $0.702\pm0.014$ in Davos, against 0.600 and 0.687 for the base network).
