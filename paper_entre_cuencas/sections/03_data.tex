@@ -28,10 +28,12 @@ depth maps produced by the WSL Institute for Snow and Avalanche Research
 (SLF) from aerial photogrammetry near the peak of winter
 \citep{buhrle2023}. Stereo images taken from an aeroplane with a Vexcel
 UltraCam camera give a surface model of the snow-covered terrain, and HS
-is its difference from a snow-free surface model. Against check points
+is its difference from a snow-free surface model \todo{source of the
+snow-free model (airborne laser scanning?)}. Against check points
 and drone surveys, the maps have a root mean square error of about 0.25\,m
 with the UltraCam X used in the first years and 0.15\,m with its
-successor, the UltraCam Eagle M3 \citep{buhrle2023}. We use the ten maps acquired at 0.5\,m from 2017 to
+successor, the UltraCam Eagle M3 \citep{buhrle2023} \todo{confirm that
+the 2022--2026 maps follow the same procedure, and cite their source}. We use the ten maps acquired at 0.5\,m from 2017 to
 2026, one per season, all in March or April (Table~\ref{tab:data}), and
 average them to 1\,m (a 1\,m cell is valid when at least two of its four
 0.5\,m cells have data). Earlier maps (2010--2016) are at 2\,m and are not
@@ -46,8 +48,10 @@ Pyrenees) is monitored by IPE--CSIC and has a strongly wind-driven snowpack
 \citep{revuelto2014}. The maps of the training and validation seasons have
 data over 7.45\,km$^2$ between 1712 and 2312\,m a.s.l. (median 1993\,m),
 36 times less area than Davos. HS maps at 1\,m come
-from \todo{survey platform and processing, e.g. UAV surveys as in \citet{revuelto2021}; LiDAR or photogrammetry differencing against a
-snow-free surface model; reference)}. We use 27 surveys from February 2021
+from \todo{survey platform and sensor (drone LiDAR or drone
+photogrammetry), snow-free surface model subtracted, accuracy (RMSE) and
+reference; brief, as for Davos. If not LiDAR, change ``35 LiDAR surveys''
+in the abstract}. We use 27 surveys from February 2021
 to May 2025 at several dates per season; the 2025--26 season is used only
 as test data (Section~\ref{subsec:design}). The five surveys of 2025 were
 the test season of our earlier experiments in Izas and were examined
