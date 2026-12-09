@@ -31,14 +31,21 @@ averaged.
 \subsection{Hyperparameter configuration}
 \label{subsec:hyper}
 
-Table~\ref{tab:hyper} lists the training configuration. The architecture
-and optimiser settings come from a hyperparameter search carried out in
-Izas in earlier work and are used unchanged in both basins and for all
-networks, so that no setting is tuned on the destination. Training runs for
-50 epochs without early stopping and keeps the weights of the epoch with
-the lowest validation loss of the origin basin (best-val). Three seeds are
-trained per configuration. The RF settings are those of the best RF of the
-earlier Izas work and were fixed before training.
+Table~\ref{tab:hyper} lists the training configuration. The network
+settings were chosen in earlier work with Optuna \citep{akiba2019}, a
+Bayesian hyperparameter search, on the temporal split of Izas with the 22
+channels then available. The search tried 30 configurations (6 stopped
+early for lack of progress) and kept the one with the lowest validation
+loss. It explored the number of feature maps of the first level (32, 48
+or 64), the learning rate ($3\times10^{-5}$ to $5\times10^{-4}$), the
+weight decay ($5\times10^{-6}$ to $6\times10^{-4}$), the dropout (0 to
+0.2), the optimiser (Adam or AdamW), gradient clipping (none or 1.0) and
+the batch size, which is 8 for networks with 48 or more feature maps to
+fit in GPU memory. These settings are used unchanged in both basins and
+for all networks, so that no setting is tuned on the destination. Training
+runs for 50 epochs without early stopping and keeps the weights of the
+epoch with the lowest validation loss of the origin basin (best-val).
+Three seeds are trained per configuration.
 
 \begin{table}[t]
   \centering
