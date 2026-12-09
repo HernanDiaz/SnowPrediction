@@ -124,6 +124,7 @@ training dates and satellite channels that change between them, the level
 is easier to estimate and removing it changes little.
 
 \subsection{Pattern against amplitude}
+\label{subsec:amplitude}
 
 The network ranks better than the RF by \SPAEF{} and worse by
 $R^2$ with the observed level in both directions. Correlation and \SPAEF{}
@@ -145,6 +146,22 @@ therefore obtains a higher $R^2$, and the network, closer
 to the observed variability, a higher \SPAEF{}. The two metrics answer
 different questions: whether the map looks like the observed one, and how
 far each pixel is from it.
+
+For an unsurveyed basin the first question is the relevant one. The
+level of each date has to come from another source, such as stations
+(Section~\ref{subsec:res_stations}), so what the network has to provide
+is how the snow is distributed around that level: where it accumulates,
+where the wind scours it, and how large the contrast between the two is.
+This variability is what makes 1\,m maps useful for water resources,
+avalanche forecasting and ecology (Section~\ref{sec:intro}). A map
+smoothed towards the mean lowers the squared error when the pattern is
+uncertain, but it underestimates the deepest drifts and the thinnest
+snow, which is the information the map is meant to give. In the limit, a
+uniform map at the observed level has no pattern at all and an $R^2$ of
+zero by construction (Eq.~\ref{eq:r2_level}); with $R^2$ between 0.215
+and 0.318, neither transferred model explains more than about a third of
+the variance in metres within a date. $R^2$ and MAE remain useful as the error in
+metres to expect at each pixel, and are reported for that reason.
 
 \subsection{Limitations}
 \begin{enumerate}
