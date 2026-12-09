@@ -8,29 +8,20 @@ All results in this section are on the test data (Davos 2024--2026, Izas
 \label{subsec:res_within}
 
 The models trained and evaluated in the same basin set the reference
-against which the transfer is measured (Table~\ref{tab:within}). Network B
-reaches $\rt=0.819\pm0.013$ in Izas and $0.694\pm0.034$ in Davos, above the
-RF (0.744 and 0.605) and the best single channel (0.556 and 0.524). The
-relative network is higher in both basins ($0.828\pm0.021$ and
-$0.747\pm0.001$), and the joint network, trained on both basins, reaches
-$0.833\pm0.003$ in Izas and $0.728\pm0.007$ in Davos. Both basins select
-the same best channel (Section~\ref{subsec:baselines}), so its values here
-coincide with those of the transferred channel in Table~\ref{tab:main}.
-On areas never seen in training (spatial split, validation data), network
-B reaches $0.638\pm0.021$ in Izas and $0.606\pm0.007$ in Davos.
-\SPAEF{} ranks the networks above the RF in both basins (network B 0.650
-against 0.547 in Izas, 0.553 against 0.378 in Davos); in Davos the
-relative network is again the best (0.612).
+against which the transfer is measured (Table~\ref{tab:within}). In both
+basins every network is above the RF on all four metrics and above the
+best single channel in $\rt$. In Izas the three networks differ by at most 0.014 in $\rt$,
+about the spread between seeds. In Davos the relative network is the best
+on every metric ($\rt=0.747\pm0.001$ against $0.694\pm0.034$ for network
+B); Section~\ref{subsec:why_rel} discusses a possible reason. On areas never seen in
+training (spatial split, validation data), network B reaches
+$0.638\pm0.021$ in Izas and $0.606\pm0.007$ in Davos.
 
-In metres, given the observed level of each date (Eq.~\eqref{eq:r2_level}),
-network B reaches an $R^2$ of 0.594 and an MAE of 0.467\,m in Izas,
-and 0.552 and 0.420\,m in Davos, again above the RF in both basins. In
-Davos the relative network gives the best maps in metres ($R^2=0.654$,
-MAE 0.355\,m). This $R^2$ depends on the season: on the
-Izas 2024 validation season it is negative for all models (network B
-$-0.407$, RF $-0.261$), while $\rt$ stays at 0.600, so the error there lies
-in the amount assigned to each tile or in the amplitude of the variations,
-not in the pattern within tiles.
+The $R^2$ with the observed level depends on the season: on the Izas 2024
+validation season it is negative for all models (network B $-0.407$, RF
+$-0.261$), while $\rt$ stays at 0.600, so the error there lies in the
+amount assigned to each tile or in the amplitude of the variations, not in
+the pattern within tiles.
 
 \begin{table}[t]
   \centering

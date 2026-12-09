@@ -185,10 +185,18 @@ def main():
                 chk_lit(f'{cuenca} {nom} propia {m}', None if w is None else f3(w.mean()), R)
         rf = metrica(f'rf_{cuenca}', cuenca)
         chk_lit(f'{cuenca} RF propio', f3(rf), R)
-        bs = semillas(f'ec_{cuenca}_B', cuenca, 'spaef')
-        rs = metrica(f'rf_{cuenca}', cuenca, 'spaef')
-        chk_lit(f'{cuenca} SPAEF B vs RF propio (texto)',
-                None if bs is None or rs is None else f'{bs.mean():.3f} against {rs:.3f}', R)
+        # texto: toda red por encima del RF en las cuatro metricas
+        peor = True
+        for pref in (f'ec_{cuenca}_B', f'ec_{cuenca}_rel', 'ec_conj'):
+            for m, mayor in (('r', True), ('spaef', True), ('r2_nivel', True), ('mae_nivel', False)):
+                w, rr = semillas(pref, cuenca, m), metrica(f'rf_{cuenca}', cuenca, m)
+                if w is None or rr is None or (w.mean() > rr) != mayor:
+                    peor = False
+        chk_bool(f'{cuenca}: todas las redes por encima del RF en las 4 metricas', peor)
+        if cuenca == 'izas':
+            ms = [semillas(p, 'izas').mean() for p in ('ec_izas_B', 'ec_izas_rel', 'ec_conj')]
+            chk_lit('izas: diferencia maxima entre redes', f3(max(ms) - min(ms)), R,
+                    ctx='differ by at most {} in')
         for m in ('spaef', 'r2_nivel', 'mae_nivel'):
             chk_lit(f'{cuenca} RF propio {m}', f3(metrica(f'rf_{cuenca}', cuenca, m)), R)
         chk_lit(f'{cuenca} mejor canal propio', f3(metrica(f'canal_{cuenca}', cuenca)), R)
