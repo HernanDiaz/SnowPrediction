@@ -139,10 +139,11 @@ basin.
 
 \paragraph{Sentinel-2 snow cover (8 channels, the only dynamic inputs)}
 These channels tell the network where the satellite saw snow in the days
-and weeks before the survey. Each Sentinel-2 image is first classified,
-pixel by pixel, as snow, snow-free or not observed (cloud or no data).
+and weeks before the survey. Each Sentinel-2 image is first turned into a
+snow map that labels every pixel as snow, snow-free or not observed (cloud
+or no data).
 
-In Davos the images are classified with a simplified version of the
+In Davos the snow maps are made with a simplified version of the
 Let-It-Snow algorithm \citep{gascoin2019}, applied to Level-2A reflectances
 at 20\,m. It uses the normalised difference snow index (NDSI) between the
 green and shortwave-infrared bands (Sentinel-2 bands 3 and 11). A pixel is
@@ -154,12 +155,12 @@ line, set 200\,m below the lowest 100\,m elevation band in which the first
 test finds more than 10\,\% snow. Pixels that the scene classification marks
 as snow are also snow.
 
-In Izas the classified images, at 10\,m, were produced in the same way as
-the snow cover maps of MAPunet \citep{betato2025mapunet}: Let-It-Snow
+In Izas the snow maps, at 10\,m, were made in the same way as the snow
+cover maps of MAPunet \citep{betato2025mapunet}: Let-It-Snow
 applied to Sentinel-2 \citep{gascoin2019}, with clouds removed using the
 Sen2Cor scene classification.
 
-From the classified images, eight channels are computed for a survey on
+From the snow maps, eight channels are computed for a survey on
 day $t$. Two describe the most recent image within two days before the
 survey, in $[t-2\,\mathrm{d},t]$: the snow mask and the clear mask (1 where
 the pixel was observed). The other six summarise the previous 15, 30 and
