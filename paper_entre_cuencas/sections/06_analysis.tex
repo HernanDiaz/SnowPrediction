@@ -22,27 +22,85 @@ direction is the same as with the destination's own constants.
 non-overlapping grid tiles, the Izas network reaches $0.497\pm0.003$ in
 Davos and $0.602\pm0.007$ in Izas (validation data), against 0.493 and
 0.600 with the overlapping tiles; the overlap of the Izas training tiles
-does not explain the result of the \ItoD{} direction. \pend{Davos network
-trained on 1\,074 tiles (training size).}
+does not explain the result of the \ItoD{} direction. The Davos network
+trained on 1\,074 non-overlapping tiles, drawn at random from its training
+positions so that both basins train on the same number of tiles with the
+same tiling rule, falls in its own basin from 0.687 to $0.587\pm0.010$ but
+loses little in Izas: $0.447\pm0.018$ against 0.465 (validation data), still
+above the Davos RF (0.415) in all three seeds. With the same training size,
+the \DtoI{} network stays above the RF and the \ItoD{} network stays below
+it (0.497 against 0.503); the size of the training set does not explain
+the asymmetry between the two directions.
 
 \subsection{What the transferred networks use}
 \label{subsec:importance}
 
-\pend{Permutation importance of the five channel groups (terrain 1\,m,
-$S_x$, terrain 5\,m, satellite snow, satellite clear-sky) for the six B
-networks, in origin and destination.} As a check of the procedure, the best
-single channel (1\,m TPI) applied to Izas (validation data) falls from 0.391 to
-0.002 when the 1\,m terrain group is permuted and is unchanged when
-$S_x$ is permuted.
+The importance of each group of input channels is measured by permutation:
+the channels of the group are replaced by those of another tile of the same
+set (one fixed permutation), and the importance is the resulting drop in
+$\rt$. Table~\ref{tab:importance} gives it for the networks of each basin,
+in their own basin and in the other one (validation data). As a check of
+the procedure, the best single channel (1\,m TPI) applied to Izas falls
+from 0.391 to 0.002 when the 1\,m terrain group is permuted and is
+unchanged when $S_x$ is permuted.
+
+\begin{table}[t]
+  \centering
+  \caption{Drop in $\rt$ when each channel group is permuted (validation
+  data; mean $\pm$ standard deviation over three seeds).}
+  \label{tab:importance}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lcccc}
+    \toprule
+    & \multicolumn{2}{c}{Izas network} & \multicolumn{2}{c}{Davos network} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Group & in Izas & in Davos & in Davos & in Izas \\
+    \midrule
+    Terrain 1\,m & 0.369~$\pm$~0.011 & 0.364~$\pm$~0.020 & 0.458~$\pm$~0.010 & 0.235~$\pm$~0.012 \\
+    $S_x$ & 0.067~$\pm$~0.013 & 0.054~$\pm$~0.006 & 0.158~$\pm$~0.036 & 0.041~$\pm$~0.008 \\
+    Terrain 5\,m & 0.130~$\pm$~0.011 & 0.041~$\pm$~0.011 & 0.142~$\pm$~0.038 & 0.035~$\pm$~0.002 \\
+    Satellite snow & 0.083~$\pm$~0.006 & 0.004~$\pm$~0.000 & 0.002~$\pm$~0.000 & 0.035~$\pm$~0.010 \\
+    Satellite clouds & 0.007~$\pm$~0.005 & $-0.003$~$\pm$~0.003 & 0.000~$\pm$~0.004 & 0.005~$\pm$~0.004 \\
+    \midrule
+    $\rt$ without permutation & 0.600 & 0.493 & 0.687 & 0.465 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Both networks rely mainly on the 1\,m terrain, in their own basin and in
+the other one. The rest differs between the basins. In Izas, the network
+of Izas also uses the 5\,m terrain and the satellite snow channels; in
+Davos, these two groups contribute little to either network, and the
+satellite snow channels nothing even to the network trained there. The
+Davos network uses $S_x$ and the 5\,m terrain in its own basin, and much
+less in Izas. The satellite cloud channels contribute to no network. What
+each network carries to the other basin is therefore mostly its use of the
+1\,m terrain.
 
 \subsection{Why the transfer is asymmetric}
 \label{subsec:asym}
 
-\pend{Discussion after the training-size and importance analyses:
-diversity of the training terrain (Davos covers a larger and more varied
-area with fewer dates; Izas is a small catchment with many dates), the role
-of terrain in what transfers, and the different difficulty of the spatial
-and temporal splits in the two basins.}
+The \DtoI{} network is ahead of the RF and the \ItoD{} network is not.
+The size of the training set does not explain this difference
+(Section~\ref{subsec:sens}): with the same number of tiles, the ordering
+of each direction is unchanged. The channel importances suggest an
+explanation in what each network learns. The Izas network takes a part of
+its skill from the 5\,m terrain and the satellite snow channels, which
+carry information in Izas but little in Davos; in Davos it is left with
+its use of the 1\,m terrain, which is close to what the best single
+terrain channel and the RF already capture. The Davos surveys were flown
+with the basin almost fully snow-covered (94--100\% of the surface in the training
+seasons, against 56--100\% in Izas; Table~\ref{tab:data}), so the
+satellite snow cover varies little between its tiles and the Davos network
+learns its pattern from the terrain, which is what transfers. The training
+data point the same way: Davos covers 35 to 251\,km$^2$ on five dates, and
+Izas 1.9 to 7.1\,km$^2$ on 15 dates, so
+the Izas network sees few distinct terrain configurations and many
+repetitions of them. These explanations
+are consistent with the results but are not tested separately; with two
+basins, the direction of the asymmetry cannot be attributed to a single
+property of either one.
 
 \subsection{Pattern against amplitude}
 

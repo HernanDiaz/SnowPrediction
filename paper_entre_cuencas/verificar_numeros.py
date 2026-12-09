@@ -400,6 +400,45 @@ def main():
     chk_lit('sin solape izas->davos', pm_txt(semillas('ec_izas_sinsolape_B', 'davos', split='val')), AN)
     chk_lit('sin solape izas propia', pm_txt(semillas('ec_izas_sinsolape_B', 'izas', split='val')), AN)
 
+    # --- 6.1 red de Davos con 1074 teselas (validacion) ---------------------
+    n_d = semillas('ec_davos_n1074_B', 'davos', split='val')
+    n_i = semillas('ec_davos_n1074_B', 'izas', split='val')
+    rf_di = metrica('rf_davos', 'izas', split='val')
+    rf_id = metrica('rf_izas', 'davos', split='val')
+    chk_lit('n1074 davos propia', pm_txt(n_d), AN, ctx='0.687 to ${}$')
+    chk_lit('n1074 davos->izas', pm_txt(n_i), AN, ctx='${}$ against 0.465')
+    chk_lit('RF davos en Izas (val)', f3(rf_di), AN, ctx='Davos RF ({})')
+    chk_bool(f'n1074 por encima del RF en las 3 semillas: {n_i} > {rf_di}',
+             n_i is not None and rf_di is not None and bool((n_i > rf_di).all()))
+    s_id = semillas('ec_izas_sinsolape_B', 'davos', split='val')
+    chk_lit('sin solape izas->davos por debajo del RF', f'{s_id.mean():.3f} against {rf_id:.3f}'
+            if s_id is not None and rf_id is not None else None, AN)
+
+    # --- 6.2 importancia por grupos (validacion) ----------------------------
+    G = [('topo1', 'Terrain 1\\,m'), ('sx', '$S_x$'), ('topo5', 'Terrain 5\\,m'),
+         ('sat_nieve', 'Satellite snow'), ('sat_nubes', 'Satellite clouds')]
+    cols = [('ec_izas_B', 'izas'), ('ec_izas_B', 'davos'), ('ec_davos_B', 'davos'), ('ec_davos_B', 'izas')]
+    def neg(s):
+        if s == '-0.000':
+            return '0.000'
+        return f'${s}$' if s.startswith('-') else s
+    for g, et in G:
+        celdas = []
+        for pre, d in cols:
+            b = semillas(pre, d, split='val')
+            p = semillas(pre, d, split='val', extra=f'_perm_{g}')
+            if b is None or p is None:
+                celdas = None
+                break
+            v = b - p
+            celdas.append(f'{neg(f"{v.mean():.3f}")}~$\\pm$~{v.std(ddof=1):.3f}')
+        chk_lit(f'importancia {g}', None if celdas is None else et + ' & ' + ' & '.join(celdas), AN)
+    base = [semillas(pre, d, split='val') for pre, d in cols]
+    chk_lit('importancia, fila sin permutar', None if any(b is None for b in base)
+            else 'without permutation & ' + ' & '.join(f'{b.mean():.3f}' for b in base), AN)
+    chk_bool('sin \\pend en el articulo', all('\\pend{' not in (texto(s) or '')
+             for s in ('00_abstract.tex', '01_introduction.tex', R, AN, C)))
+
     # control de la permutacion con el mejor canal (validacion)
     chk_lit('canal davos en Izas, topo1 permutado',
             f3(metrica('canal_davos', 'izas', split='val', extra='_perm_topo1')), AN)
