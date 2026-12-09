@@ -16,9 +16,11 @@ predict HS maps from terrain and satellite inputs
 \citep{revuelto2020,daudt2023,betato2025mapunet}. The deep networks work at
 5 to 10\,m, and 1\,m maps still come only from the surveys themselves. All
 these models are trained and evaluated in the same basin, on new dates over surveyed terrain or on new
-areas of the same region (Section~\ref{sec:related}). The case that would
-justify a deep network over simpler alternatives, a basin that has never
-been surveyed, has not been tested. In machine-learning terms it is
+areas of the same region. Examples of transfer to another site are few
+and at coarser resolution, such as a neural network on Sentinel-1
+interferometry at about 80\,m \citep{yadav2026} (Section~\ref{sec:related}).
+At 1\,m, the case that would justify a deep network over simpler
+alternatives, a basin that has never been surveyed, has not been tested. In machine-learning terms it is
 out-of-distribution generalisation under domain shift: terrain, climate,
 survey technique and satellite conditions all change between basins, and
 no labelled data from the target domain are available for training or
