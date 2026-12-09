@@ -178,14 +178,18 @@ def main():
         for pref, nom in (('ec_{c}_B', 'B'), ('ec_{c}_rel', 'rel'), ('ec_conj', 'conj')):
             p = pref.format(c=cuenca)
             v = semillas(p, cuenca)
-            chk_lit(f'{cuenca} {nom} propia media±sd (tabla)', pm_tab(v), R)
+            chk_lit(f'{cuenca} {nom} propia media±sd (tabla)', None if v is None else pm_tab(v).replace('~', ''), R)
             chk_lit(f'{cuenca} {nom} propia media±sd (texto)', pm_txt(v), R)
-            for m in ('r2_nivel', 'mae_nivel'):
+            for m in ('spaef', 'r2_nivel', 'mae_nivel'):
                 w = semillas(p, cuenca, m)
                 chk_lit(f'{cuenca} {nom} propia {m}', None if w is None else f3(w.mean()), R)
         rf = metrica(f'rf_{cuenca}', cuenca)
         chk_lit(f'{cuenca} RF propio', f3(rf), R)
-        for m in ('r2_nivel', 'mae_nivel'):
+        bs = semillas(f'ec_{cuenca}_B', cuenca, 'spaef')
+        rs = metrica(f'rf_{cuenca}', cuenca, 'spaef')
+        chk_lit(f'{cuenca} SPAEF B vs RF propio (texto)',
+                None if bs is None or rs is None else f'{bs.mean():.3f} against {rs:.3f}', R)
+        for m in ('spaef', 'r2_nivel', 'mae_nivel'):
             chk_lit(f'{cuenca} RF propio {m}', f3(metrica(f'rf_{cuenca}', cuenca, m)), R)
         chk_lit(f'{cuenca} mejor canal propio', f3(metrica(f'canal_{cuenca}', cuenca)), R)
         b = semillas(f'ec_{cuenca}_B', cuenca)

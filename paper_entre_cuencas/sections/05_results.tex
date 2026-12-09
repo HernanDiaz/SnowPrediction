@@ -18,6 +18,9 @@ the same best channel (Section~\ref{subsec:baselines}), so its values here
 coincide with those of the transferred channel in Table~\ref{tab:main}.
 On areas never seen in training (spatial split, validation data), network
 B reaches $0.638\pm0.021$ in Izas and $0.606\pm0.007$ in Davos.
+\SPAEF{} ranks the networks above the RF in both basins (network B 0.650
+against 0.547 in Izas, 0.553 against 0.378 in Davos); in Davos the
+relative network is again the best (0.612).
 
 In metres, given the observed level of each date (Eq.~\eqref{eq:r2_level}),
 network B reaches an $R^2$ of 0.594 and an MAE of 0.467\,m in Izas,
@@ -31,23 +34,24 @@ not in the pattern within tiles.
 
 \begin{table}[t]
   \centering
-  \caption{Performance within each basin on the test data: $\rt$,
-  and $R^2$ and MAE (m) with the observed level. Networks: mean over three seeds ($\rt$
-  with standard deviation). --, not defined for a single channel.}
+  \caption{Performance within each basin on the test data: $\rt$, \SPAEF{},
+  and $R^2$ and MAE (m) with the observed level. Networks: mean over three
+  seeds ($\rt$ with standard deviation). Best value of each column in bold.
+  --, not defined for a single channel.}
   \label{tab:within}
   \footnotesize
-  \setlength{\tabcolsep}{3pt}
-  \begin{tabular}{lcccccc}
+  \setlength{\tabcolsep}{2pt}
+  \begin{tabular}{lcccccccc}
     \toprule
-    & \multicolumn{3}{c}{Izas 2025--26} & \multicolumn{3}{c}{Davos 2024--2026} \\
-    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
-    & $\rt$ & $R^2$ & MAE & $\rt$ & $R^2$ & MAE \\
+    & \multicolumn{4}{c}{Izas 2025--26} & \multicolumn{4}{c}{Davos 2024--2026} \\
+    \cmidrule(lr){2-5}\cmidrule(lr){6-9}
+    & $\rt$ & \SPAEF{} & $R^2$ & MAE & $\rt$ & \SPAEF{} & $R^2$ & MAE \\
     \midrule
-    Network B & 0.819~$\pm$~0.013 & 0.594 & 0.467 & 0.694~$\pm$~0.034 & 0.552 & 0.420 \\
-    Relative network & 0.828~$\pm$~0.021 & 0.577 & 0.482 & 0.747~$\pm$~0.001 & 0.654 & 0.355 \\
-    Joint network & 0.833~$\pm$~0.003 & 0.540 & 0.509 & 0.728~$\pm$~0.007 & 0.630 & 0.367 \\
-    RF & 0.744 & 0.508 & 0.531 & 0.605 & 0.469 & 0.454 \\
-    Best channel & 0.556 & -- & -- & 0.524 & -- & -- \\
+    Network B & 0.819$\pm$0.013 & \textbf{0.650} & \textbf{0.594} & \textbf{0.467} & 0.694$\pm$0.034 & 0.553 & 0.552 & 0.420 \\
+    Relative & 0.828$\pm$0.021 & 0.632 & 0.577 & 0.482 & \textbf{0.747$\pm$0.001} & \textbf{0.612} & \textbf{0.654} & \textbf{0.355} \\
+    Joint & \textbf{0.833$\pm$0.003} & 0.614 & 0.540 & 0.509 & 0.728$\pm$0.007 & 0.594 & 0.630 & 0.367 \\
+    RF & 0.744 & 0.547 & 0.508 & 0.531 & 0.605 & 0.378 & 0.469 & 0.454 \\
+    Best channel & 0.556 & -- & -- & -- & 0.524 & -- & -- & -- \\
     \bottomrule
   \end{tabular}
 \end{table}
