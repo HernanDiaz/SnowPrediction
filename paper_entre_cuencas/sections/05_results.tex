@@ -22,7 +22,7 @@ $0.638\pm0.021$ in Izas and $0.606\pm0.007$ in Davos.
   \centering
   \caption{Performance within each basin on the test data: $\rt$, \SPAEF{},
   and $R^2$ and MAE (m) with the observed level. Networks: mean over three
-  seeds ($\rt$ with standard deviation).}
+  seeds ($\rt$ with standard deviation). Best value of each column in bold.}
   \label{tab:within}
   \footnotesize
   \setlength{\tabcolsep}{2pt}
@@ -32,9 +32,9 @@ $0.638\pm0.021$ in Izas and $0.606\pm0.007$ in Davos.
     \cmidrule(lr){2-5}\cmidrule(lr){6-9}
     & $\rt$ & \SPAEF{} & $R^2$ & MAE & $\rt$ & \SPAEF{} & $R^2$ & MAE \\
     \midrule
-    Base network & 0.819$\pm$0.013 & 0.650 & 0.594 & 0.467 & 0.694$\pm$0.034 & 0.553 & 0.552 & 0.420 \\
-    Relative & 0.828$\pm$0.021 & 0.632 & 0.577 & 0.482 & 0.747$\pm$0.001 & 0.612 & 0.654 & 0.355 \\
-    Joint & 0.833$\pm$0.003 & 0.614 & 0.540 & 0.509 & 0.728$\pm$0.007 & 0.594 & 0.630 & 0.367 \\
+    Base network & 0.819$\pm$0.013 & \textbf{0.650} & \textbf{0.594} & \textbf{0.467} & 0.694$\pm$0.034 & 0.553 & 0.552 & 0.420 \\
+    Relative & 0.828$\pm$0.021 & 0.632 & 0.577 & 0.482 & \textbf{0.747$\pm$0.001} & \textbf{0.612} & \textbf{0.654} & \textbf{0.355} \\
+    Joint & \textbf{0.833$\pm$0.003} & 0.614 & 0.540 & 0.509 & 0.728$\pm$0.007 & 0.594 & 0.630 & 0.367 \\
     RF & 0.744 & 0.547 & 0.508 & 0.531 & 0.605 & 0.378 & 0.469 & 0.454 \\
     Best channel & 0.556 & -- & -- & -- & 0.524 & -- & -- & -- \\
     \bottomrule
@@ -63,7 +63,8 @@ below the RF (0.493 against 0.503).
 \begin{table}[t]
   \centering
   \caption{Mean per-tile correlation $\rt$ in the destination basin, on the
-  validation (Val.) and test data.}
+  validation (Val.) and test data. Best value among the models trained in
+  the origin basin in bold.}
   \label{tab:main}
   \footnotesize
   \setlength{\tabcolsep}{4pt}
@@ -73,9 +74,9 @@ below the RF (0.493 against 0.503).
     \cmidrule(lr){2-3}\cmidrule(lr){4-5}
     & Val. & Test & Val. & Test \\
     \midrule
-    Transferred network &0.465~$\pm$~0.013 & 0.575~$\pm$~0.025 & 0.493~$\pm$~0.005 & 0.497~$\pm$~0.010 \\
-    RF & 0.415 & 0.541 & 0.503 & 0.503 \\
-    Best channel & 0.391 & 0.556 & 0.500 & 0.524 \\
+    Transferred network & \textbf{0.465~$\pm$~0.013} & \textbf{0.575~$\pm$~0.025} & 0.493~$\pm$~0.005 & 0.497~$\pm$~0.010 \\
+    RF & 0.415 & 0.541 & \textbf{0.503} & 0.503 \\
+    Best channel & 0.391 & 0.556 & 0.500 & \textbf{0.524} \\
     \midrule
     Destination network & 0.600~$\pm$~0.004 & 0.819~$\pm$~0.013 & 0.687~$\pm$~0.039 & 0.694~$\pm$~0.034 \\
     \bottomrule
