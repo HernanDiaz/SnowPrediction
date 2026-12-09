@@ -3,7 +3,7 @@ and the within-basin network for tiles of each destination basin.
 
 Fixed selection rule (declared before the figure is made with test data):
   * seed: the one whose mean per-tile r is the median of the three seeds of
-    the transferred network B (no choice by eye);
+    the transferred base network (no choice by eye);
   * candidate tiles: destination tiles with at least 90 % of the pixels
     valid and with HS > 0.01 m (so that the maps are readable);
   * shown tiles: among the candidates, the ones at the 50th and 25th

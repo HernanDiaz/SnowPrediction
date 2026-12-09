@@ -1,6 +1,6 @@
 """Figure 5 - Distribution of the per-tile correlation r in each destination
-basin: best single channel and RF of the origin basin, transferred network B
-(mean over the three seeds per tile) and network B trained in the destination
+basin: best single channel and RF of the origin basin, transferred base network
+(mean over the three seeds per tile) and base network trained in the destination
 basin (temporal split, mean over seeds). Bottom row: per-tile difference
 transferred network - RF.
 

@@ -1,11 +1,11 @@
 """Figure 6 - Results by survey date in each destination basin.
 
 Top: mean per-tile correlation r of each date for the best channel and the
-RF of the origin basin, the transferred network B and network B trained in
+RF of the origin basin, the transferred base network and base network trained in
 the destination basin (networks: mean over the three seeds).
 Bottom: mean observed HS of each date and mean predicted HS (in metres, as
 the models output it, before any level correction) for the RF of the origin
-basin, the transferred network B and the destination network B.
+basin, the transferred base network and the destination base network.
 
 Reads results/entre_cuencas/eval/*/tesela.csv and fecha.csv only.
 --split test refuses unless the confirmation evaluations exist.

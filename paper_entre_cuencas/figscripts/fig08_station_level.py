@@ -30,9 +30,9 @@ plt.rcParams.update({"font.family": "serif",
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "figures"
 RES = HERE.parents[1] / "results" / "entre_cuencas"
-GROUPS = [("plano", "Flat\nmap"), ("rf_izas", "RF\n(Izas)"), ("ec_izas_B", "Network B\n(Izas)"),
+GROUPS = [("plano", "Flat\nmap"), ("rf_izas", "RF\n(Izas)"), ("ec_izas_B", "Base\nnetwork\n(Izas)"),
           ("ec_izas_rel", "Relative\n(Izas)"), ("ec_conj", "Joint\n(both)"),
-          ("ec_davos_B", "Network B\n(Davos)"), ("ec_davos_rel", "Relative\n(Davos)")]
+          ("ec_davos_B", "Base\nnetwork\n(Davos)"), ("ec_davos_rel", "Relative\n(Davos)")]
 LEVELS = [("estaciones", "Stations", "#d95f02", "////"),
           ("factor", "Station factor × history", "#fdb863", ""),
           ("observado", "Observed (oracle)", "#636363", "")]

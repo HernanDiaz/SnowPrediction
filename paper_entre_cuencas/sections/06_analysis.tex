@@ -105,10 +105,10 @@ property of either one.
 \subsection{Why removing the level helps in Davos}
 \label{subsec:why_rel}
 
-Within each basin the relative network improves on network B clearly in
+Within each basin the relative network improves on the base network clearly in
 Davos and not in Izas (Section~\ref{subsec:res_h4}). A possible
 explanation, consistent with the results but not tested, lies in what each
-network has to learn. Network B, trained on HS in metres, has to estimate
+network has to learn. The base network, trained on HS in metres, has to estimate
 both the level of each date and the pattern around it; the relative
 network, trained on HS divided by the observed mean of each date, only the
 pattern. Davos offers little to learn the level from: five training dates,
@@ -118,7 +118,7 @@ basin was almost fully snow-covered on every survey
 snow channels are worth 0.002 to the Davos network in Davos and 0.083 to
 the Izas network in Izas (Table~\ref{tab:importance}). Errors in the level
 of each date would then disturb the learning of the pattern, which would
-also explain why network B varies much more between seeds in Davos than
+also explain why the base network varies much more between seeds in Davos than
 the relative network ($\pm0.034$ against $\pm0.001$). In Izas, with 15
 training dates and satellite channels that change between them, the level
 is easier to estimate and removing it changes little.
