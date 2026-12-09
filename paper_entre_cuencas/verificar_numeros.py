@@ -11,6 +11,7 @@ compara contra los resumenes JSON: lo recalcula.
 Salida: una linea por comprobacion (OK / FALLO / PEND) y un recuento; codigo
 de salida 1 si hay algun FALLO.
 """
+import json
 import os
 import re
 import sys
@@ -442,6 +443,13 @@ def main():
     # control de la permutacion con el mejor canal (validacion)
     chk_lit('canal davos en Izas, topo1 permutado',
             f3(metrica('canal_davos', 'izas', split='val', extra='_perm_topo1')), AN)
+
+    # pixeles de entrenamiento del RF (salida de scripts/entre_cuencas_rf.py)
+    for cu, nom in (('izas', 'Izas'), ('davos', 'Davos')):
+        p = os.path.join('results', 'entre_cuencas', 'rf', f'rf_{cu}.json')
+        n = json.load(open(p))['n_muestras'] if os.path.exists(p) else None
+        chk_lit(f'RF pixeles entrenamiento {nom}', None if n is None else str(n),
+                '04_methods.tex', ctx='\\num{{}} ' + ('pixels in Izas' if cu == 'izas' else 'in Davos'))
 
     # --- conformidad: sin restos del protocolo ni marcas \dev --------------
     for sec in ('00_abstract.tex', '01_introduction.tex', '02_related_work.tex', '03_data.tex',

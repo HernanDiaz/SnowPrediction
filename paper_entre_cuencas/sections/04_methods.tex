@@ -92,9 +92,18 @@ the 64 feature maps to one channel, the predicted HS in metres at 1\,m.
 \subsection{Baselines}
 \label{subsec:baselines}
 
-\paragraph{Random Forest} An RF regressor \citep{breiman2001} with the
-same inputs (the 26 normalised channels) and the same training tiles as
-the network: 150 random valid pixels per tile, target HS in metres.
+\paragraph{Random Forest} A Random Forest (RF) regressor
+\citep{breiman2001}, an average of regression trees, each grown on a
+bootstrap sample of the training pixels and choosing every split among a
+random subset of the inputs. It works pixel by pixel: the 26 normalised
+values of a pixel give its HS in metres, and the only information about the
+neighbourhood is what the channels themselves carry (TPI, Sx and the 5\,m
+terrain). The comparison with the network therefore measures what the
+convolutions add by learning spatial context. The RF is trained on the
+same training tiles as the network, with 150 random valid pixels per tile
+(\num{636150} pixels in Izas and \num{1859400} in Davos), and predicts every
+pixel of a tile independently. Its settings are listed in
+Table~\ref{tab:hyper}.
 
 \paragraph{Best single channel} Among the 26 normalised channels and both
 signs, the one with the highest mean per-tile correlation with HS over all
