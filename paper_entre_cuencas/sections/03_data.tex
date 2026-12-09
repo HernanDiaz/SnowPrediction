@@ -26,14 +26,16 @@ are never used as inputs.
 \paragraph{Davos} The Davos region (eastern Swiss Alps) has annual snow
 depth maps produced by the WSL Institute for Snow and Avalanche Research
 (SLF) from aerial photogrammetry near the peak of winter
-\citep{buhrle2023}. Stereo images taken from an aeroplane with a Vexcel
-UltraCam camera give a surface model of the snow-covered terrain, and HS
-is its difference from a snow-free surface model \todo{source of the
-snow-free model (airborne laser scanning?)}. Against check points
-and drone surveys, the maps have a root mean square error of about 0.25\,m
-with the UltraCam X used in the first years and 0.15\,m with its
-successor, the UltraCam Eagle M3 \citep{buhrle2023} \todo{confirm that
-the 2022--2026 maps follow the same procedure, and cite their source}. We use the ten maps acquired at 0.5\,m from 2017 to
+\citep{buhrle2023,slf_envidat}. Stereo images taken from an aeroplane
+with a Vexcel UltraCam camera give a surface model of the snow-covered
+terrain, and HS is its difference from a snow-free terrain model derived
+from an airborne laser scan of summer 2020 \citep{slf_envidat}. For the
+maps of 2017 to 2021, Bührle et al.~\citep{buhrle2023} report a root mean
+square error of about 0.25\,m with the UltraCam X, used in 2017, and
+0.15\,m with its successor, the UltraCam Eagle M3, against check points,
+drone surveys and snow-free areas. The later maps belong to the same
+dataset \citep{slf_envidat}, and their accuracy is not reported
+separately. We use the ten maps acquired at 0.5\,m from 2017 to
 2026, one per season, all in March or April (Table~\ref{tab:data}), and
 average them to 1\,m (a 1\,m cell is valid when at least two of its four
 0.5\,m cells have data). Earlier maps (2010--2016) are at 2\,m and are not
