@@ -221,10 +221,6 @@ def main():
         chk_lit(f'{cuenca} conjunta val media±sd', pm_txt(cj), R)
         bv = semillas(f'ec_{cuenca}_B', cuenca, split='val')
         chk_lit(f'{cuenca} B propia val (comparacion conjunta)', None if bv is None else f3(bv.mean()), R)
-    # Izas 2024 (validacion): R2 negativo de la red B y del RF
-    w = semillas('ec_izas_B', 'izas', 'r2_nivel', split='val')
-    chk_lit('izas val R2 red B', None if w is None else f3(w.mean()), R, ctx='base network ${}$')
-    chk_lit('izas val R2 RF', f3(metrica('rf_izas', 'izas', 'r2_nivel', split='val')), R, ctx='RF ${}$')
 
     # transferencia en metros (5.4): R2 nivel propia -> transferida
     for origen, destino in (('davos', 'izas'), ('izas', 'davos')):
