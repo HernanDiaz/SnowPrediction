@@ -29,7 +29,7 @@ TILE = {"Izas": "20210202_lidar_tile_1024_640.npy", "Davos": None}
 LABELS = (["Elev.", "Slope", "$a_E$", "$a_N$", "TPI 31"]
           + [f"$S_x$ {a}°" for a in range(0, 360, 45)]
           + ["Elev. 5", "Slope 5", "$a_E$ 5", "$a_N$ 5", "TPI 155"]
-          + ["Snow", "Obs.", "Pers 15", "Pers 30", "Pers 60",
+          + ["Snow", "Clear", "Pers 15", "Pers 30", "Pers 60",
              "Clear 15", "Clear 30", "Clear 60"]
           + ["HS"])
 CMAP = (["terrain", "YlOrBr", "RdBu", "RdBu", "RdBu_r"] + ["RdBu_r"] * 8

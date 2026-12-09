@@ -69,19 +69,27 @@ predicts the HS map: images co-registered with the target at 1\,m, stacked
 as the channels of each input tile. They describe the terrain, its shelter
 from the wind and the recent snow cover seen by satellite, all of which are
 available in a basin without surveys. Both basins share the same 26 input
-channels, with the same formulas and units (Table~\ref{tab:channels}, Fig.~\ref{fig:channels}). No channel
-contains snow depth, and no snow-depth climatology is used.
+channels, with the same formulas and units (Table~\ref{tab:channels}). No
+channel contains snow depth, and no snow-depth climatology is used.
+
+Figure~\ref{fig:channels} shows the channels of one training tile of each
+basin, with the observed HS in the last panel. The first 18 panels are the
+terrain and wind-shelter channels defined below; the suffix 5 marks the
+terrain at 5\,m, and the TPI is labelled with its window size in metres.
+The last row holds the satellite channels: the snow and clear masks of
+the latest image, and the snow persistence and clear fraction over 15, 30
+and 60 days. In both tiles the satellite sees snow almost wherever it sees the
+ground (in Davos a strip on the right is under cloud), and the persistence
+is close to one, so these channels are almost uniform while HS varies from
+0 to more than 6\,m. The variation within such a tile has to come from the
+terrain and wind-shelter channels.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{fig02_channels.pdf}
-  \caption{The 26 input channels and the observed snow depth (HS) for one
-  $256\times256$\,m training tile of each basin (Davos, 6 April 2020; Izas,
-  2 February 2021), before normalisation. ``5'', terrain at 5\,m; TPI 31
-  and TPI 155, window size in m; $S_x$, azimuth; Obs., observed; Pers and
-  Clear, snow persistence and clear fraction over 15, 30 and 60 days; HS in
-  m. Diverging colours are centred on zero; $a_E$, $a_N$ span $[-1,1]$ and
-  the snow-cover channels $[0,1]$.}
+  \caption{The 26 input channels and the observed HS (m) of one
+  $256\times256$\,m training tile of Davos (6 April 2020) and of Izas
+  (2 February 2021), before normalisation.}
   \label{fig:channels}
 \end{figure}
 
@@ -142,7 +150,7 @@ classification marks it as snow. In Izas the classified images, at
 \citep{betato2025mapunet}, that is, with Let-It-Snow applied to
 Sentinel-2 \citep{gascoin2019} and clouds removed with the Sen2Cor scene
 classification. For a survey on day $t$ the channels are: the snow mask and
-the observed mask of the most recent image in $[t-2\,\mathrm{d},t]$; and,
+the clear mask (observed, not under cloud) of the most recent image in $[t-2\,\mathrm{d},t]$; and,
 for windows $W=15$, 30 and 60 days over $[t-W,t)$, the snow persistence
 $n_{\mathrm{snow}}/n_{\mathrm{clear}}$ (0 when $n_{\mathrm{clear}}=0$) and
 the clear fraction $n_{\mathrm{clear}}/n_{\mathrm{images}}$. Masks and
@@ -161,7 +169,7 @@ the results are clipped to $[0,1]$.
     Terrain 1\,m & elevation, slope, $a_E$, $a_N$, TPI (31\,m) & static \\
     Wind shelter & $S_x$, 200\,m, 8 azimuths & static \\
     Terrain 5\,m & elevation, slope, $a_E$, $a_N$, TPI (155\,m) & static \\
-    Snow cover & snow, observed; persistence 15/30/60\,d; clear fraction 15/30/60\,d & dynamic \\
+    Snow cover & snow, clear; persistence 15/30/60\,d; clear fraction 15/30/60\,d & dynamic \\
     \bottomrule
   \end{tabular}
 \end{table}
