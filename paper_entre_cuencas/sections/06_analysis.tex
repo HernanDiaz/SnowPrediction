@@ -120,13 +120,12 @@ learns its pattern from the terrain, which is what transfers. The training
 data point the same way: Davos covers 35 to 251\,km$^2$ on five dates, and
 Izas 1.9 to 7.1\,km$^2$ on 15 dates, so
 the Izas network sees few distinct terrain configurations and many
-repetitions of them. The surveyed area of Izas also spans a much narrower
-range of elevation: 1716 to 2312\,m, with 90\% of it between 1784 and
-2204\,m, against 1393 to 3230\,m and 1990 to 2814\,m in Davos (pixels
-surveyed on training or validation dates). The range of Izas lies within
-that of Davos, so the Davos network has been trained on elevations like
-those it meets in Izas, while the Izas network meets in Davos elevations,
-and the terrain that goes with them, that it has never seen. These explanations
+repetitions of them. The surveyed area of Izas also spans a much narrower range of elevation,
+about 600\,m against about 2100\,m in Davos, and lies within the range of
+Davos (Section~\ref{sec:data}). The Davos network has therefore been
+trained on elevations like those it meets in Izas, while the Izas network
+meets in Davos elevations, and the terrain that goes with them, that it has
+never seen. These explanations
 are consistent with the results but are not tested separately; with two
 basins, the direction of the asymmetry cannot be attributed to a single
 property of either one.

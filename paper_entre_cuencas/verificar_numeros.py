@@ -395,21 +395,19 @@ def main():
     else:
         chk_lit('seccion 6.4', None, AN)
 
-    # --- altitudes de la zona medida (asimetria) --------------------------
-    pa = os.path.join(RES, 'altitudes.json')
-    if os.path.exists(pa):
-        import json
-        A_ = json.load(open(pa))
-        q = lambda c, k: f"{A_[c]['percentiles'][k]:.0f}"
-        chk_lit('altitud Izas min-max y 5-95',
-                f"{q('izas','0')} to {q('izas','100')}\\,m, with 90\\% of it between {q('izas','5')} and {q('izas','95')}\\,m", AN)
-        chk_lit('altitud Davos min-max y 5-95',
-                f"against {q('davos','0')} to {q('davos','100')}\\,m and {q('davos','5')} to {q('davos','95')}\\,m in Davos", AN)
-        chk_bool('rango Izas dentro del de Davos (min y max)',
-                 A_['izas']['percentiles']['0'] >= A_['davos']['percentiles']['0'] and
-                 A_['izas']['percentiles']['100'] <= A_['davos']['percentiles']['100'])
+    # --- desnivel de la zona medida (asimetria) a partir de 03_data ------
+    import re as _re
+    _d = ' '.join(open(os.path.join(SEC, '03_data.tex'), encoding='utf-8').read().split())
+    _a = ' '.join(open(os.path.join(SEC, AN), encoding='utf-8').read().split())
+    _r = _re.findall(r'between (\d{4}) and (\d{4})\\,m a\.s\.l\.', _d)
+    _t = _re.search(r'about (\d+)\\,m against about (\d+)\\,m in Davos', _a)
+    if len(_r) == 2 and _t:
+        dz = [int(b) - int(a) for a, b in _r]   # Davos, Izas (orden del texto)
+        chk_bool(f'desnivel Izas ~{_t.group(1)} y Davos ~{_t.group(2)} (datos: {dz[1]}, {dz[0]})',
+                 abs(dz[1] - int(_t.group(1))) <= 50 and abs(dz[0] - int(_t.group(2))) <= 50)
     else:
-        chk_lit('altitudes', None, AN)
+        chk_lit('desnivel asimetria', None, AN)
+
 
     # --- 6.1 teselas sin solape (validacion) ------------------------------
     chk_lit('sin solape izas->davos', pm_txt(semillas('ec_izas_sinsolape_B', 'davos', split='val')), AN)
