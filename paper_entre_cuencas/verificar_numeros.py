@@ -306,6 +306,35 @@ def main():
     else:
         chk_lit('D->I medias por fecha', None, R)
 
+    # --- mapa completo de Izas (fecha mediana, D->I) ----------------------
+    try:
+        import re as _re
+        tag_ = 'izas_test_ec_izas_2026'
+        Ts = {s_: pd.read_csv(os.path.join(EV, f'ec_davos_B_s{s_}__{tag_}', 'tesela.csv'), dtype={'date': str})
+              for s_ in SEEDS}
+        mn = {s_: Ts[s_]['r'].mean() for s_ in SEEDS}
+        sd_ = sorted(SEEDS, key=lambda x: mn[x])[1]
+        byd = pd.concat([Ts[s_].groupby('date')['r'].mean() for s_ in SEEDS], axis=1).mean(axis=1).sort_values()
+        dt = byd.index[(len(byd) - 1) // 2]
+        meses = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+                 'September', 'October', 'November', 'December']
+        chk_lit('mapa completo: fecha mediana', f'({int(dt[6:])} {meses[int(dt[4:6]) - 1]} {dt[:4]})', R)
+        MK = 'E:/PycharmProjects/SnowPrediction/dataset_v4_ms_sx200/masks'
+        rs = []
+        for m_ in (f'ec_davos_B_s{sd_}', 'rf_davos', f'ec_izas_B_s{sd_}'):
+            z = np.load(os.path.join(RES, 'pred', f'{m_}__{tag_}.npz'))
+            O, Pp = [], []
+            for t in z.files:
+                if t.startswith(dt + '_'):
+                    o = np.load(os.path.join(MK, t)).astype(np.float64)
+                    k = np.isfinite(o) & (o > 0.01)
+                    O.append(o[k]); Pp.append(np.maximum(z[t].astype(np.float64), 0)[k])
+            rs.append(np.corrcoef(np.concatenate(O), np.concatenate(Pp))[0, 1])
+        chk_lit('mapa completo: r red / RF / red Izas',
+                f'{rs[0]:.2f} for the transferred network, {rs[1]:.2f} for the RF and {rs[2]:.2f} for the network', R)
+    except FileNotFoundError:
+        chk_lit('mapa completo', None, R)
+
     # --- 5.6 nivel de estaciones (Izas -> Davos, test) --------------------
     pe = os.path.join(RES, 'nivel_estaciones_test.csv')
     pf = os.path.join(RES, 'nivel_estaciones_test_fecha.csv')

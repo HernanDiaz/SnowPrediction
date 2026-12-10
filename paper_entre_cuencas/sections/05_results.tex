@@ -165,6 +165,17 @@ against 0.605 for the RF.
 
 \begin{figure}[!t]
   \centering
+  \includegraphics[width=\linewidth]{fig07_full_map_izas.pdf}
+  \caption{Observed HS and predictions over the whole surveyed area of
+  Izas on 12 March 2026 (test data), and differences of the two
+  transferred models from the observation. Predictions rescaled to the
+  observed mean of the date; $r$, correlation over the whole map; white, no
+  data.}
+  \label{fig:fullmap}
+\end{figure}
+
+\begin{figure}[!t]
+  \centering
   \includegraphics[width=\linewidth]{fig07_prediction_maps.pdf}
   \caption{Observed HS and predictions for two test tiles of each
   destination basin: transferred network, RF of the origin basin and
@@ -181,6 +192,20 @@ transferred ones (Table~\ref{tab:main}). The gap in $\rt$ is 0.244 in Izas
 (0.819 against 0.575) and 0.197 in Davos (0.694 against 0.497). In metres,
 with the observed level, $R^2$ falls from 0.594 to 0.215 in Izas and from 0.552
 to 0.223 in Davos (Tables~\ref{tab:within} and~\ref{tab:secondary}).
+
+Figure~\ref{fig:fullmap} shows the whole surveyed area of Izas on one test
+date, chosen by a rule fixed in advance: the date at the median of the
+per-tile $r$ of the transferred network (12 March 2026), with the seed whose
+mean $r$ is the median of the three. Each prediction is rescaled with one
+factor for the whole date to the observed mean, so that the maps compare
+distributions. Over the whole map, the correlation with the observation is
+0.49 for the transferred network, 0.43 for the RF and 0.67 for the network
+trained in Izas. The transferred network reproduces the local features
+that the terrain explains, such as the drifts along the gullies, but both
+transferred models share an error at the scale of the basin: they place
+too much snow in the centre of the area and too little in the south-east.
+This part of the distribution, which depends on how snow is redistributed
+across the whole basin, is learned only by the network trained there.
 
 Figure~\ref{fig:maps} shows two destination tiles per direction, chosen by
 a rule fixed in advance: the tiles at the median (P50) and at the 25th percentile
