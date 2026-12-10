@@ -80,10 +80,12 @@ def pm_txt(v):
     return None if v is None else f'{v.mean():.3f}\\pm{v.std(ddof=1):.3f}'
 
 
-def chk_lit(nombre, lit, sec, ctx=None):
+def chk_lit(nombre, lit, sec, ctx=None, sin_negrita=False):
     """Busca el literal (ya formateado) en la seccion. ctx: frase con {}
     donde va el literal, para anclarlo a una frase concreta."""
     t = texto(sec)
+    if sin_negrita and t is not None:
+        t = re.sub(r'\\textbf\{([^{}]*)\}', r'\1', t)
     if lit is None or t is None:
         res['PEND'] += 1
         print(f'PEND   {nombre}')
@@ -339,7 +341,7 @@ def main():
             o, e = G.loc[(g, 'observado')], G.loc[(g, 'estaciones')]
             fila = ' & '.join([etiq, tx(o.r2_medio_fechas), f'{o.mae:.3f}', tx(e.r2_medio_fechas),
                                f'{e.mae:.3f}', f'{e.sesgo:.3f}'])
-            chk_lit(f'tab:stations {g}', fila, R)
+            chk_lit(f'tab:stations {g}', fila, R, sin_negrita=True)
         # texto 5.6
         e, o = G.loc[('ec_izas_B', 'estaciones')], G.loc[('ec_izas_B', 'observado')]
         chk_lit('5.6 red B MAE estaciones', f'{e.mae:.3f}', R, ctx='an MAE of {}\\,m, against')
