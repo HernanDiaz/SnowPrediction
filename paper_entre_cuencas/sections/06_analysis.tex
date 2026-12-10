@@ -1,6 +1,26 @@
 \section{Discussion}
 \label{sec:analysis}
 
+\subsection{Overall picture}
+\label{subsec:overall}
+
+Taken together, the results follow the amount of information about the
+destination basin that each model receives. The joint network, trained on
+surveys of both basins, is at the level of or above the base network
+trained in the destination basin alone ($\rt$ 0.833 against 0.819 in Izas
+and 0.728 against 0.694 in Davos). Both are well above the transferred
+network, which receives no snow information from the destination and loses
+about 0.2 of correlation. The networks are above the RF trained on the
+same data in all comparisons but one. Within each basin the network is
+ahead of the RF on all metrics (Table~\ref{tab:within}). Across basins the
+transferred network is ahead on the metrics of the spatial distribution in
+both directions, and on the main metric from Davos to Izas; the RF is ahead
+only in the error in metres, for the reason given in
+Section~\ref{subsec:amplitude}. The exception is the main metric from Izas
+to Davos, where network and RF are level (0.497 against 0.503). This is the
+direction in which the origin basin is the smaller and less varied of the
+two (Section~\ref{subsec:asym}).
+
 \subsection{Sensitivity analyses}
 \label{subsec:sens}
 
@@ -30,7 +50,10 @@ loses little in Izas: $0.447\pm0.018$ against 0.465 (validation data), still
 above the Davos RF (0.415) in all three seeds. With the same training size,
 the \DtoI{} network stays above the RF and the \ItoD{} network stays below
 it (0.497 against 0.503); the size of the training set does not explain
-the asymmetry between the two directions.
+the asymmetry between the two directions. Because the 1\,074 tiles are
+drawn from the whole of Davos, they keep the variety of its terrain: the
+test rules out the number of tiles, not the variety of the terrain seen in
+training.
 
 \subsection{What the transferred networks use}
 \label{subsec:importance}
@@ -82,7 +105,7 @@ each network carries to the other basin is therefore mostly its use of the
 \label{subsec:asym}
 
 The \DtoI{} network is ahead of the RF and the \ItoD{} network is not.
-The size of the training set does not explain this difference
+The number of training tiles does not explain this difference
 (Section~\ref{subsec:sens}): with the same number of tiles, the ordering
 of each direction is unchanged. The channel importances suggest an
 explanation in what each network learns. The Izas network takes a part of
@@ -97,7 +120,13 @@ learns its pattern from the terrain, which is what transfers. The training
 data point the same way: Davos covers 35 to 251\,km$^2$ on five dates, and
 Izas 1.9 to 7.1\,km$^2$ on 15 dates, so
 the Izas network sees few distinct terrain configurations and many
-repetitions of them. These explanations
+repetitions of them. The surveyed area of Izas also spans a much narrower
+range of elevation: 1716 to 2312\,m, with 90\% of it between 1784 and
+2204\,m, against 1393 to 3230\,m and 1990 to 2814\,m in Davos (pixels
+surveyed on training or validation dates). The range of Izas lies within
+that of Davos, so the Davos network has been trained on elevations like
+those it meets in Izas, while the Izas network meets in Davos elevations,
+and the terrain that goes with them, that it has never seen. These explanations
 are consistent with the results but are not tested separately; with two
 basins, the direction of the asymmetry cannot be attributed to a single
 property of either one.
@@ -169,9 +198,13 @@ metres to expect at each pixel, and are reported for that reason.
   not transfer between mountain ranges in general.
   \item Davos has one survey per season (ten dates); Izas has many dates in
   a small area. The two basins differ in more than climate.
-  \item The level is not evaluated in Izas, where no reliable independent
-  level is available for all years; the conclusions on the level rest on
-  Davos only.
+  \item The network gives the distribution of snow but not its level: the
+  transferred network predicts the level of its origin basin
+  (Section~\ref{subsec:res_main}). A map in metres of an unsurveyed basin
+  therefore needs the level from another source, and this study tests
+  only one, the automatic stations of Davos. The level is not evaluated
+  in Izas, where no reliable independent level is available for all
+  years; the conclusions on the level rest on Davos only.
   \item Three seeds per configuration: in the \DtoI{} direction the
   advantage of the network over the RF (0.034) is of the same order as the
   spread between seeds (0.025), and a single seed can fall below the best
