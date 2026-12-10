@@ -16,7 +16,9 @@ predict HS maps from terrain and satellite inputs
 \citep{revuelto2020,daudt2023,betato2025mapunet}. The deep networks work at
 5 to 10\,m, and 1\,m maps still come only from the surveys themselves. All
 these models are trained and evaluated in the same basin, on new dates over surveyed terrain or on new
-areas of the same region. Examples of transfer to another site are few
+areas of the same region, and an RF trained on terrain descriptors could
+not reproduce the HS distribution at sites outside its training
+\citep{revuelto2020}. Examples of transfer to another site are few
 and at coarser resolution, such as a neural network on Sentinel-1
 interferometry at about 80\,m \citep{yadav2026} (Section~\ref{sec:related}).
 At 1\,m, no network has been tested in a basin that has never been
@@ -52,7 +54,11 @@ level would have to be estimated, from stations. If it does not, the size
 of the loss tells how much the surveys of the destination basin are
 needed. We test this between two basins with repeated 1\,m HS maps and very
 different settings, Davos in the Swiss Alps and Izas in the Central
-Pyrenees, in both directions. The research questions are:
+Pyrenees, in both directions. The network is not new: it follows the
+U-Net adaptation of MAPunet \citep{betato2025mapunet}, with settings fixed
+in earlier work and used unchanged (Section~\ref{subsec:hyper}). The
+subject of the study is whether the pattern learned by such a network
+transfers, not which architecture predicts HS best. The research questions are:
 \begin{enumerate}
   \item[RQ1.] Can a deep network predict HS maps at 1\,m from terrain and
   satellite inputs alone, within a surveyed basin?
@@ -72,17 +78,18 @@ The main contributions of this work are:
   bidirectional transfer experiment between the Alps and the Pyrenees,
   against baselines on identical inputs, with test seasons held out and
   evaluated once after all models were fixed.
-  \item \textbf{Pattern--level separation.} An evaluation with a
-  main metric that ignores the level, and errors in metres given the
-  observed level or the level from automatic stations,
-  against an RF on identical inputs and the best single channel.
+  \item \textbf{Pattern--level separation.} An evaluation that
+  separates the distribution of snow from its level: a main metric that
+  ignores the level, metrics of the spatial distribution, and
+  errors in metres given the observed level or the level from automatic
+  stations.
   \item \textbf{Analysis of the transfer.} Within-basin references under
   temporal and spatial splits, level-free and joint training, sensitivity
   to tiling and training size, and
   channel-group permutation importance.
-  \item \textbf{Pattern combined with station levels.} A demonstration of
-  the transferred pattern rescaled with the level given by automatic
-  weather stations in Davos.
+  \item \textbf{Pattern combined with station levels.} A test of the
+  transferred pattern rescaled with the level given by automatic weather
+  stations in Davos, with the network trained in Davos as reference.
 \end{itemize}
 
 The remainder of the manuscript is organised as follows.
