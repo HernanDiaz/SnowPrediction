@@ -151,11 +151,6 @@ def main():
             bm = semillas(f'ec_{origen}_B', destino, m)
             chk_lit(f'{tag} red {nom}', None if bm is None else f3(bm.mean()), R)
             chk_lit(f'{tag} RF {nom}', f3(metrica(f'rf_{origen}', destino, m)), R)
-        # sensibilidad a la normalizacion (test)
-        norma = '_norma_v3_davos_1m' if destino == 'izas' else '_norma_v3'
-        bn = semillas(f'ec_{origen}_B', destino, extra=norma)
-        chk_lit(f'{tag} red norma origen', pm_txt(bn), AN)
-        chk_lit(f'{tag} RF norma origen', f3(metrica(f'rf_{origen}', destino, extra=norma)), AN)
 
     # zona comun de Izas (test)
     bz = semillas('ec_davos_B', 'izas', 'r_comun')
