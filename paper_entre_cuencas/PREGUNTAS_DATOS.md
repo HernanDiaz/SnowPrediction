@@ -18,15 +18,25 @@ Cada pregunta tiene su `\todo{}` en el texto (naranja en el PDF).
    tabla de fuentes `tab:sources`)
 5. **Disponibilidad de los datos.** ¿Bajo petición, repositorio con DOI, o
    según el acuerdo con IPE-CSIC? (`03_data.tex` y "Code and data
-   availability" en `main.tex`)
-6. **Agradecimientos y financiación** de las campañas de Izas (proyectos a
+   availability" en `main.tex`). Opciones, de mejor a peor para la revisión:
+   - que él deposite los mapas de HS y el MDE en DIGITAL.CSIC (u otro
+     repositorio con DOI) y los citemos;
+   - depositar solo lo que autorice (p. ej. un subconjunto o mapas
+     remuestreados);
+   - "available on request from IPE-CSIC".
+   Si ya están publicados en algún repositorio, el DOI para citarlo.
+6. **Derivados que queremos publicar en Zenodo** junto al código: ¿podemos
+   incluir los pesos de las redes entrenadas con datos de Izas y las métricas
+   por tesela y fecha en Izas (CSV, sin mapas)? No pensamos subir teselas ni
+   predicciones completas.
+7. **Agradecimientos y financiación** de las campañas de Izas (proyectos a
    mencionar). (`main.tex`, Acknowledgments)
 
 ## Davos (resuelto con la ficha de EnviDat y Bührle et al. 2023)
 
-7. Mapas 2022-2026: pertenecen al mismo conjunto de EnviDat
+8. Mapas 2022-2026: pertenecen al mismo conjunto de EnviDat
    (doi:10.16904/envidat.418), pero ni la ficha ni el artículo dan su
    precisión; el texto lo dice así. Si el SLF tiene una evaluación de esos
    años, se podría citar.
-8. Superficie sin nieve: modelo del terreno de un láser aerotransportado de
+9. Superficie sin nieve: modelo del terreno de un láser aerotransportado de
    verano de 2020 (ficha de EnviDat). Resuelto.
