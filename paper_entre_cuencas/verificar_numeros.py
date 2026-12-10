@@ -315,28 +315,12 @@ def main():
         v = [por_fecha(f'{prefijo}_s{s}', destino, col) for s in SEEDS]
         return None if any(x is None for x in v) else pd.concat(v, axis=1).mean(axis=1)
 
-    net, rf = red_fecha('ec_davos_B', 'izas', 'r'), por_fecha('rf_davos', 'izas', 'r')
-    if net is not None and rf is not None:
-        num = {6: 'six', 7: 'seven', 8: 'eight'}
-        chk_lit('bydate D->I fechas red>RF / total',
-                f'on {num.get(int((net > rf).sum()), "?")} of the {num.get(len(net), "?")} Izas test dates', R)
-        peor = sorted(net.index[net <= rf])
-        chk_bool(f'bydate D->I fechas con red <= RF = 4 marzo y 13 mayo 2026: {peor}',
-                 peor == ['20260304', '20260513'])
-        mp = red_fecha('ec_davos_B', 'izas', 'media_pred'); mo = por_fecha('rf_davos', 'izas', 'media_obs')
-        chk_lit('bydate D->I pred min-max', f'between {mp.min():.2f} and {mp.max():.2f}', R)
-        chk_lit('bydate D->I obs min-max', f'between {mo.min():.2f} and {mo.max():.2f}', R)
-        chk_bool('bydate D->I prediccion maxima y obs minima en dic o mayo',
-                 mp.idxmax()[4:6] in ('12', '05') and mo.idxmin()[4:6] in ('12', '05'))
+    mp = red_fecha('ec_davos_B', 'izas', 'media_pred'); mo = por_fecha('rf_davos', 'izas', 'media_obs')
+    if mp is not None and mo is not None:
+        chk_lit('D->I media predicha min-max', f'between {mp.min():.2f} and{chr(10)}{mp.max():.2f}'.replace(chr(10), ' '), R)
+        chk_lit('D->I media observada min-max', f'between {mo.min():.2f} and {mo.max():.2f}', R)
     else:
-        chk_lit('bydate D->I', None, R)
-    net, rf = red_fecha('ec_izas_B', 'davos', 'r'), por_fecha('rf_izas', 'davos', 'r')
-    if net is not None and rf is not None:
-        for d_ in net.index:
-            sep = ' against ' if d_[:4] != '2026' else ' and '
-            chk_lit(f'bydate I->D {d_} red / RF', f'{net[d_]:.3f}{sep}{rf[d_]:.3f}', R)
-    else:
-        chk_lit('bydate I->D', None, R)
+        chk_lit('D->I medias por fecha', None, R)
 
     # --- 5.6 nivel de estaciones (Izas -> Davos, test) --------------------
     pe = os.path.join(RES, 'nivel_estaciones_test.csv')

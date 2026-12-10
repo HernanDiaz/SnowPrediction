@@ -89,9 +89,10 @@ concentrated in a few of them (Fig.~\ref{fig:rdist}): its per-tile $r$,
 averaged over the seeds, exceeds that of the RF in 60\% of the 423 test
 tiles of Izas. In the \ItoD{} direction the difference is centred near
 zero and the network is ahead in 48\% of the 2\,804 tiles of Davos. In both
-basins the per-tile distributions of the transferred models overlap
-widely, and the network trained in the destination basin lies clearly
-above all of them.
+basins the network trained in the destination basin lies clearly above
+all the transferred models. By this metric the pattern therefore
+transfers from Davos to Izas but not from Izas to Davos;
+Section~\ref{subsec:asym} discusses why.
 
 \begin{figure}[t]
   \centering
@@ -105,41 +106,45 @@ above all of them.
   \label{fig:rdist}
 \end{figure}
 
-By date (Fig.~\ref{fig:bydate}a, b), the \DtoI{} network is above the RF
-on six of the eight Izas test dates, from December 2025 to May 2026, and
-below it on 4 March and 13 May 2026. In Davos the \ItoD{} network is above
-the RF in 2024 (0.572 against 0.561), below it in 2025 (0.441 against
-0.469) and equal in 2026 (0.480 and 0.478). The mean snow depth that the
-transferred models predict is that of the origin basin
-(Fig.~\ref{fig:bydate}c): in Izas, the \DtoI{} network predicts between
-1.20 and 2.14\,m on dates with an observed mean between 0.54 and 2.44\,m,
-and it does not follow the seasonal course of the observations; its
-highest predictions fall in December and May, when the observed snowpack
-is thinnest. This is why the metres are evaluated after a level correction
+The mean HS that the transferred network predicts is that of the origin
+basin: in Izas, the \DtoI{} network predicts a mean between 1.20 and
+2.14\,m on dates with an observed mean between 0.54 and 2.44\,m, and it
+does not follow the seasonal course of the observations. This is why the
+metres are evaluated after a level correction
 (Sections~\ref{subsec:res_secondary} and~\ref{subsec:res_stations}).
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{fig06_by_date.pdf}
-  \caption{Results by survey date in each destination basin (test data).
-  (a, b) Mean per-tile correlation $r$. (c, d) Mean observed HS and mean
-  predicted HS before level correction. Networks: mean over three seeds.}
-  \label{fig:bydate}
-\end{figure}
 
 \subsection{Secondary metrics}
 \label{subsec:res_secondary}
 
 The secondary metrics split into two groups (Table~\ref{tab:secondary}).
 Those that compare the spatial distribution of HS favour the transferred
-network in both directions: \SPAEF{} (\DtoI{} 0.379 against 0.315 for the
+network in both directions (Fig.~\ref{fig:secondary}a, b): \SPAEF{} (\DtoI{} 0.379 against 0.315 for the
 RF; \ItoD{} 0.363 against 0.313) and $\rt$ on coarser grids and on the
 common area of Izas, described below. Those that measure the error in
 metres at each pixel, after both models are given the observed level of
 the date, favour the RF: $R^2$ (0.215 against 0.240; 0.223 against 0.318)
-and MAE (0.708 against 0.688\,m; 0.555 against 0.525\,m).
-Section~\ref{subsec:amplitude} explains why the two groups disagree and
-why the first is the relevant one for an unsurveyed basin.
+and MAE (0.708 against 0.688\,m; 0.555 against 0.525\,m). The two
+models also differ in how much of the observed variability they
+reproduce: the ratio $\alpha$ of the predicted to the observed
+coefficient of variation of each tile, one of the terms of \SPAEF{}, is
+closer to one for the network than for the RF in both directions
+(Fig.~\ref{fig:secondary}c). Section~\ref{subsec:amplitude} explains how
+this produces the disagreement between the two groups and why the first
+is the relevant one for an unsurveyed basin.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig06_secondary.pdf}
+  \caption{Metrics of the spatial distribution of HS in the destination
+  basin (test data) for the transferred base network (mean over three
+  seeds) and the RF of the origin basin. (a, b) Mean over tiles of
+  \SPAEF{} and of the per-tile correlation at 1, 5 and 10\,m and on the
+  common area of Izas. (c) Per-tile ratio $\alpha$ of the predicted to the
+  observed coefficient of variation (CV), all seeds; box, interquartile
+  range; line, median; whiskers, 5th and 95th percentiles; dashed line,
+  $\alpha=1$.}
+  \label{fig:secondary}
+\end{figure}
 
 To test whether the comparison depends on the 1\,m resolution, $\rt$ is
 also computed after averaging observed and predicted HS over blocks of
