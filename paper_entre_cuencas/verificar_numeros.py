@@ -336,8 +336,8 @@ def main():
             return f'${v:.3f}$' if v < 0 else f'{v:.3f}'
 
         # tabla tab:stations, fila a fila
-        for g, etiq in (('plano', 'Flat map (level only)'), ('rf_izas', 'RF of Izas'),
-                        ('ec_izas_B', 'Base network of Izas'), ('ec_davos_B', 'Base network of Davos')):
+        for g, etiq in (('plano', 'Flat map (level only)'), ('rf_izas', 'RF trained in Izas'),
+                        ('ec_izas_B', 'Network trained in Izas'), ('ec_davos_B', 'Network trained in Davos')):
             o, e = G.loc[(g, 'observado')], G.loc[(g, 'estaciones')]
             fila = ' & '.join([etiq, tx(o.r2_medio_fechas), f'{o.mae:.3f}', tx(e.r2_medio_fechas),
                                f'{e.mae:.3f}', f'{e.sesgo:.3f}'])

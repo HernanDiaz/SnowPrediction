@@ -245,13 +245,15 @@ seeds. The same holds on the validation data ($0.628\pm0.002$ in Izas and
 $0.702\pm0.014$ in Davos, against 0.600 and 0.687 for the base network).
 \begin{table}[!t]
   \centering
-  \caption{Snow depth in metres in Davos with the level of each date taken
-  from the survey (observed) or from the IMIS stations, \ItoD{}, test data
+  \caption{Snow depth in metres predicted in Davos by models trained in Izas and,
+  as a reference, in Davos, with the level of each date taken from the
+  survey (observed) or from the IMIS stations of Davos; test data
   (three dates). Bias, mean of prediction minus observation. Networks: mean
   over three seeds. Best value among the models that use no survey of
   Davos in bold.}
   \label{tab:stations}
   \small
+  \setlength{\tabcolsep}{4pt}
   \begin{tabular}{lccccc}
     \toprule
     & \multicolumn{2}{c}{Observed level} & \multicolumn{3}{c}{Station level} \\
@@ -259,10 +261,10 @@ $0.702\pm0.014$ in Davos, against 0.600 and 0.687 for the base network).
     Model & $R^2$ & MAE (m) & $R^2$ & MAE (m) & Bias (m) \\
     \midrule
     Flat map (level only) & $-0.030$ & 0.670 & $-0.037$ & 0.704 & \textbf{0.165} \\
-    RF of Izas & \textbf{0.309} & \textbf{0.525} & \textbf{0.240} & \textbf{0.570} & 0.205 \\
-    Base network of Izas & 0.232 & 0.550 & 0.062 & 0.623 & 0.223 \\
+    RF trained in Izas & \textbf{0.309} & \textbf{0.525} & \textbf{0.240} & \textbf{0.570} & 0.205 \\
+    Network trained in Izas & 0.232 & 0.550 & 0.062 & 0.623 & 0.223 \\
     \midrule
-    Base network of Davos & 0.552 & 0.418 & 0.408 & 0.495 & 0.243 \\
+    Network trained in Davos & 0.552 & 0.418 & 0.408 & 0.495 & 0.243 \\
     \bottomrule
   \end{tabular}
 \end{table}
