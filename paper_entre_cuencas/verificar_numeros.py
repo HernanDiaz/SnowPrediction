@@ -352,6 +352,10 @@ def main():
         chk_lit('5.6 RF estaciones', f'{rf.mae:.3f}\\,m, $R^2={rf.r2_medio_fechas:.3f}$', R)
         dv = G.loc[('ec_davos_B', 'estaciones')]
         chk_lit('5.6 red Davos estaciones', f'{dv.mae:.3f}\\,m and $R^2={dv.r2_medio_fechas:.3f}$', R)
+        dvo = G.loc[('ec_davos_B', 'observado')]
+        chk_lit('5.6 red Davos observado', f'{dvo.mae:.3f}' + chr(92) + ',m and ' + f'{dvo.r2_medio_fechas:.3f} with the observed', R)
+        chk_bool(f'5.6 red Davos: estaciones suman ~0.08 m de MAE ({dv.mae - dvo.mae:.3f})', round(dv.mae - dvo.mae, 2) == 0.08)
+        chk_lit('conclusiones red Davos MAE obs -> est', f'from {dvo.mae:.2f} to {dv.mae:.2f}' + chr(92) + ',m', C)
         chk_bool('5.6 RF mejor que la red con estaciones y con observado',
                  rf.mae < e.mae and G.loc[('rf_izas', 'observado'), 'mae'] < o.mae)
         # conclusiones y resumen

@@ -274,7 +274,11 @@ $0.702\pm0.014$ in Davos, against 0.600 and 0.687 for the base network).
 
 Table~\ref{tab:stations} gives the maps in metres obtained in Davos when
 the level of each date comes from the survey (the best possible level) and
-from the IMIS stations, which are available without a survey. The main
+from the IMIS stations, which are available without a survey. Only Davos
+has stations that give a level on every survey date, so the test is made
+in the \ItoD{} direction, the one in which the transferred pattern is
+weaker (Section~\ref{subsec:res_main}); the network trained in Davos shows
+what the station level gives with a good pattern. The main
 metric ignores the level, so the maps in metres are evaluated with $R^2$
 and MAE; with the observed level these measure the distribution alone,
 and with the station level they measure the complete map.
@@ -283,15 +287,16 @@ The stations overestimate the mean HS of the surveyed area on all three
 test dates: 2.29 against 1.96\,m in 2024, 0.93 against 0.75\,m in 2025 and
 1.42 against 1.19\,m in 2026. With the station level all models therefore
 overestimate HS, with a bias between 0.17 (flat map) and 0.25\,m, and their
-errors grow.
+errors grow. With the station level, the network trained in Davos reaches
+0.495\,m and $R^2=0.408$, against 0.418\,m and 0.552 with the observed
+level: even with a good pattern, the station level adds about 0.08\,m to
+the MAE.
 
-With the station level, the network transferred from Izas gives maps with
-an MAE of 0.623\,m, against 0.704\,m for a flat map at the same level. The
-transferred pattern thus reduces the error of the level alone, but explains
-little of the variation within each date ($R^2=0.062$). The RF of Izas
-does better (0.570\,m, $R^2=0.240$), as with the observed level. The
-network trained in Davos, with the same station level, reaches 0.495\,m and
-$R^2=0.408$.
+The pattern transferred from Izas, weaker from the start, gives with the
+station level an MAE of 0.623\,m, against 0.704\,m for a flat map at the
+same level. It reduces the error of the level alone but explains little of
+the variation within each date ($R^2=0.062$). The RF of Izas does better
+(0.570\,m, $R^2=0.240$), as with the observed level.
 
 The station level calibrated with earlier surveys of Davos
 (Section~\ref{subsec:stations_method}) gives 1.95, 0.76 and 1.20\,m, close
