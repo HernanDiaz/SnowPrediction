@@ -448,24 +448,32 @@ def main():
     G = [('topo1', 'Terrain 1\\,m'), ('sx', '$S_x$'), ('topo5', 'Terrain 5\\,m'),
          ('sat_nieve', 'Satellite snow'), ('sat_nubes', 'Satellite clouds')]
     cols = [('ec_izas_B', 'izas'), ('ec_izas_B', 'davos'), ('ec_davos_B', 'davos'), ('ec_davos_B', 'izas')]
-    def neg(s):
-        if s == '-0.000':
-            return '0.000'
-        return f'${s}$' if s.startswith('-') else s
-    for g, et in G:
-        celdas = []
+    D = {}
+    for g, _ in G:
         for pre, d in cols:
-            b = semillas(pre, d, split='val')
-            p = semillas(pre, d, split='val', extra=f'_perm_{g}')
-            if b is None or p is None:
-                celdas = None
-                break
-            v = b - p
-            celdas.append(f'{neg(f"{v.mean():.3f}")}~$\\pm$~{v.std(ddof=1):.3f}')
-        chk_lit(f'importancia {g}', None if celdas is None else et + ' & ' + ' & '.join(celdas), AN)
-    base = [semillas(pre, d, split='val') for pre, d in cols]
-    chk_lit('importancia, fila sin permutar', None if any(b is None for b in base)
-            else 'without permutation & ' + ' & '.join(f'{b.mean():.3f}' for b in base), AN)
+            bb = semillas(pre, d, split='val')
+            pp = semillas(pre, d, split='val', extra=f'_perm_{g}')
+            D[(g, pre, d)] = None if bb is None or pp is None else float((bb - pp).mean())
+    if any(v is None for v in D.values()):
+        chk_lit('importancia (fig. 8)', None, AN)
+    else:
+        I = lambda g, o, d: D[(g, f'ec_{o}_B', d)]
+        chk_bool('importancia: terreno 1 m el mayor en las cuatro columnas',
+                 all(I('topo1', o, d) == max(I(g, o, d) for g, _ in G)
+                     for o, d in (('izas', 'izas'), ('izas', 'davos'), ('davos', 'davos'), ('davos', 'izas'))))
+        chk_bool('importancia: red Izas usa 5 m y nieve sat en Izas (>0.05), poco en Davos (<0.05)',
+                 I('topo5', 'izas', 'izas') > 0.05 and I('sat_nieve', 'izas', 'izas') > 0.05
+                 and I('topo5', 'izas', 'davos') < 0.05 and I('sat_nieve', 'izas', 'davos') < 0.05)
+        chk_bool('importancia: red Davos usa Sx y 5 m en Davos (>0.1), mucho menos en Izas (<0.05)',
+                 I('sx', 'davos', 'davos') > 0.1 and I('topo5', 'davos', 'davos') > 0.1
+                 and I('sx', 'davos', 'izas') < 0.05 and I('topo5', 'davos', 'izas') < 0.05)
+        chk_bool('importancia: nieve sat nada a red Davos en Davos (<0.01), poco en Izas (<0.05)',
+                 I('sat_nieve', 'davos', 'davos') < 0.01 and I('sat_nieve', 'davos', 'izas') < 0.05)
+        chk_bool('importancia: nubes < 0.01 en todas',
+                 all(D[('sat_nubes', pre, d)] < 0.01 for pre, d in cols))
+        chk_lit('importancia nieve sat Davos/Izas en 7.4',
+                f"worth {I('sat_nieve', 'davos', 'davos'):.3f} to the Davos network in Davos and "
+                f"{I('sat_nieve', 'izas', 'izas'):.3f} to", AN)
     chk_bool('sin \\pend en el articulo', all('\\pend{' not in (texto(s) or '')
              for s in ('00_abstract.tex', '01_introduction.tex', R, AN, C)))
 

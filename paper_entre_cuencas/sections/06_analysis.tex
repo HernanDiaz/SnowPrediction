@@ -47,43 +47,28 @@ training.
 The importance of each group of input channels is measured by permutation:
 the channels of the group are replaced by those of another tile of the same
 set (one fixed permutation), and the importance is the resulting drop in
-$\rt$. Table~\ref{tab:importance} gives it for the networks of each basin,
+$\rt$. Figure~\ref{fig:importance} gives it for the networks of each basin,
 in their own basin and in the other one (validation data). As a check of
 the procedure, the best single channel (1\,m TPI) applied to Izas falls
 from 0.391 to 0.002 when the 1\,m terrain group is permuted and is
 unchanged when $S_x$ is permuted.
 
-\begin{table}[t]
+\begin{figure}[!t]
   \centering
-  \caption{Drop in $\rt$ when each channel group is permuted (validation
-  data; mean $\pm$ standard deviation over three seeds).}
-  \label{tab:importance}
-  \footnotesize
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{lcccc}
-    \toprule
-    & \multicolumn{2}{c}{Izas network} & \multicolumn{2}{c}{Davos network} \\
-    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-    Group & in Izas & in Davos & in Davos & in Izas \\
-    \midrule
-    Terrain 1\,m & 0.369~$\pm$~0.011 & 0.364~$\pm$~0.020 & 0.458~$\pm$~0.010 & 0.235~$\pm$~0.012 \\
-    $S_x$ & 0.067~$\pm$~0.013 & 0.054~$\pm$~0.006 & 0.158~$\pm$~0.036 & 0.041~$\pm$~0.008 \\
-    Terrain 5\,m & 0.130~$\pm$~0.011 & 0.041~$\pm$~0.011 & 0.142~$\pm$~0.038 & 0.035~$\pm$~0.002 \\
-    Satellite snow & 0.083~$\pm$~0.006 & 0.004~$\pm$~0.000 & 0.002~$\pm$~0.000 & 0.035~$\pm$~0.010 \\
-    Satellite clouds & 0.007~$\pm$~0.005 & $-0.003$~$\pm$~0.003 & 0.000~$\pm$~0.004 & 0.005~$\pm$~0.004 \\
-    \midrule
-    $\rt$ without permutation & 0.600 & 0.493 & 0.687 & 0.465 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+  \includegraphics{fig08_importance.pdf}
+  \caption{Drop in $\rt$ when each channel group is permuted, for the
+  network of each basin in its own basin and in the other one (validation
+  data; mean and standard deviation over three seeds).}
+  \label{fig:importance}
+\end{figure}
 
 Both networks rely mainly on the 1\,m terrain, in their own basin and in
-the other one. The rest differs between the basins. In Izas, the network
-of Izas also uses the 5\,m terrain and the satellite snow channels; in
-Davos, these two groups contribute little to either network, and the
-satellite snow channels nothing even to the network trained there. The
-Davos network uses $S_x$ and the 5\,m terrain in its own basin, and much
-less in Izas. The satellite cloud channels contribute to no network. What
+the other one. The rest differs between the basins. The Izas network
+also uses the 5\,m terrain and the satellite snow channels in Izas, but in
+Davos these two groups contribute little to it. The Davos network uses
+$S_x$ and the 5\,m terrain in its own basin and much less in Izas; the
+satellite snow channels contribute nothing to it in Davos and little in
+Izas. The satellite cloud channels contribute to no network. What
 each network carries to the other basin is therefore mostly its use of the
 1\,m terrain.
 
@@ -130,12 +115,23 @@ and satellite snow channels that hardly vary between them, because the
 basin was almost fully snow-covered on every survey
 (Section~\ref{subsec:asym}). The channel importances agree: the satellite
 snow channels are worth 0.002 to the Davos network in Davos and 0.083 to
-the Izas network in Izas (Table~\ref{tab:importance}). Errors in the level
+the Izas network in Izas (Fig.~\ref{fig:importance}). Errors in the level
 of each date would then disturb the learning of the pattern, which would
 also explain why the base network varies much more between seeds in Davos than
 the relative network ($\pm0.034$ against $\pm0.001$). In Izas, with 15
 training dates and satellite channels that change between them, the level
 is easier to estimate and removing it changes little.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics{fig09_variability.pdf}
+  \caption{Per-tile ratio $\alpha$ of the predicted to the observed
+  coefficient of variation (CV) for the transferred network (three seeds)
+  and the RF of the origin basin (test data). Box, interquartile range;
+  line, median; whiskers, 5th and 95th percentiles; dashed line,
+  $\alpha=1$.}
+  \label{fig:alpha}
+\end{figure}
 
 \subsection{Pattern against amplitude}
 \label{subsec:amplitude}
@@ -146,7 +142,8 @@ reward the arrangement of high and low values; this $R^2$ also
 penalises the amplitude of the deviations from the mean. Decomposing
 \SPAEF{} tile by tile shows where the two rankings part. Both models
 produce smoother maps than the observations, with a ratio $\alpha$ of the
-predicted to the observed coefficient of variation below one in most tiles,
+predicted to the observed coefficient of variation below one in most tiles
+(Fig.~\ref{fig:alpha}),
 but the RF smooths much more: median $\alpha$ is 0.567 for the RF and
 0.771 for the network in \DtoI{}, and 0.608 against 0.894 in \ItoD{}
 (test data). The histogram term is also higher for the network (medians
