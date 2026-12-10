@@ -163,6 +163,16 @@ against 0.605 for the RF.
   \end{tabular}
 \end{table}
 
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{fig07_prediction_maps.pdf}
+  \caption{Observed HS and predictions for two test tiles of each
+  destination basin: transferred network, RF of the origin basin and
+  network trained in the destination basin. One colour scale per row;
+  white, no data.}
+  \label{fig:maps}
+\end{figure}
+
 \subsection{Loss relative to the destination basin}
 \label{subsec:res_h3}
 
@@ -173,8 +183,8 @@ with the observed level, $R^2$ falls from 0.594 to 0.215 in Izas and from 0.552
 to 0.223 in Davos (Tables~\ref{tab:within} and~\ref{tab:secondary}).
 
 Figure~\ref{fig:maps} shows two destination tiles per direction, chosen by
-a rule fixed in advance: the tiles at the median and at the 25th percentile
-of the per-tile $r$ of the transferred network, among tiles with at least
+a rule fixed in advance: the tiles at the median (P50) and at the 25th percentile
+(P25) of the per-tile $r$ of the transferred network, among tiles with at least
 90\% valid pixels, with the seed whose mean $r$ is the median of the three.
 Predictions are rescaled to the observed mean of the tile, so that the
 maps compare patterns. The transferred network places the main
@@ -186,17 +196,6 @@ smooth bands. In the four tiles shown the RF has a higher $r$ than the
 transferred network; single tiles vary widely, and on average the network
 is ahead in 60\% of the Izas tiles (Fig.~\ref{fig:rdist}).
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{fig07_prediction_maps.pdf}
-  \caption{Observed HS and predictions for two test tiles of each
-  destination basin: transferred network, RF trained in the origin basin,
-  and network trained in the destination basin. P50 and P25, tiles at the
-  median and 25th percentile of the per-tile $r$ of the transferred
-  network. Predictions rescaled to the observed tile mean; one colour scale
-  per row; $r$, per-tile correlation; white, no data.}
-  \label{fig:maps}
-\end{figure}
 
 \subsection{Relative and joint networks}
 \label{subsec:res_h4}
