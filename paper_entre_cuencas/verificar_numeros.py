@@ -156,19 +156,6 @@ def main():
         bn = semillas(f'ec_{origen}_B', destino, extra=norma)
         chk_lit(f'{tag} red norma origen', pm_txt(bn), AN)
         chk_lit(f'{tag} RF norma origen', f3(metrica(f'rf_{origen}', destino, extra=norma)), AN)
-        # epoca _last (validacion)
-        pl = [carpeta(f'ec_{origen}_B_s{s}_last', destino, 'val') for s in SEEDS]
-        if all(os.path.exists(p) for p in pl):
-            bl = np.array([metrica(f'ec_{origen}_B_s{s}_last', destino, split='val') for s in SEEDS])
-            chk_lit(f'{tag} _last media±sd', pm_txt(bl), AN)
-        else:
-            chk_lit(f'{tag} _last', None, AN)
-        pl = [carpeta(f'ec_{origen}_B_s{s}_last', origen, 'val') for s in SEEDS]
-        if all(os.path.exists(p) for p in pl):
-            v = np.array([metrica(f'ec_{origen}_B_s{s}_last', origen, split='val') for s in SEEDS])
-            chk_lit(f'{origen} propia _last media', f3(v.mean()), AN, ctx='$\\rightarrow${}')
-        else:
-            chk_lit(f'{origen} propia _last', None, AN)
 
     # zona comun de Izas (test)
     bz = semillas('ec_davos_B', 'izas', 'r_comun')

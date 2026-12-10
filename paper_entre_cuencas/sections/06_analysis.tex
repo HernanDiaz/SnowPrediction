@@ -24,14 +24,6 @@ two (Section~\ref{subsec:asym}).
 \subsection{Sensitivity analyses}
 \label{subsec:sens}
 
-\paragraph{Epoch} With the weights of the last epoch instead of best-val,
-on the validation data, the transferred networks lose a little (\DtoI{}
-$0.448\pm0.006$, \ItoD{} $0.488\pm0.004$) while the same networks gain in
-their own basin (Davos 0.687$\rightarrow$0.740, Izas
-0.600$\rightarrow$0.625). Longer training fits the origin basin better and
-transfers slightly worse. The ranking of network and RF in each direction
-does not change.
-
 \paragraph{Normalisation} Normalising the destination inputs with the
 constants of the origin basin lowers both models on the test data:
 \DtoI{} network $0.461\pm0.036$ and RF 0.452; \ItoD{} network
