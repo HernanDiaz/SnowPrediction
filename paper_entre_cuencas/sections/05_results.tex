@@ -64,6 +64,18 @@ $0.638\pm0.021$ in Izas and $0.606\pm0.007$ in Davos.
   \end{tabular}
 \end{table}
 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig05_r_distribution.pdf}
+  \caption{Per-tile correlation $r$ in each destination basin (test data).
+  (a, b) Best channel and RF of the origin basin, transferred base network
+  and base network trained in the destination basin (networks: mean over
+  three seeds per tile); box, interquartile range; black line, median;
+  diamond, mean; whiskers, 5th and 95th percentiles. (c, d) Per-tile
+  difference between the transferred network and the RF; red line, mean.}
+  \label{fig:rdist}
+\end{figure}
+
 \subsection{Transfer between basins}
 \label{subsec:res_main}
 
@@ -92,18 +104,6 @@ basins the network trained in the destination basin lies clearly above
 all the transferred models. By this metric the pattern therefore
 transfers from Davos to Izas but not from Izas to Davos;
 Section~\ref{subsec:asym} discusses why.
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{fig05_r_distribution.pdf}
-  \caption{Per-tile correlation $r$ in each destination basin (test data).
-  (a, b) Best channel and RF of the origin basin, transferred base network
-  and base network trained in the destination basin (networks: mean over
-  three seeds per tile); box, interquartile range; black line, median;
-  diamond, mean; whiskers, 5th and 95th percentiles. (c, d) Per-tile
-  difference between the transferred network and the RF; red line, mean.}
-  \label{fig:rdist}
-\end{figure}
 
 \subsection{Secondary metrics}
 \label{subsec:res_secondary}
