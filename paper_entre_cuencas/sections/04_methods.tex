@@ -117,8 +117,10 @@ both basins this is the 1\,m topographic position index with negative sign
 \label{subsec:variants}
 
 The network of Section~\ref{subsec:network}, trained on HS in metres, is
-called the base network; the variants below change only its target or its
-training data.
+called the base network. The base network trained in the origin basin and
+applied to the destination basin is called the transferred network; it
+was fixed as such before the experiments. The variants below change only
+the target or the training data of the base network.
 
 \paragraph{Relative network} The same architecture trained on
 $S_{b,d}=M_{b,d}/L_{b,d}$ (Eq.~\ref{eq:level_pattern}), so that it learns
@@ -138,7 +140,7 @@ split of Section~\ref{subsec:splits}.
 \subsection{Pattern combined with station level}
 \label{subsec:stations_method}
 
-A transferred network gives the pattern of HS but not its level, and in
+The transferred network gives the pattern of HS but not its level, and in
 an unsurveyed basin the level of each date has to come from another
 source. In Davos it can come from automatic stations. Each \ItoD{}
 prediction is rescaled as in Eq.~\eqref{eq:r2_level}, with the observed
