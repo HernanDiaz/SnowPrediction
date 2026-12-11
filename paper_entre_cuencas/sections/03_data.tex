@@ -92,7 +92,8 @@ and 60 days.
   \label{fig:channels}
 \end{figure}
 
-\paragraph{Terrain at 1\,m (5 channels)} The elevation model $z$ is, in Izas, a 1\,m model 	odo{origin of the Izas elevation model
+\subsubsection{Terrain at 1\,m (5 channels)}
+The elevation model $z$ is, in Izas, a 1\,m model \todo{origin of the Izas elevation model
 (e.g. airborne laser scanning, PNOA, own survey) and reference} and, in
 Davos, swissALTI3D, the elevation model of Switzerland by the Federal Office
 of Topography (swisstopo) \citep{swissalti3d}, at 0.5\,m averaged over
@@ -116,12 +117,14 @@ a window of 31\,m. $a_E$ and $a_N$ are the negated eastness and
 northness of the usual aspect convention; they carry the same
 information.
 
-\paragraph{Terrain at 5\,m (5 channels)} The same five quantities on the
+\subsubsection{Terrain at 5\,m (5 channels)}
+The same five quantities on the
 elevation model averaged over $5\times5$ cells (in Izas a 5\,m model that
 equals this average to $10^{-4}$\,m), so that the TPI window covers
 155\,m, then resampled bilinearly to 1\,m.
 
-\paragraph{Wind shelter (8 channels)} The maximum upwind slope of
+\subsubsection{Wind shelter (8 channels)}
+The maximum upwind slope of
 \citet{winstral2002} for the azimuths $A=0^\circ,45^\circ,\dots,315^\circ$
 (direction the wind comes from, clockwise from north),
 \begin{equation}
@@ -137,8 +140,8 @@ training, against a seven-ray $30^\circ$ sector and a 5\,m version, with a
 criterion fixed in advance that used only the training seasons of each
 basin.
 
-\paragraph{Sentinel-2 snow cover (8 channels, the only dynamic inputs)}
-These channels tell the network where the satellite saw snow in the days
+\subsubsection{Sentinel-2 snow cover (8 channels)}
+These channels, the only inputs that change from one date to another, tell the network where the satellite saw snow in the days
 and weeks before the survey. Each Sentinel-2 image is first turned into a
 snow map that labels every pixel as snow, snow-free or not observed (cloud
 or no data).
