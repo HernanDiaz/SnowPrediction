@@ -370,12 +370,12 @@ def main():
         chk_bool('5.6 RF mejor que la red con estaciones y con observado',
                  rf.mae < e.mae and G.loc[('rf_izas', 'observado'), 'mae'] < o.mae)
         # conclusiones y resumen
-        chk_lit('conclusiones MAE estaciones red B', f'{e.mae:.2f}', C, ctx='MAE of {}\\,m,')
+        chk_lit('conclusiones MAE estaciones red B', f'{e.mae:.2f}', C, ctx='rises to {}\\,m,')
         chk_lit('conclusiones MAE plano', f"{G.loc[('plano', 'estaciones'), 'mae']:.2f}", C,
                 ctx='against {}\\,m for a flat map')
         chk_lit('conclusiones MAE RF', f'{rf.mae:.2f}', C, ctx='{}\\,m for the RF')
         chk_lit('conclusiones R2 estaciones', f'{e.r2_medio_fechas:.2f}', C, ctx='($R^2={}$)')
-        chk_lit('red B MAE nivel observado (conclusiones)', f'{o.mae:.2f}', C, ctx='falls to {}\\,m')
+        chk_lit('red B MAE nivel observado (conclusiones)', f'{o.mae:.2f}', C, ctx='reaches an MAE of {}\\,m')
         chk_lit('resumen MAE estaciones / plano',
                 f"{e.mae:.2f}\\,m, against {G.loc[('plano', 'estaciones'), 'mae']:.2f}\\,m", A)
         ses = G.xs('estaciones', level='nivel').sesgo
