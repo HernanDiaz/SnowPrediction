@@ -41,7 +41,10 @@ from previous days into each prediction. Brencher et al.~\citep{brencher2026}
 trained a U-Net on 233 airborne LiDAR HS products of the western United
 States to predict HS at 50\,m from Sentinel-1, Sentinel-2, a digital
 elevation model and a snow model, testing on 6.4\,km subsets interleaved
-with the training subsets of the same regions.
+with the training subsets of the same regions. Kan et
+al.~\citep{kan2026} fused Sentinel-1, Landsat-8, terrain and fractional
+snow cover in a multi-scale convolutional network trained on HS from 95
+stations of the Qinghai-Tibet Plateau, testing on a later season.
 Wulf et al.~\citep{wulf2020} mapped HS over entire mountain ranges. MAPunet
 \citep{betato2025mapunet} adapted the U-Net to pixel-wise HS regression at
 5\,m in Davos from terrain, satellite and station inputs with a loss masked
@@ -73,6 +76,9 @@ at 100\,m kept a correlation of 0.80 at unseen locations across the Alps
 \citep{boeykens2026}, and a per-pixel neural network on Sentinel-1
 interferometry at about 80\,m transferred to another site with an error
 dominated by a global offset rather than by the pattern \citep{yadav2026}.
+At 500\,m in the Italian Alps, U-Net and transformer models of HS change
+from the same kind of data showed errors also dominated by an offset,
+within their training region \citep{barco2026}.
 In avalanche forecasting, machine-learning models have been transferred
 from the Swiss Alps to the Pyrenees \citep{perezguillen2026}. Cross-basin
 transfer without any target HS is the strictest of these settings, and it
