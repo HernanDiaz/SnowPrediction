@@ -140,22 +140,28 @@ split of Section~\ref{subsec:splits}.
 \subsection{Pattern combined with station level}
 \label{subsec:stations_method}
 
-The transferred network gives the pattern of HS but not its level, and in
-an unsurveyed basin the level of each date has to come from another
-source. In Davos it can come from automatic stations. Each \ItoD{}
-prediction is rescaled as in Eq.~\eqref{eq:r2_level}, with the observed
-level $L_d$ replaced by the mean HS of the nine IMIS stations on the survey
-date, and compared with the observations. Three references frame the
-result: the same prediction with the observed level (the best possible
-level), a flat map equal to the station level in every pixel (the level
-without a pattern), and the networks trained in Davos with the station
-level (the pattern of the destination basin). We also test a station level
-calibrated with earlier surveys: the HS of each station on the date,
-divided by its mean on the dates of the Davos training surveys, averaged
-over stations and multiplied by the mean observed HS of those surveys.
-Here the level is the mean over all surveyed pixels of the date, including
-those without snow, because this is the quantity that stations estimate;
-the values with the observed level therefore differ slightly from those of
-Section~\ref{subsec:metrics}. $R^2$ (per date, averaged), mean absolute error (MAE) and bias
-(mean of prediction minus observation) are computed as in
+The transferred network gives the pattern of HS but not its level. In a
+basin without surveys the level of each date must come from another
+source; in Davos it can come from the nine IMIS automatic stations. Each
+\ItoD{} prediction is rescaled as in Eq.~\eqref{eq:r2_level}, with the
+observed level $L_d$ replaced by a level estimated from the stations, and
+compared with the survey. Two station levels are tested. The raw level is
+the mean HS of the stations on the survey date. The calibrated level
+corrects for the stations not being representative of the basin:
+\begin{equation}
+  \hat{L}_d = \bar{L}_{\mathrm{tr}}\,\frac{1}{9}\sum_{s=1}^{9}\frac{h_{s,d}}{\bar{h}_s},
+  \label{eq:station_level}
+\end{equation}
+where $h_{s,d}$ is the HS of station $s$ on date $d$, $\bar{h}_s$ its mean
+on the dates of the Davos training surveys and $\bar{L}_{\mathrm{tr}}$ the
+mean observed HS of those surveys. Three references frame the result: the
+same prediction rescaled with the observed level (the best possible
+level), a flat map equal to the station level (a level without a
+pattern), and the networks trained in Davos rescaled with the station
+level (the pattern of the destination basin). In this comparison the level
+is the mean over all surveyed pixels, snow-free ones included, because
+that is what the stations estimate; the results with the observed level
+therefore differ slightly from those of Section~\ref{subsec:metrics}.
+$R^2$ (per date, averaged), mean absolute error (MAE) and bias (mean of
+prediction minus observation) are computed as in
 Section~\ref{subsec:metrics}.
