@@ -34,6 +34,7 @@ plt.rcParams.update({"font.family": "serif",
                      "pdf.fonttype": 42})
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "figures"
+K_ANCHO = 1.2205  # escala del lienzo: la figura recortada mide el ancho de linea (390 pt), letra a 8 pt
 RES = HERE.parents[1] / "results" / "entre_cuencas"
 MASKS = Path("E:/PycharmProjects/SnowPrediction/dataset_v4_ms_sx200/masks")
 SEEDS = (7, 42, 123)
@@ -95,7 +96,7 @@ def main():
               ("Transferred network\nminus observed", P["Transferred network"] - obs, "d", None),
               ("RF (Davos)\nminus observed", P["RF (Davos)"] - obs, "d", None)]
     h, w = obs.shape
-    fig, axes = plt.subplots(2, 3, figsize=(5.4, 5.4 * h / w * 2 / 3 + 0.45),
+    fig, axes = plt.subplots(2, 3, figsize=(K_ANCHO * 5.4, K_ANCHO * (5.4 * h / w * 2 / 3 + 0.45)),
                              gridspec_kw=dict(wspace=0.04, hspace=0.16))
     for ax, (title, img, kind, r) in zip(axes.flat, panels):
         if kind == "hs":

@@ -26,6 +26,7 @@ plt.rcParams.update({"font.family": "serif",
                      "ytick.labelsize": 8, "pdf.fonttype": 42})
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "figures"
+K_ANCHO = 1.1953  # escala del lienzo: la figura recortada mide el ancho de linea (390 pt), letra a 8 pt
 RES = HERE.parents[1] / "results" / "entre_cuencas"
 SEEDS = (7, 42, 123)
 NAME = {"davos": "Davos", "izas": "Izas"}
@@ -54,7 +55,7 @@ def main():
     ap.add_argument("--split", default="val", choices=["val", "test"])
     a = ap.parse_args()
 
-    fig, axs = plt.subplots(2, 2, figsize=(5.4, 4.3),
+    fig, axs = plt.subplots(2, 2, figsize=(K_ANCHO * 5.4, K_ANCHO * 4.3),
                             gridspec_kw=dict(height_ratios=[1.2, 1], hspace=0.38,
                                              wspace=0.18))
     for j, (orig, dest) in enumerate((("davos", "izas"), ("izas", "davos"))):

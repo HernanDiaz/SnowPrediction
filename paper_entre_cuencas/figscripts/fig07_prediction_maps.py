@@ -35,6 +35,7 @@ plt.rcParams.update({"font.family": "serif",
                      "pdf.fonttype": 42})
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "figures"
+K_ANCHO = 1.1430  # escala del lienzo: la figura recortada mide el ancho de linea (390 pt), letra a 8 pt
 WT = HERE.parents[1]
 RES = WT / "results" / "entre_cuencas"
 MAIN = Path("E:/PycharmProjects/SnowPrediction")
@@ -114,7 +115,7 @@ def main():
                          f"{d[6:8]}/{d[4:6]}/{d[:4]}, P{q}", panels, vmax))
 
     nr, nc = len(rows), 4
-    fig, axes = plt.subplots(nr, nc + 1, figsize=(5.4, 1.32 * nr + 0.35),
+    fig, axes = plt.subplots(nr, nc + 1, figsize=(K_ANCHO * 5.4, K_ANCHO * (1.32 * nr + 0.35)),
                              gridspec_kw=dict(width_ratios=[1] * nc + [0.06],
                                               wspace=0.06, hspace=0.12))
     for i, (lab, panels, vmax) in enumerate(rows):

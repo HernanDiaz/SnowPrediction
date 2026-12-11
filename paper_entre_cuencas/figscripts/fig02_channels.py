@@ -21,6 +21,7 @@ plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "
                      "font.size": 8, "pdf.fonttype": 42})
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "figures"
+K_ANCHO = 1.2120  # escala del lienzo: la figura recortada mide el ancho de linea (390 pt), letra a 8 pt
 MAIN = Path("E:/PycharmProjects/SnowPrediction")
 ROOT = {"Davos": MAIN / "dataset_davos_1m_v1", "Izas": MAIN / "dataset_v4_ms_sx200"}
 CSV = {"Davos": "dataset_davos_1m_v1_sub.csv", "Izas": "dataset_v4_ms_sx200.csv"}
@@ -82,7 +83,7 @@ def main():
     TILE["Davos"] = pick_davos()
     print("tiles:", TILE)
     nc = 9
-    fig, axes = plt.subplots(6, nc, figsize=(5.4, 4.45),
+    fig, axes = plt.subplots(6, nc, figsize=(K_ANCHO * 5.4, K_ANCHO * 4.45),
                              gridspec_kw=dict(hspace=0.42, wspace=0.08))
     for b, basin in enumerate(("Davos", "Izas")):
         ch = load(basin, TILE[basin])
