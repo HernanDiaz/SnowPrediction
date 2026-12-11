@@ -41,25 +41,6 @@ $0.638\pm0.021$ in Izas and $0.606\pm0.007$ in Davos.
   \end{tabular}
 \end{table}
 
-\subsection{Transfer between basins}
-\label{subsec:res_main}
-
-To evaluate the transfer we use the base network trained in the origin
-basin (Section~\ref{subsec:variants}); the relative network, the best within
-Davos, transfers no better (Section~\ref{subsec:res_h4}). Table~\ref{tab:main} gives the main metric
-for both directions: the transferred network (mean $\pm$ standard
-deviation over three seeds), the RF and the best channel of the origin
-basin, and, as a reference, the base network trained in the destination
-basin (destination network). The base network of Davos applied to Izas reaches $\rt=0.575\pm0.025$ (seeds 0.547, 0.595
-and 0.583). It is above the Davos RF (0.541) in all three seeds, by 0.034
-on average, and above the best single channel (0.556) in two of the three
-seeds. The base network of Izas applied to Davos reaches $0.497\pm0.010$, at the
-level of the Izas RF (0.503; two seeds marginally above it and one below)
-and below the best single channel (0.524) in all seeds. The same ordering
-appears on the validation data, where the \DtoI{} margin over the RF is
-larger (0.465 against 0.415) and the \ItoD{} network is again slightly
-below the RF (0.493 against 0.503).
-
 \begin{table}[t]
   \centering
   \caption{Mean per-tile correlation $\rt$ in the destination basin, on the
@@ -82,6 +63,25 @@ below the RF (0.493 against 0.503).
     \bottomrule
   \end{tabular}
 \end{table}
+
+\subsection{Transfer between basins}
+\label{subsec:res_main}
+
+To evaluate the transfer we use the base network trained in the origin
+basin (Section~\ref{subsec:variants}); the relative network, the best within
+Davos, transfers no better (Section~\ref{subsec:res_h4}). Table~\ref{tab:main} gives the main metric
+for both directions: the transferred network (mean $\pm$ standard
+deviation over three seeds), the RF and the best channel of the origin
+basin, and, as a reference, the base network trained in the destination
+basin (destination network). The base network of Davos applied to Izas reaches $\rt=0.575\pm0.025$ (seeds 0.547, 0.595
+and 0.583). It is above the Davos RF (0.541) in all three seeds, by 0.034
+on average, and above the best single channel (0.556) in two of the three
+seeds. The base network of Izas applied to Davos reaches $0.497\pm0.010$, at the
+level of the Izas RF (0.503; two seeds marginally above it and one below)
+and below the best single channel (0.524) in all seeds. The same ordering
+appears on the validation data, where the \DtoI{} margin over the RF is
+larger (0.465 against 0.415) and the \ItoD{} network is again slightly
+below the RF (0.493 against 0.503).
 
 The advantage of the \DtoI{} network is spread over the tiles rather than
 concentrated in a few of them (Fig.~\ref{fig:rdist}): its per-tile $r$,
