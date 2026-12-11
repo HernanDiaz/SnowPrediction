@@ -1,4 +1,5 @@
 import os
+import sys
 import json
 import torch
 import torch.nn as nn
@@ -10,6 +11,24 @@ from torch.utils.data import DataLoader
 from tqdm import tqdm
 
 from utils.visualization import plot_training_curves
+
+
+def _get_rng_state() -> dict:
+    import random
+    import numpy as np
+    return {'python': random.getstate(), 'numpy': np.random.get_state(),
+            'torch': torch.get_rng_state(),
+            'cuda': torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None}
+
+
+def _set_rng_state(s: dict) -> None:
+    import random
+    import numpy as np
+    random.setstate(s['python'])
+    np.random.set_state(s['numpy'])
+    torch.set_rng_state(s['torch'].cpu())
+    if s['cuda'] is not None and torch.cuda.is_available():
+        torch.cuda.set_rng_state_all([t.cpu() for t in s['cuda']])
 
 
 # ---------------------------------------------------------------------------
@@ -397,7 +416,36 @@ def train_model(model:        nn.Module,
         torch.save(model.state_dict(), model_path)
         print(f"Epoch 000/{epochs} | arranque | Val: {val_loss_inicial:.4f}  [GUARDADO]")
 
-    for epoch in range(1, epochs + 1):
+    # Reanudacion (training.resumible = true): al final de cada epoca se
+    # sobrescribe <modelo>_resume.pt con todo lo necesario para seguir
+    # (pesos, optimizador, historial, mejor perdida y estados aleatorios). Si
+    # existe al arrancar, se sigue en la epoca siguiente. Con training.stop_file,
+    # si ese fichero existe al acabar una epoca se guarda y se sale (codigo 3).
+    resumible   = cfg_tr.get('resumible', False)
+    stop_file   = cfg_tr.get('stop_file')
+    resume_path = model_path.replace('.pth', '_resume.pt')
+    start_epoch = 1
+    if resumible and (swa_enabled or val_loss_inicial is not None):
+        raise ValueError('training.resumible no admite swa ni save_initial')
+    if resumible and os.path.exists(resume_path):
+        ck = torch.load(resume_path, map_location=device, weights_only=False)
+        model.load_state_dict(ck['model'])
+        optimizer.load_state_dict(ck['optimizer'])
+        if scheduler is not None:
+            scheduler.load_state_dict(ck['scheduler'])
+        history, best_val_loss, es_counter = ck['history'], ck['best_val_loss'], ck['es_counter']
+        start_epoch = ck['epoch'] + 1
+        # Crear antes los procesos de carga (persistent_workers), que consumen
+        # numeros del generador global; asi, tras restaurar el estado, el
+        # barajado de la epoca siguiente es el mismo que sin interrupcion.
+        if train_loader.num_workers > 0:
+            iter(train_loader)
+            iter(val_loader)
+        _set_rng_state(ck['rng'])
+        print(f"Reanudado desde {resume_path}: epoca {ck['epoch']} completada "
+              f"(mejor val {best_val_loss:.4f})")
+
+    for epoch in range(start_epoch, epochs + 1):
         tr_loss  = _train_epoch(model, train_loader, optimizer, criterion, device, grad_clip)
         val_loss = _val_epoch(model, val_loader, criterion, device)
 
@@ -430,6 +478,19 @@ def train_model(model:        nn.Module,
               f"Train: {tr_loss:.4f} | "
               f"Val: {val_loss:.4f}{lr_str}{es_str}{saved}")
 
+        if resumible:
+            ck = {'epoch': epoch, 'model': model.state_dict(),
+                  'optimizer': optimizer.state_dict(),
+                  'scheduler': scheduler.state_dict() if scheduler is not None else None,
+                  'history': history, 'best_val_loss': best_val_loss,
+                  'es_counter': es_counter, 'rng': _get_rng_state()}
+            torch.save(ck, resume_path + '.tmp')
+            os.replace(resume_path + '.tmp', resume_path)   # nunca queda a medias
+            if stop_file and os.path.exists(stop_file) and epoch < epochs:
+                print(f"\nPARADA pedida ({stop_file}) tras la epoca {epoch}; "
+                      f"se reanuda relanzando el mismo comando.")
+                sys.exit(3)
+
         if early_stopping and es_counter >= es_patience:
             print(f"\nEarly stopping activado en epoca {epoch} "
                   f"(sin mejora en {es_patience} epocas consecutivas).")
@@ -449,6 +510,8 @@ def train_model(model:        nn.Module,
     # Guardar checkpoint de la ultima epoca
     last_model_path = model_path.replace('.pth', '_last.pth')
     torch.save(model.state_dict(), last_model_path)
+    if resumible and os.path.exists(resume_path):
+        os.remove(resume_path)   # entrenamiento terminado: ya no hace falta
     print(f"\nMejor val loss : {best_val_loss:.4f}")
     print(f"Modelo (best)  : {model_path}")
     print(f"Modelo (last)  : {last_model_path}")
