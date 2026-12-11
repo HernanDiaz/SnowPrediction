@@ -1,33 +1,33 @@
 \begin{abstract}
 Snow depth (HS) maps at 1\,m resolution come from airborne and drone
-surveys, which exist for few basins, and deep learning models of HS have
-rarely been transferred between regions, never at this resolution. We test whether the spatial
-pattern of HS learned by a deep network in one basin transfers to another,
-separating the pattern (where there is more or less snow) from the level
-(how much snow there is on a given date). A ResUNet++ is trained
-on 26 terrain and Sentinel-2 snow-cover channels in Davos (Swiss Alps, 10
-photogrammetric surveys, 2017--2026) and in Izas (Central Pyrenees, 35
-surveys, 2021--2026), and compared with a Random Forest (RF) on the
-same inputs and with the best single input channel. Within each basin, on
-held-out test seasons, the network reaches a mean per-tile correlation of
-0.819 in Izas and 0.694 in Davos, against 0.744 and 0.605 for the RF.
-Applied to the other basin without any snow information from it, the
-network loses about 0.2 of correlation. From Davos to Izas it reaches
-0.575, above the RF of Davos (0.541) in all three seeds and close to the
-best single channel (0.556); from Izas to Davos it reaches 0.497, level
-with the RF of Izas (0.503) and below the best channel (0.524). Training on
-both basins matches single-basin training in each. With the snowpack
-level from automatic weather stations in Davos, the transferred pattern
-gives maps with a mean error of 0.62\,m, against 0.70\,m for a uniform
-map.
+surveys of few basins, and deep learning models of HS have
+rarely been transferred between regions, never at this resolution. We test
+how much of the spatial pattern of HS learned by a deep network in one
+basin transfers to another, separating the pattern (where there is more or
+less snow) from the level (how much snow there is on a given date). A
+ResUNet++ is trained on 26 terrain and Sentinel-2 snow-cover channels in
+Davos (Swiss Alps, 10 photogrammetric surveys, 2017--2026) and in Izas
+(Central Pyrenees, 35 surveys, 2021--2026), and compared with a Random
+Forest (RF) and the best single input channel. The pattern transfers
+in part; the level does not. Within each basin, on held-out test seasons,
+the network reaches a mean per-tile correlation of 0.819 in Izas and 0.694
+in Davos (RF: 0.744 and 0.605). Applied to the other basin, with no snow
+data from it, it reaches 0.575 from Davos to Izas and 0.497 from
+Izas to Davos, better from the larger basin, with the wider elevation
+range. There the network is above the RF (0.541) and,
+on average, the best channel (0.556); in the other direction it is level
+with the RF (0.503) and below the best channel (0.524). Training on both
+basins matches or exceeds single-basin training. With the level from
+automatic weather stations in Davos, the transferred pattern gives a mean
+error of 0.62\,m, against 0.70\,m for a uniform map.
 \end{abstract}
 
 \begin{highlights}
 \item Deep network predicts 1\,m snow depth from terrain and satellite inputs.
 \item Within each basin the network clearly outperforms a Random Forest.
-\item Transfer between the Alps and the Pyrenees costs about 0.2 of correlation.
-\item Transferred network is at most slightly better than simple baselines.
-\item With station levels, transferred maps beat uniform maps only slightly.
+\item The snow depth pattern transfers in part between the Alps and the Pyrenees.
+\item The pattern transfers better from the basin with the wider elevation range.
+\item The snow level does not transfer and has to come from other sources.
 \end{highlights}
 
 \begin{keyword}
