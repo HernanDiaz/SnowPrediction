@@ -105,6 +105,28 @@ all the transferred models. By this metric the pattern therefore
 transfers from Davos to Izas but not from Izas to Davos;
 Section~\ref{subsec:asym} discusses why.
 
+\begin{table}[t]
+  \centering
+  \caption{Secondary metrics in the destination basin (test data).
+  Network: mean over three seeds. Better value of each pair in bold.}
+  \label{tab:secondary}
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    & \multicolumn{2}{c}{\DtoI{}} & \multicolumn{2}{c}{\ItoD{}} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    & Network & RF & Network & RF \\
+    \midrule
+    \SPAEF{} & \textbf{0.379} & 0.315 & \textbf{0.363} & 0.313 \\
+    $\rt$ at 5\,m & \textbf{0.581} & 0.548 & \textbf{0.511} & 0.496 \\
+    $\rt$ at 10\,m & \textbf{0.570} & 0.541 & \textbf{0.500} & 0.478 \\
+    $R^2$, observed level & 0.215 & \textbf{0.240} & 0.223 & \textbf{0.318} \\
+    MAE, observed level (m) & 0.708 & \textbf{0.688} & 0.555 & \textbf{0.525} \\
+    $\rt$, Izas common area & \textbf{0.655} & 0.605 & -- & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 \subsection{Secondary metrics}
 \label{subsec:res_secondary}
 
@@ -132,28 +154,6 @@ differences between dates could come from the area covered rather than
 from the snow. Restricting $\rt$ to the pixels surveyed on all 27 dates of
 2021--2025 removes this effect: there the \DtoI{} network reaches 0.655
 against 0.605 for the RF.
-
-\begin{table}[t]
-  \centering
-  \caption{Secondary metrics in the destination basin (test data).
-  Network: mean over three seeds. Better value of each pair in bold.}
-  \label{tab:secondary}
-  \small
-  \begin{tabular}{lcccc}
-    \toprule
-    & \multicolumn{2}{c}{\DtoI{}} & \multicolumn{2}{c}{\ItoD{}} \\
-    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-    & Network & RF & Network & RF \\
-    \midrule
-    \SPAEF{} & \textbf{0.379} & 0.315 & \textbf{0.363} & 0.313 \\
-    $\rt$ at 5\,m & \textbf{0.581} & 0.548 & \textbf{0.511} & 0.496 \\
-    $\rt$ at 10\,m & \textbf{0.570} & 0.541 & \textbf{0.500} & 0.478 \\
-    $R^2$, observed level & 0.215 & \textbf{0.240} & 0.223 & \textbf{0.318} \\
-    MAE, observed level (m) & 0.708 & \textbf{0.688} & 0.555 & \textbf{0.525} \\
-    $\rt$, Izas common area & \textbf{0.655} & 0.605 & -- & -- \\
-    \bottomrule
-  \end{tabular}
-\end{table}
 
 \begin{figure}[!t]
   \centering
