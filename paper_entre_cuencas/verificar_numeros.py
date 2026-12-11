@@ -301,10 +301,10 @@ def main():
 
     mp = red_fecha('ec_davos_B', 'izas', 'media_pred'); mo = por_fecha('rf_davos', 'izas', 'media_obs')
     if mp is not None and mo is not None:
-        chk_lit('D->I media predicha min-max', f'between {mp.min():.2f} and{chr(10)}{mp.max():.2f}'.replace(chr(10), ' '), R)
-        chk_lit('D->I media observada min-max', f'between {mo.min():.2f} and {mo.max():.2f}', R)
+        chk_lit('D->I media predicha min-max', f'between {mp.min():.2f} and{chr(10)}{mp.max():.2f}'.replace(chr(10), ' '), AN)
+        chk_lit('D->I media observada min-max', f'between {mo.min():.2f} and {mo.max():.2f}', AN)
     else:
-        chk_lit('D->I medias por fecha', None, R)
+        chk_lit('D->I medias por fecha', None, AN)
 
     # --- mapa completo de Izas (fecha mediana, D->I) ----------------------
     try:
