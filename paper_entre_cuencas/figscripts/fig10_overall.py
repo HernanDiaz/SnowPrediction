@@ -55,15 +55,18 @@ def main():
         xs = [0, 1, 2, 3.4, 4.4, 5.8]
         ax = axs[j]
         medias = {}
-        for x, (k, lab, m, sem) in zip(xs, items):
+        # color = cuenca de entrenamiento (azul origen, verde destino, morado ambas);
+        # marcador = modelo
+        grupo = ["net", "net", "net", "own", "own", "conj"]
+        for x, g, (k, lab, m, sem) in zip(xs, grupo, items):
             if sem:
                 v = np.array([rt(f"{m}_s{s}", dest) for s in SEEDS])
                 ax.scatter(np.full(3, x) + np.array([-0.12, 0, 0.12]), v, s=9,
-                           facecolor="white", edgecolor=COL[k], lw=0.7, zorder=3)
+                           facecolor="white", edgecolor=COL[g], lw=0.7, zorder=3)
                 mu = v.mean(); top = max(mu, v.max())
             else:
                 mu = top = rt(m, dest)
-            ax.scatter([x], [mu], s=34, marker=MK[k], color=COL[k], edgecolor="k",
+            ax.scatter([x], [mu], s=34, marker=MK[k], color=COL[g], edgecolor="k",
                        lw=0.5, zorder=4)
             ax.text(x, top + 0.022, f"{mu:.3f}", va="bottom", ha="center", fontsize=7)
             medias[(m, x)] = mu
@@ -85,8 +88,8 @@ def main():
         if j == 0:
             ax.set_ylabel(r"Mean per-tile $r$ ($\bar{r}_t$)")
     from matplotlib.lines import Line2D
-    h = [Line2D([], [], ls="", marker=MK["chan"], ms=6, mfc=COL["chan"], mec="k", mew=0.5),
-         Line2D([], [], ls="", marker=MK["rf"], ms=6, mfc=COL["rf"], mec="k", mew=0.5),
+    h = [Line2D([], [], ls="", marker=MK["chan"], ms=6, mfc="white", mec="k", mew=0.5),
+         Line2D([], [], ls="", marker=MK["rf"], ms=6, mfc="white", mec="k", mew=0.5),
          Line2D([], [], ls="", marker="o", ms=6, mfc="white", mec="k", mew=0.5)]
     fig.legend(h, ["Best channel", "RF", "ResUNet++"], loc="upper center", ncol=3,
                frameon=False, bbox_to_anchor=(0.5, 1.07), handletextpad=0.3, columnspacing=1.5)
