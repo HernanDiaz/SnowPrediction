@@ -138,6 +138,21 @@ class SnowDataset(Dataset):
         'clip':             3.0,
     }
 
+    # Lakes Basin (tercera cuenca, solo inferencia; 12-12-2026): constantes de la
+    # propia cuenca (dataset_lakes_v1/norm_stats.json, todas las posiciones, solo
+    # entradas), con la misma regla que Davos: media y std del DEM, escala del
+    # TPI = |p99.5| redondeado a multiplos de 5, umbrales de artefacto los de Davos.
+    NORM_V3_LAKES = {
+        'dem_mean':      2796.0,   # min 2286, max 3587
+        'dem_std':        263.0,
+        'dem_min_valid': 2200.0,
+        'tpi1_scale':       5.0,   # |p99.5| = 4.76
+        'tpi1_max_valid': 100.0,
+        'tpi5_scale':      20.0,   # |p99.5| = 21.77
+        'tpi5_max_valid': 300.0,
+        'clip':             3.0,
+    }
+
     def __init__(self, dataframe: pd.DataFrame, images_dir: str,
                  masks_dir: str, use_sce: bool = False,
                  augment: bool = False, n_channels: int = None):
@@ -443,10 +458,11 @@ class SnowDataset(Dataset):
         return image, mask
 
     def _normalize(self, image: np.ndarray) -> np.ndarray:
-        if self.norm_version in ('v3', 'v3_spatial', 'v3_davos', 'v3_davos_1m'):
+        if self.norm_version in ('v3', 'v3_spatial', 'v3_davos', 'v3_davos_1m', 'v3_lakes'):
             const = {'v3': self.NORM_V3, 'v3_spatial': self.NORM_V3_SPATIAL,
                      'v3_davos': self.NORM_V3_DAVOS,
-                     'v3_davos_1m': self.NORM_V3_DAVOS_1M}[self.norm_version]
+                     'v3_davos_1m': self.NORM_V3_DAVOS_1M,
+                     'v3_lakes': self.NORM_V3_LAKES}[self.norm_version]
             return self._normalize_v3(image, const)
         n = image.shape[0]  # usar tamano real, no self.n_channels
 
