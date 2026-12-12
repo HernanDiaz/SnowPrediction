@@ -35,7 +35,7 @@ pasada() {  # norma|- modelo...; un reintento con los que falten
 }
 
 IB="ec_izas_B_s7 ec_izas_B_s42 ec_izas_B_s123"
-DB="ec_davos_B_s7 ec_davos_B_s42 ec_davos_B_s123 ec_davos_B_s1 ec_davos_B_s2 ec_davos_B_s3"
+DB="ec_davos_B_s7 ec_davos_B_s42 ec_davos_B_s123"   # de momento 3 semillas (1, 2, 3 pendientes)
 REL="ec_izas_rel_s7 ec_izas_rel_s42 ec_izas_rel_s123 ec_davos_rel_s7 ec_davos_rel_s42 ec_davos_rel_s123"
 CONJ="ec_conj_s7 ec_conj_s42 ec_conj_s123"
 
