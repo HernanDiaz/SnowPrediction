@@ -48,7 +48,7 @@ averaged.
     Gradient clipping & 1.0 \\
     Data augmentation & none \\
     Epoch selection & lowest validation loss of the origin basin \\
-    Seeds & 7, 42, 123 \\
+    Seeds & 7, 42, 123 (Davos base network also 1, 2, 3) \\
     \midrule
     RF trees / maximum depth & 300 / 15 \\
     RF features per split / min.\ leaf & $\log_2$ / 1 \\
@@ -74,7 +74,8 @@ fit in GPU memory. These settings are used unchanged in both basins and
 for all networks, so that no setting is tuned on the destination. Training
 runs for 50 epochs without early stopping and keeps the weights of the
 epoch with the lowest validation loss of the origin basin (best-val).
-Three seeds are trained per configuration.
+Three seeds are trained per configuration, and six for the base network
+of Davos.
 
 \subsection{Performance metrics}
 \label{subsec:metrics}
@@ -128,4 +129,5 @@ prediction and measures only the pattern.
   from another source (Section~\ref{subsec:stations_method}).
 \end{itemize}
 All metrics are reported per seed and as mean and standard deviation over
-seeds ($n-1$).
+seeds ($n-1$). The difference between two networks is tested with a
+two-sided exact Mann--Whitney test, with the seed as the unit.

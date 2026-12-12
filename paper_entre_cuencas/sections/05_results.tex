@@ -12,8 +12,8 @@ against which the transfer is measured (Table~\ref{tab:within}). In both
 basins every network is above the RF on all four metrics and above the
 best single channel in $\rt$. In Izas the three networks differ by at most 0.014 in $\rt$.
 In Davos the relative network is the best on every metric
-($\rt=0.747\pm0.001$ against $0.694\pm0.034$ for the base network) and
-above it in all three seeds; Section~\ref{subsec:why_rel} discusses a
+($\rt=0.747\pm0.001$ against $0.693\pm0.028$ for the base network) and
+above it in all seeds, a significant difference (three against six seeds, $p=0.024$); Section~\ref{subsec:why_rel} discusses a
 possible reason. On areas never seen in
 training (spatial split, validation data), the base network reaches
 $0.638\pm0.021$ in Izas and $0.606\pm0.007$ in Davos.
@@ -21,7 +21,7 @@ $0.638\pm0.021$ in Izas and $0.606\pm0.007$ in Davos.
 \begin{table}[t]
   \centering
   \caption{Performance within each basin on the test data: $\rt$, \SPAEF{},
-  and $R^2$ and MAE (m) with the observed level. Networks: mean over three
+  and $R^2$ and MAE (m) with the observed level. Networks: mean over
   seeds ($\rt$ with standard deviation). Best value of each column in bold.}
   \label{tab:within}
   \footnotesize
@@ -32,7 +32,7 @@ $0.638\pm0.021$ in Izas and $0.606\pm0.007$ in Davos.
     \cmidrule(lr){2-5}\cmidrule(lr){6-9}
     & $\rt$ & \SPAEF{} & $R^2$ & MAE & $\rt$ & \SPAEF{} & $R^2$ & MAE \\
     \midrule
-    Base network & 0.819$\pm$0.013 & \textbf{0.650} & \textbf{0.594} & \textbf{0.467} & 0.694$\pm$0.034 & 0.553 & 0.552 & 0.420 \\
+    Base network & 0.819$\pm$0.013 & \textbf{0.650} & \textbf{0.594} & \textbf{0.467} & 0.693$\pm$0.028 & 0.554 & 0.543 & 0.423 \\
     Relative & 0.828$\pm$0.021 & 0.632 & 0.577 & 0.482 & \textbf{0.747$\pm$0.001} & \textbf{0.612} & \textbf{0.654} & \textbf{0.355} \\
     Joint & \textbf{0.833$\pm$0.003} & 0.614 & 0.540 & 0.509 & 0.728$\pm$0.007 & 0.594 & 0.630 & 0.367 \\
     RF & 0.744 & 0.547 & 0.508 & 0.531 & 0.605 & 0.378 & 0.469 & 0.454 \\
@@ -55,11 +55,11 @@ $0.638\pm0.021$ in Izas and $0.606\pm0.007$ in Davos.
     \cmidrule(lr){2-3}\cmidrule(lr){4-5}
     & Val. & Test & Val. & Test \\
     \midrule
-    Transferred network & \textbf{0.465~$\pm$~0.013} & \textbf{0.575~$\pm$~0.025} & 0.493~$\pm$~0.005 & 0.497~$\pm$~0.010 \\
+    Transferred network & \textbf{0.457~$\pm$~0.013} & \textbf{0.570~$\pm$~0.018} & 0.493~$\pm$~0.005 & 0.497~$\pm$~0.010 \\
     RF & 0.415 & 0.541 & \textbf{0.503} & 0.503 \\
     Best channel & 0.391 & 0.556 & 0.500 & \textbf{0.524} \\
     \midrule
-    Destination network & 0.600~$\pm$~0.004 & 0.819~$\pm$~0.013 & 0.687~$\pm$~0.039 & 0.694~$\pm$~0.034 \\
+    Destination network & 0.600~$\pm$~0.004 & 0.819~$\pm$~0.013 & 0.687~$\pm$~0.030 & 0.693~$\pm$~0.028 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -70,7 +70,7 @@ $0.638\pm0.021$ in Izas and $0.606\pm0.007$ in Davos.
   \caption{Per-tile correlation $r$ in each destination basin (test data).
   (a, b) Best channel and RF of the origin basin, transferred base network
   and base network trained in the destination basin (networks: mean over
-  three seeds per tile); box, interquartile range; black line, median;
+  seeds per tile); box, interquartile range; black line, median;
   diamond, mean; whiskers, 5th and 95th percentiles. (c, d) Per-tile
   difference between the transferred network and the RF; red line, mean.}
   \label{fig:rdist}
@@ -83,21 +83,21 @@ To evaluate the transfer we use the base network trained in the origin
 basin (Section~\ref{subsec:variants}); the relative network, the best within
 Davos, transfers no better (Section~\ref{subsec:res_h4}). Table~\ref{tab:main} gives the main metric
 for both directions: the transferred network (mean $\pm$ standard
-deviation over three seeds), the RF and the best channel of the origin
+deviation over seeds), the RF and the best channel of the origin
 basin, and, as a reference, the base network trained in the destination
-basin (destination network). The base network of Davos applied to Izas reaches $\rt=0.575\pm0.025$ (seeds 0.547, 0.595
-and 0.583). It is above the Davos RF (0.541) in all three seeds, by 0.034
-on average, and above the best single channel (0.556) in two of the three
+basin (destination network). The base network of Davos applied to Izas reaches $\rt=0.570\pm0.018$ (seeds 0.547, 0.595, 0.583, 0.554, 0.562
+and 0.577). It is above the Davos RF (0.541) in all six seeds, by 0.029
+on average, and above the best single channel (0.556) in four of the six
 seeds. The base network of Izas applied to Davos reaches $0.497\pm0.010$, at the
 level of the Izas RF (0.503; two seeds marginally above it and one below)
 and below the best single channel (0.524) in all seeds. The same ordering
 appears on the validation data, where the \DtoI{} margin over the RF is
-larger (0.465 against 0.415) and the \ItoD{} network is again slightly
+larger (0.457 against 0.415) and the \ItoD{} network is again slightly
 below the RF (0.493 against 0.503).
 
 The advantage of the \DtoI{} network is spread over the tiles rather than
 concentrated in a few of them (Fig.~\ref{fig:rdist}): its per-tile $r$,
-averaged over the seeds, exceeds that of the RF in 60\% of the 423 test
+averaged over the seeds, exceeds that of the RF in 58\% of the 423 test
 tiles of Izas. In the \ItoD{} direction the difference is centred near
 zero and the network is ahead in 48\% of the 2\,804 tiles of Davos. In both
 basins the network trained in the destination basin lies clearly above
@@ -108,7 +108,7 @@ Section~\ref{subsec:asym} discusses why.
 \begin{table}[t]
   \centering
   \caption{Secondary metrics in the destination basin (test data).
-  Network: mean over three seeds. Better value of each pair in bold.}
+  Network: mean over seeds. Better value of each pair in bold.}
   \label{tab:secondary}
   \small
   \begin{tabular}{lcccc}
@@ -117,12 +117,12 @@ Section~\ref{subsec:asym} discusses why.
     \cmidrule(lr){2-3}\cmidrule(lr){4-5}
     & Network & RF & Network & RF \\
     \midrule
-    \SPAEF{} & \textbf{0.379} & 0.315 & \textbf{0.363} & 0.313 \\
-    $\rt$ at 5\,m & \textbf{0.581} & 0.548 & \textbf{0.511} & 0.496 \\
-    $\rt$ at 10\,m & \textbf{0.570} & 0.541 & \textbf{0.500} & 0.478 \\
-    $R^2$, observed level & 0.215 & \textbf{0.240} & 0.223 & \textbf{0.318} \\
-    MAE, observed level (m) & 0.708 & \textbf{0.688} & 0.555 & \textbf{0.525} \\
-    $\rt$, Izas common area & \textbf{0.655} & 0.605 & -- & -- \\
+    \SPAEF{} & \textbf{0.374} & 0.315 & \textbf{0.363} & 0.313 \\
+    $\rt$ at 5\,m & \textbf{0.575} & 0.548 & \textbf{0.511} & 0.496 \\
+    $\rt$ at 10\,m & \textbf{0.563} & 0.541 & \textbf{0.500} & 0.478 \\
+    $R^2$, observed level & 0.203 & \textbf{0.240} & 0.223 & \textbf{0.318} \\
+    MAE, observed level (m) & 0.712 & \textbf{0.688} & 0.555 & \textbf{0.525} \\
+    $\rt$, Izas common area & \textbf{0.653} & 0.605 & -- & -- \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -132,12 +132,12 @@ Section~\ref{subsec:asym} discusses why.
 
 The secondary metrics split into two groups (Table~\ref{tab:secondary}).
 Those that compare the spatial distribution of HS favour the transferred
-network in both directions: \SPAEF{} (\DtoI{} 0.379 against 0.315 for the
+network in both directions: \SPAEF{} (\DtoI{} 0.374 against 0.315 for the
 RF; \ItoD{} 0.363 against 0.313) and $\rt$ on coarser grids and on the
 common area of Izas, described below. Those that measure the error in
 metres at each pixel, after both models are given the observed level of
-the date, favour the RF: $R^2$ (0.215 against 0.240; 0.223 against 0.318)
-and MAE (0.708 against 0.688\,m; 0.555 against 0.525\,m).
+the date, favour the RF: $R^2$ (0.203 against 0.240; 0.223 against 0.318)
+and MAE (0.712 against 0.688\,m; 0.555 against 0.525\,m).
 Section~\ref{subsec:amplitude} explains why the two groups disagree and
 why the first is the relevant one for an unsurveyed basin.
 
@@ -152,7 +152,7 @@ network moves ahead of the RF (0.511 against 0.496 at 5\,m, 0.500 against
 In Izas the surveyed area changes between dates, so part of the
 differences between dates could come from the area covered rather than
 from the snow. Restricting $\rt$ to the pixels surveyed on all 27 dates of
-2021--2025 removes this effect: there the \DtoI{} network reaches 0.655
+2021--2025 removes this effect: there the \DtoI{} network reaches 0.653
 against 0.605 for the RF.
 
 \begin{figure}[!t]
@@ -180,15 +180,15 @@ against 0.605 for the RF.
 \label{subsec:res_h3}
 
 Networks trained in the destination basin are much better than the
-transferred ones (Table~\ref{tab:main}). The gap in $\rt$ is 0.244 in Izas
-(0.819 against 0.575) and 0.197 in Davos (0.694 against 0.497). In metres,
-with the observed level, $R^2$ falls from 0.594 to 0.215 in Izas and from 0.552
+transferred ones (Table~\ref{tab:main}). The gap in $\rt$ is 0.249 in Izas
+(0.819 against 0.570) and 0.195 in Davos (0.693 against 0.497). In metres,
+with the observed level, $R^2$ falls from 0.594 to 0.203 in Izas and from 0.543
 to 0.223 in Davos (Tables~\ref{tab:within} and~\ref{tab:secondary}).
 
 Figure~\ref{fig:fullmap} shows the whole surveyed area of Izas on one test
 date, chosen by a rule fixed in advance: the date at the median of the
 per-tile $r$ of the transferred network (12 March 2026), with the seed whose
-mean $r$ is the median of the three. Each prediction is rescaled with one
+mean $r$ is the median of seeds 7, 42 and 123. Each prediction is rescaled with one
 factor for the whole date to the observed mean, so that the maps compare
 distributions. Over the whole map, the correlation with the observation is
 0.49 for the transferred network, 0.43 for the RF and 0.67 for the network
@@ -202,7 +202,8 @@ across the whole basin, is learned only by the network trained there.
 Figure~\ref{fig:maps} shows two destination tiles per direction, chosen by
 a rule fixed in advance: the tiles at the median (P50) and at the 25th percentile
 (P25) of the per-tile $r$ of the transferred network, among tiles with at least
-90\% valid pixels, with the seed whose mean $r$ is the median of the three.
+90\% valid pixels, with the seed whose mean $r$ is the median of seeds 7,
+42 and 123.
 Predictions are rescaled to the observed mean of the tile, so that the
 maps compare patterns. The transferred network places the main
 accumulation and scour areas where the observed map has them, as in the
@@ -211,14 +212,14 @@ such as the elongated drift of the second Izas tile, which only the
 within-basin network reproduces. In Davos it renders the drifts as broad,
 smooth bands. In the four tiles shown the RF has a higher $r$ than the
 transferred network; single tiles vary widely, and on average the network
-is ahead in 60\% of the Izas tiles (Fig.~\ref{fig:rdist}).
+is ahead in 58\% of the Izas tiles (Fig.~\ref{fig:rdist}).
 
 
 \begin{table}[!t]
   \centering
   \caption{Mean per-tile correlation $\rt$ (test data) of the base network, the
   relative network and the joint network, mean $\pm$ standard deviation
-  over three seeds.}
+  over seeds.}
   \label{tab:h4}
   \footnotesize
   \setlength{\tabcolsep}{4pt}
@@ -226,8 +227,8 @@ is ahead in 60\% of the Izas tiles (Fig.~\ref{fig:rdist}).
     \toprule
     & \DtoI{} & \ItoD{} & Izas (own) & Davos (own) \\
     \midrule
-    Base network & \textbf{0.575~$\pm$~0.025} & 0.497~$\pm$~0.010 &
-      0.819~$\pm$~0.013 & 0.694~$\pm$~0.034 \\
+    Base network & \textbf{0.570~$\pm$~0.018} & 0.497~$\pm$~0.010 &
+      0.819~$\pm$~0.013 & 0.693~$\pm$~0.028 \\
     Relative network & 0.547~$\pm$~0.004 & 0.500~$\pm$~0.004 &
       0.828~$\pm$~0.021 & \textbf{0.747~$\pm$~0.001} \\
     Joint network & -- & -- & \textbf{0.833~$\pm$~0.003} & 0.728~$\pm$~0.007 \\
@@ -243,11 +244,11 @@ is ahead in 60\% of the Izas tiles (Fig.~\ref{fig:rdist}).
 Table~\ref{tab:h4} compares the relative networks, trained on HS divided by
 the observed mean of each date, and the joint network with the base network.
 Within each basin the relative network is above the base network, more
-clearly in Davos ($0.747\pm0.001$ against $0.694\pm0.034$, with a much
+clearly in Davos ($0.747\pm0.001$ against $0.693\pm0.028$, with a much
 smaller spread between seeds, and an $R^2$ with the observed level of 0.654 against
-0.552) than in Izas ($0.828\pm0.021$ against $0.819\pm0.013$). Transferred,
+0.543) than in Izas ($0.828\pm0.021$ against $0.819\pm0.013$). Transferred,
 it does not help: the relative network of Davos reaches $0.547\pm0.004$ in
-Izas, below the base network (0.575) and above the RF (0.541), and that of Izas
+Izas, below the base network (0.570) and above the RF (0.541), and that of Izas
 reaches $0.500\pm0.004$ in Davos, level with the base network and the RF.
 Removing the level from the target therefore tends to help within a
 basin and does not help across basins.
@@ -264,7 +265,7 @@ $0.702\pm0.014$ in Davos, against 0.600 and 0.687 for the base network).
   as a reference, in Davos, with the level of each date taken from the
   survey (observed) or from the IMIS stations of Davos; test data
   (three dates). Bias, mean of prediction minus observation. Networks: mean
-  over three seeds. Best value among the models that use no survey of
+  over seeds. Best value among the models that use no survey of
   Davos in bold.}
   \label{tab:stations}
   \small
@@ -279,7 +280,7 @@ $0.702\pm0.014$ in Davos, against 0.600 and 0.687 for the base network).
     RF trained in Izas & \textbf{0.309} & \textbf{0.525} & \textbf{0.240} & \textbf{0.570} & 0.205 \\
     Network trained in Izas & 0.232 & 0.550 & 0.062 & 0.623 & 0.223 \\
     \midrule
-    Network trained in Davos & 0.552 & 0.418 & 0.408 & 0.495 & 0.243 \\
+    Network trained in Davos & 0.544 & 0.422 & 0.393 & 0.497 & 0.243 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -305,7 +306,7 @@ avalanche warning, so the snow they record is not representative of the
 whole basin. With the station level all models therefore
 overestimate HS, with a bias between 0.17 (flat map) and 0.25\,m, and their
 errors grow. With the station level, the network trained in Davos reaches
-0.495\,m and $R^2=0.408$, against 0.418\,m and 0.552 with the observed
+0.497\,m and $R^2=0.393$, against 0.422\,m and 0.544 with the observed
 level: even with a good pattern, the station level adds about 0.08\,m to
 the MAE.
 

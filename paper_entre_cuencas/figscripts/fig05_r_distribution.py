@@ -29,6 +29,7 @@ OUT = HERE.parent / "figures"
 K_ANCHO = 1.1953  # escala del lienzo: la figura recortada mide el ancho de linea (390 pt), letra a 8 pt
 RES = HERE.parents[1] / "results" / "entre_cuencas"
 SEEDS = (7, 42, 123)
+SEEDS_DB = (7, 42, 123, 1, 2, 3)   # Davos base network: six seeds
 NAME = {"davos": "Davos", "izas": "Izas"}
 COL = {"chan": "#bdbdbd", "rf": "#7f7f7f", "net": "#1f77b4", "own": "#2ca02c"}
 
@@ -47,7 +48,7 @@ def r_of(model, dest, split):
 
 
 def seeds(prefix, dest, split):
-    return pd.concat([r_of(f"{prefix}_s{s}", dest, split) for s in SEEDS], axis=1).mean(axis=1)
+    return pd.concat([r_of(f"{prefix}_s{s}", dest, split) for s in (SEEDS_DB if prefix == "ec_davos_B" else SEEDS)], axis=1).mean(axis=1)
 
 
 def main():

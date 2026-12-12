@@ -32,6 +32,7 @@ OUT = 'results/entre_cuencas'
 ROOT = {'izas': 'E:/PycharmProjects/SnowPrediction/dataset_v4_ms_sx200',
         'davos': 'E:/PycharmProjects/SnowPrediction/dataset_davos_1m_v1'}
 SEEDS = (7, 42, 123)
+SEEDS_DB = (7, 42, 123, 1, 2, 3)   # red base de Davos: semillas 1-3 anadidas el 12-12-2026
 N_BINS = 100
 
 
@@ -65,7 +66,7 @@ def main():
     filas = []
     for origen, destino in (('davos', 'izas'), ('izas', 'davos')):
         et = f'{destino}_{split_}_{datos[destino]}'
-        modelos = [f'ec_{origen}_B_s{s}' for s in SEEDS] + [f'rf_{origen}']
+        modelos = [f'ec_{origen}_B_s{s}' for s in (SEEDS_DB if origen == 'davos' else SEEDS)] + [f'rf_{origen}']
         ref = {m: pd.read_csv(os.path.join(OUT, 'eval', f'{m}__{et}', 'tesela.csv')).set_index('tile_id')
                for m in modelos}
         P = {m: np.load(os.path.join(OUT, 'pred', f'{m}__{et}.npz')) for m in modelos}

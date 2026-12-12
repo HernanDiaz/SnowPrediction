@@ -27,6 +27,7 @@ OUT = HERE.parent / "figures"
 K_ANCHO = 1.0  # escala del lienzo: la figura recortada mide 0.85 del ancho de linea (333 pt), letra a 8 pt
 RES = HERE.parents[1] / "results" / "entre_cuencas"
 SEEDS = (7, 42, 123)
+SEEDS_DB = (7, 42, 123, 1, 2, 3)   # Davos base network: six seeds
 NAME = {"davos": "Davos", "izas": "Izas"}
 DATOS = {"izas": "izas_test_ec_izas_2026", "davos": "davos_test_ec_davos_B_s42"}
 COL = {"chan": "#bdbdbd", "rf": "#7f7f7f", "net": "#1f77b4", "own": "#2ca02c",
@@ -60,8 +61,8 @@ def main():
         grupo = ["net", "net", "net", "own", "own", "conj"]
         for x, g, (k, lab, m, sem) in zip(xs, grupo, items):
             if sem:
-                v = np.array([rt(f"{m}_s{s}", dest) for s in SEEDS])
-                ax.scatter(np.full(3, x) + np.array([-0.12, 0, 0.12]), v, s=9,
+                v = np.array([rt(f"{m}_s{s}", dest) for s in (SEEDS_DB if m == "ec_davos_B" else SEEDS)])
+                ax.scatter(np.full(len(v), x) + np.linspace(-0.15, 0.15, len(v)), v, s=9,
                            facecolor="white", edgecolor=COL[g], lw=0.7, zorder=3)
                 mu = v.mean(); top = max(mu, v.max())
             else:

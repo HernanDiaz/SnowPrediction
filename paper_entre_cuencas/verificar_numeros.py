@@ -23,6 +23,12 @@ EV = 'results/entre_cuencas/eval'
 RES = 'results/entre_cuencas'
 SEC = 'paper_entre_cuencas/sections'
 SEEDS = (7, 42, 123)
+# la red base de Davos tiene seis semillas (1, 2, 3 anadidas el 12-12-2026)
+SEEDS_DB = (7, 42, 123, 1, 2, 3)
+
+
+def sem_de(prefijo):
+    return SEEDS_DB if prefijo == 'ec_davos_B' else SEEDS
 # datos de evaluacion por (destino, split)
 DAT = {('izas', 'val'): 'izas_val_ec_izas_B_s42',
        ('davos', 'val'): 'davos_val_ec_davos_B_s42',
@@ -61,8 +67,8 @@ def metrica(modelo, destino, m='r', split='test', extra='', datos=None):
     return float(t[m].dropna().mean())
 
 
-def semillas(prefijo, destino, m='r', **kw):
-    v = [metrica(f'{prefijo}_s{s}', destino, m, **kw) for s in SEEDS]
+def semillas(prefijo, destino, m='r', seeds=None, **kw):
+    v = [metrica(f'{prefijo}_s{s}', destino, m, **kw) for s in (seeds or sem_de(prefijo))]
     return None if any(x is None for x in v) else np.array(v)
 
 
@@ -118,7 +124,7 @@ def main():
                 continue
             if (origen, split) == ('davos', 'test'):     # semillas citadas en el texto
                 chk_lit(f'{tag} {split} red por semilla (texto)',
-                        f'{f3(b[0])}, {f3(b[1])} and {f3(b[2])}', R, ctx='(seeds {})')
+                        ', '.join(f3(x) for x in b[:-1]) + f' and {f3(b[-1])}', R, ctx='(seeds {})')
             chk_lit(f'{tag} {split} red media±sd (tabla)', pm_tab(b), R)
             chk_lit(f'{tag} {split} RF', f3(rf), R)
             chk_lit(f'{tag} {split} mejor canal', f3(ca), R)
@@ -129,9 +135,9 @@ def main():
                     for nom, v in (('red', b.mean()), ('RF', rf), ('canal', ca)):
                         chk_lit(f'{tag} {nom} en {sec}', f3(v), sec)
                 if origen == 'davos':
-                    chk_bool(f'{tag} red > RF en las 3 semillas', bool((b > rf).all()))
-                    chk_bool(f'{tag} red > canal en 2 de 3 semillas ("two of the three")',
-                             int((b > ca).sum()) == 2)
+                    chk_bool(f'{tag} red > RF en las 6 semillas', bool((b > rf).all()))
+                    chk_bool(f'{tag} red > canal en 4 de 6 semillas ("four of the six")',
+                             int((b > ca).sum()) == 4)
                     chk_bool(f'{tag} media red > canal ("on average", conclusiones)', b.mean() > ca)
                     chk_lit(f'{tag} diferencia vs RF', f3(b.mean() - rf), R, ctx='by {} on average')
                     chk_lit(f'{tag} diferencia vs RF (limitaciones)', f3(b.mean() - rf), AN)
@@ -192,6 +198,13 @@ def main():
             sb, sr = semillas('ec_davos_B', 'davos'), semillas('ec_davos_rel', 'davos')
             chk_bool('davos: rel por encima de B en las tres semillas',
                      sb is not None and sr is not None and sr.min() > sb.max())
+            if sb is not None and sr is not None:
+                from scipy.stats import mannwhitneyu
+                p = mannwhitneyu(sr, sb, alternative='two-sided', method='exact').pvalue
+                chk_lit('davos: Mann-Whitney rel vs B (dos colas, exacto)',
+                        f'({len(sr)} against {len(sb)} seeds, $p={p:.3f}$)'
+                        .replace('3 against', 'three against').replace('6 seeds', 'six seeds'), R)
+                chk_bool(f'davos: rel vs B significativa (p={p:.4f} < 0.05)', p < 0.05)
         for m in ('spaef', 'r2_nivel', 'mae_nivel'):
             chk_lit(f'{cuenca} RF propio {m}', f3(metrica(f'rf_{cuenca}', cuenca, m)), R)
         chk_lit(f'{cuenca} mejor canal propio', f3(metrica(f'canal_{cuenca}', cuenca)), R)
@@ -228,7 +241,7 @@ def main():
 
     # --- Fig. rdist: % teselas red > RF y n teselas (test) ----------------
     for origen, destino in (('davos', 'izas'), ('izas', 'davos')):
-        ps = [os.path.join(carpeta(f'ec_{origen}_B_s{s}', destino), 'tesela.csv') for s in SEEDS]
+        ps = [os.path.join(carpeta(f'ec_{origen}_B_s{s}', destino), 'tesela.csv') for s in sem_de(f'ec_{origen}_B')]
         prf = os.path.join(carpeta(f'rf_{origen}', destino), 'tesela.csv')
         if all(os.path.exists(p) for p in ps + [prf]):
             net = pd.concat([pd.read_csv(p).set_index('tile_id')['r'] for p in ps], axis=1).mean(axis=1)
@@ -301,7 +314,7 @@ def main():
         return t.groupby('date')['r'].mean() if col == 'r' else t.set_index('date')[col]
 
     def red_fecha(prefijo, destino, col):
-        v = [por_fecha(f'{prefijo}_s{s}', destino, col) for s in SEEDS]
+        v = [por_fecha(f'{prefijo}_s{s}', destino, col) for s in sem_de(prefijo)]
         return None if any(x is None for x in v) else pd.concat(v, axis=1).mean(axis=1)
 
     mp = red_fecha('ec_davos_B', 'izas', 'media_pred'); mo = por_fecha('rf_davos', 'izas', 'media_obs')
@@ -441,7 +454,7 @@ def main():
     rf_di = metrica('rf_davos', 'izas', split='val')
     rf_id = metrica('rf_izas', 'davos', split='val')
     chk_lit('n1074 davos propia', pm_txt(n_d), AN, ctx='0.687 to ${}$')
-    chk_lit('n1074 davos->izas', pm_txt(n_i), AN, ctx='${}$ against 0.465')
+    chk_lit('n1074 davos->izas', pm_txt(n_i), AN, ctx='${}$ against ' + f3(semillas('ec_davos_B', 'izas', split='val').mean()))
     chk_lit('RF davos en Izas (val)', f3(rf_di), AN, ctx='Davos RF ({})')
     chk_bool(f'n1074 por encima del RF en las 3 semillas: {n_i} > {rf_di}',
              n_i is not None and rf_di is not None and bool((n_i > rf_di).all()))
@@ -456,8 +469,8 @@ def main():
     D = {}
     for g, _ in G:
         for pre, d in cols:
-            bb = semillas(pre, d, split='val')
-            pp = semillas(pre, d, split='val', extra=f'_perm_{g}')
+            bb = semillas(pre, d, split='val', seeds=SEEDS)   # permutacion: semillas 7, 42, 123
+            pp = semillas(pre, d, split='val', seeds=SEEDS, extra=f'_perm_{g}')
             D[(g, pre, d)] = None if bb is None or pp is None else float((bb - pp).mean())
     if any(v is None for v in D.values()):
         chk_lit('importancia (fig. 8)', None, AN)

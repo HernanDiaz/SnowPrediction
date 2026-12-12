@@ -34,9 +34,10 @@ OUT = 'results/entre_cuencas'
 IMIS = 'E:/PycharmProjects/SnowPrediction/data/davos/proc_imis/hs_en_vuelos.csv'
 EST = ['DAV2', 'DAV3', 'DAV4', 'FLU2', 'KES2', 'KLO3', 'PAR2', 'WFJ2', 'ZNZ2']
 SEEDS = (7, 42, 123)
+SEEDS_DB = (7, 42, 123, 1, 2, 3)   # red base de Davos: semillas 1-3 anadidas el 12-12-2026
 MODELOS = ([f'ec_izas_rel_s{s}' for s in SEEDS] + [f'ec_izas_B_s{s}' for s in SEEDS]
            + [f'ec_conj_s{s}' for s in SEEDS] + ['rf_izas']
-           + [f'ec_davos_rel_s{s}' for s in SEEDS] + [f'ec_davos_B_s{s}' for s in SEEDS])
+           + [f'ec_davos_rel_s{s}' for s in SEEDS] + [f'ec_davos_B_s{s}' for s in SEEDS_DB])
 
 
 def niveles(fechas):

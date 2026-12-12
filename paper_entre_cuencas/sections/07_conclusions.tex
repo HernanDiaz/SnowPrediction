@@ -12,27 +12,27 @@ elevation. The research questions are answered as follows.
 \textit{RQ1. Can a deep network predict the spatial distribution of HS at 1\,m
 from terrain and satellite inputs alone, within a surveyed basin?}
 Yes. Trained and evaluated within each basin on held-out seasons, the
-network reaches a mean per-tile correlation of 0.819 in Izas and 0.694 in
+network reaches a mean per-tile correlation of 0.819 in Izas and 0.693 in
 Davos, above an RF on the same inputs (0.744 and 0.605), and 0.638 and
 0.606 on areas not seen in training. Given the observed level of each
-date, the maps reach an $R^2$ of 0.594 in Izas and 0.552 in Davos.
+date, the maps reach an $R^2$ of 0.594 in Izas and 0.543 in Davos.
 
 \textit{RQ2. How much of the HS pattern of basin B does a network trained
 only in basin A reproduce, compared with an RF trained on the same data of
 A and with the best single input channel?}
 Part of it, and more in one direction. The network reaches a mean per-tile
-correlation of 0.575 from Davos to Izas and 0.497 from Izas to Davos. The
+correlation of 0.570 from Davos to Izas and 0.497 from Izas to Davos. The
 pattern learned in Davos, the larger basin with the wider range of
 elevation, transfers better than that learned in Izas, whose surveyed area
 spans a narrow range of elevation that lies within that of Davos. The
 margins over the simple references are small. From Davos to Izas the
-network is above the RF (0.541) in all three seeds and above the best
+network is above the RF (0.541) in all six seeds and above the best
 single channel (0.556) on average, by margins of the order of the spread
 between seeds. From Izas to Davos it is level with the RF (0.503) and below
 the best single channel (0.524).
 
 \textit{RQ3. How much is lost relative to a network trained in basin B?}
-About 0.2 of correlation: 0.244 in Izas and 0.197 in Davos. The
+About 0.2 of correlation: 0.249 in Izas and 0.195 in Davos. The
 transferred network places the main accumulation and scour areas but
 smooths them and misses single drifts.
 
@@ -54,7 +54,7 @@ rises to 0.62\,m, against 0.70\,m for a flat map at the same level and
 0.57\,m for the RF of Izas, and it explains little of the variation
 within each date ($R^2=0.06$). This test could only be made in the weaker
 direction; with the pattern of the network trained in Davos, the station
-level raises the MAE from 0.42 to 0.49\,m.
+level raises the MAE from 0.42 to 0.50\,m.
 
 Several avenues for further study are identified. First, how to obtain the
 level of an unsurveyed basin from automatic stations, since the
