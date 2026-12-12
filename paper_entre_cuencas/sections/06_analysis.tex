@@ -5,7 +5,8 @@
 \label{subsec:overall}
 
 Taken together, the results follow the amount of information about the
-destination basin that each model receives. The joint network, trained on
+destination basin that each model receives (Fig.~\ref{fig:overall}). The
+joint network, trained on
 surveys of both basins, is at the level of or above the base network
 trained in the destination basin alone ($\rt$ 0.833 against 0.819 in Izas
 and 0.728 against 0.694 in Davos). Both are well above the transferred
@@ -17,9 +18,19 @@ transferred network is ahead on the metrics of the spatial distribution in
 both directions, and on the main metric from Davos to Izas; the RF is ahead
 only in the error in metres, for the reason given in
 Section~\ref{subsec:amplitude}. The exception is the main metric from Izas
-to Davos, where network and RF are level (0.497 against 0.503). This is the
-direction in which the origin basin is the smaller and less varied of the
-two (Section~\ref{subsec:asym}).
+to Davos, where network and RF are level (0.497 against 0.503) and both are
+slightly below the best single channel of the origin basin (0.524). This is
+the direction in which the origin basin is the smaller and less varied of
+the two (Section~\ref{subsec:asym}).
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics{fig10_overall.pdf}
+  \caption{$\rt$ in each destination basin (test data) by the basin the
+  model is trained on. Networks: mean over three seeds (filled) and each
+  seed (open).}
+  \label{fig:overall}
+\end{figure}
 
 \subsection{Tiling and training size}
 \label{subsec:sens}

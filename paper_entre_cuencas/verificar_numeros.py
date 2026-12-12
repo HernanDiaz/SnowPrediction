@@ -139,6 +139,11 @@ def main():
                 else:
                     chk_bool(f'{tag} 2 semillas > RF y 1 por debajo', int((b > rf).sum()) == 2)
                     chk_bool(f'{tag} red < canal en todas las semillas', bool((b < ca).all()))
+                    # 7.1 (fig. overall): red y RF por debajo del mejor canal
+                    chk_lit(f'{tag} red/RF en 7.1', f'{f3(b.mean())} against {f3(rf)}', AN)
+                    chk_lit(f'{tag} mejor canal en 7.1', f3(ca), AN,
+                            ctx='best single channel of the origin basin ({})')
+                    chk_bool(f'{tag} red y RF < canal (7.1)', b.mean() < ca and rf < ca)
                 chk_lit(f'{tag} brecha', f3(own.mean() - b.mean()), R,
                         ctx='{} in ' + nombre[destino])
                 chk_lit(f'{tag} brecha (conclusiones)', f3(own.mean() - b.mean()), C)
