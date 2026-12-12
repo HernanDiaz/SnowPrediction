@@ -27,13 +27,16 @@ pasada() {  # norma|- modelo...; un reintento con los que falten
     [ ${#faltan[@]} -eq 0 ] && { echo "[$(date '+%F %T')] $et: todo hecho"; return; }
     echo "[$(date '+%F %T')] $et: ${faltan[*]}"
     $PY scripts/lakes_eval.py --modelo "${faltan[@]}" --datos $DAT \
-      $([ "$n" != - ] && echo --norma $n) 2>&1 | grep -v Warning | grep -v "teselas, "
+      $([ "$n" != - ] && echo --norma $n) --guardar-pred $GUARDAR 2>&1 | grep -v Warning | grep -v "teselas, "
   done
   for m in "$@"; do
     m=$(basename "${m%%=*}" .pth)
     [ -f "$OUT/eval/${m}__${et}/resumen.json" ] || { echo "FALLO $m $et"; FALLOS=$((FALLOS + 1)); }
   done
 }
+
+# predicciones de 1 m guardadas solo para estos (~1,7 GB cada una; disco)
+GUARDAR="canal_izas canal_davos rf_izas rf_davos ec_izas_B_s42 ec_davos_B_s42 ec_izas_rel_s42 ec_davos_rel_s42 ec_conj_s42"
 
 IB="ec_izas_B_s7 ec_izas_B_s42 ec_izas_B_s123"
 DB="ec_davos_B_s7 ec_davos_B_s42 ec_davos_B_s123"   # de momento 3 semillas (1, 2, 3 pendientes)

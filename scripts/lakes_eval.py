@@ -62,19 +62,20 @@ class Modelo:
     prediccion de 1 m, que se escribe tesela a tesela en el .npz (zip) para no
     tenerla entera en memoria."""
 
-    def __init__(self, nombre, pred_fn, etiq):
+    def __init__(self, nombre, pred_fn, etiq, guardar=True):
         self.nombre, self.pred_fn, self.etiq = nombre, pred_fn, etiq
         self.es_canal = isinstance(pred_fn, Canal)
         self.od = os.path.join(OUT, 'eval', f'{nombre}__{etiq}')
         os.makedirs(self.od, exist_ok=True)
         self.zpath = os.path.join(OUT, 'pred', f'{nombre}__{etiq}.npz')
-        self.zf = zipfile.ZipFile(self.zpath + '.tmp', 'w', zipfile.ZIP_DEFLATED)
+        self.zf = zipfile.ZipFile(self.zpath + '.tmp', 'w', zipfile.ZIP_DEFLATED) if guardar else None
         self.filas, self.F, self.lo, self.lp = [], [], [], []
 
     def tesela(self, t, fecha, obs, v, P):
         pr = P.astype(np.float64) if self.es_canal else np.maximum(P.astype(np.float64), 0.0)
-        with self.zf.open(f'{t}.npy', 'w', force_zip64=True) as fh:
-            np.lib.format.write_array(fh, P.astype(np.float16), allow_pickle=False)
+        if self.zf is not None:
+            with self.zf.open(f'{t}.npy', 'w', force_zip64=True) as fh:
+                np.lib.format.write_array(fh, P.astype(np.float16), allow_pickle=False)
         mo, mp, sel = celdas(obs, pr, v, 3)
         n = int(sel.sum())
         f = {'tile_id': t, 'date': fecha, 'n_celdas': n}
@@ -102,8 +103,9 @@ class Modelo:
         self.lo, self.lp = [], []
 
     def cierra(self, datos, norma):
-        self.zf.close()
-        os.replace(self.zpath + '.tmp', self.zpath)
+        if self.zf is not None:
+            self.zf.close()
+            os.replace(self.zpath + '.tmp', self.zpath)
         T = pd.DataFrame(self.filas)
         T.to_csv(os.path.join(self.od, 'tesela.csv'), index=False)
         Fd = pd.DataFrame(self.F)
@@ -131,6 +133,8 @@ def main():
     ap.add_argument('--datos', required=True)
     ap.add_argument('--norma', default=None)
     ap.add_argument('--workers', type=int, default=4)
+    ap.add_argument('--guardar-pred', nargs='*', default=None,
+                    help='modelos cuya prediccion de 1 m se guarda (por defecto todos; ~1,7 GB cada uno)')
     a = ap.parse_args()
 
     dc = load_config(a.datos)
@@ -152,7 +156,10 @@ def main():
         # 'pesos.pth=config.yaml': red con la config de otra (la conjunta usa la de la relativa)
         m, cfg = m.split('=', 1) if '=' in m else (m, a.config_modelo)
         pred_fn, nombre = predictor(m, cfg, device)
-        M.append(Modelo(nombre, pred_fn, etiq))
+        if hasattr(pred_fn, 'rf'):
+            pred_fn.rf.n_jobs = -1          # solo velocidad: la prediccion no cambia
+        M.append(Modelo(nombre, pred_fn, etiq,
+                        guardar=a.guardar_pred is None or nombre in a.guardar_pred))
     print(f'{[x.nombre for x in M]} -> {etiq}: {len(df)} teselas', flush=True)
 
     B = 8
