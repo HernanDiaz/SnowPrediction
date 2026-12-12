@@ -24,7 +24,7 @@ plt.rcParams.update({"font.family": "serif",
                      "ytick.labelsize": 8, "pdf.fonttype": 42})
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "figures"
-K_ANCHO = 1.188  # escala del lienzo: la figura recortada mide el ancho de linea (390 pt), letra a 8 pt
+K_ANCHO = 1.0  # escala del lienzo: la figura recortada mide 0.85 del ancho de linea (333 pt), letra a 8 pt
 RES = HERE.parents[1] / "results" / "entre_cuencas"
 SEEDS = (7, 42, 123)
 NAME = {"davos": "Davos", "izas": "Izas"}
