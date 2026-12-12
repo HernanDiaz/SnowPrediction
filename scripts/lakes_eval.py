@@ -126,7 +126,7 @@ class Modelo:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--modelo', required=True, nargs='+',
-                    help='uno o varios modelos; cada tesela se lee una sola vez para todos')
+                    help='uno o varios modelos (o pesos.pth=config.yaml); cada tesela se lee una sola vez para todos')
     ap.add_argument('--config-modelo', default=None, help='solo con un unico modelo .pth')
     ap.add_argument('--datos', required=True)
     ap.add_argument('--norma', default=None)
@@ -149,7 +149,9 @@ def main():
     os.makedirs(os.path.join(OUT, 'pred'), exist_ok=True)
     M = []
     for m in a.modelo:
-        pred_fn, nombre = predictor(m, a.config_modelo, device)
+        # 'pesos.pth=config.yaml': red con la config de otra (la conjunta usa la de la relativa)
+        m, cfg = m.split('=', 1) if '=' in m else (m, a.config_modelo)
+        pred_fn, nombre = predictor(m, cfg, device)
         M.append(Modelo(nombre, pred_fn, etiq))
     print(f'{[x.nombre for x in M]} -> {etiq}: {len(df)} teselas', flush=True)
 

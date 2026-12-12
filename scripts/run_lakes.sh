@@ -23,13 +23,14 @@ pasada() {  # norma|- modelo...; un reintento con los que falten
   for i in 1 2; do
     [ -f "$OUT/PARAR" ] && { echo "[$(date '+%F %T')] PAUSA (existe $OUT/PARAR)"; exit 3; }
     local faltan=()
-    for m in "$@"; do [ -f "$OUT/eval/${m}__${et}/resumen.json" ] || faltan+=("$m"); done
+    for m in "$@"; do local nm=$(basename "${m%%=*}" .pth); [ -f "$OUT/eval/${nm}__${et}/resumen.json" ] || faltan+=("$m"); done
     [ ${#faltan[@]} -eq 0 ] && { echo "[$(date '+%F %T')] $et: todo hecho"; return; }
     echo "[$(date '+%F %T')] $et: ${faltan[*]}"
     $PY scripts/lakes_eval.py --modelo "${faltan[@]}" --datos $DAT \
       $([ "$n" != - ] && echo --norma $n) 2>&1 | grep -v Warning | grep -v "teselas, "
   done
   for m in "$@"; do
+    m=$(basename "${m%%=*}" .pth)
     [ -f "$OUT/eval/${m}__${et}/resumen.json" ] || { echo "FALLO $m $et"; FALLOS=$((FALLOS + 1)); }
   done
 }
@@ -37,7 +38,8 @@ pasada() {  # norma|- modelo...; un reintento con los que falten
 IB="ec_izas_B_s7 ec_izas_B_s42 ec_izas_B_s123"
 DB="ec_davos_B_s7 ec_davos_B_s42 ec_davos_B_s123"   # de momento 3 semillas (1, 2, 3 pendientes)
 REL="ec_izas_rel_s7 ec_izas_rel_s42 ec_izas_rel_s123 ec_davos_rel_s7 ec_davos_rel_s42 ec_davos_rel_s123"
-CONJ="ec_conj_s7 ec_conj_s42 ec_conj_s123"
+# la conjunta se carga con la config de la relativa (como en scripts/run_entre_cuencas_confirmacion.sh)
+CONJ=$(for s in 7 42 123; do printf "%s " "results/entre_cuencas/weights/ec_conj_s$s.pth=configs/entre_cuencas/ec_izas_rel_s$s.yaml"; done)
 
 pasada - canal_izas canal_davos rf_izas rf_davos $IB $DB $REL $CONJ
 pasada v3 rf_izas $IB
