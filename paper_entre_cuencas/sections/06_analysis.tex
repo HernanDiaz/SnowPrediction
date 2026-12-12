@@ -10,7 +10,7 @@
 \section{Discussion}
 \label{sec:analysis}
 
-\subsection{Overall picture}
+\subsection{Synthesis of the results}
 \label{subsec:overall}
 
 Taken together, the results follow the amount of information about the
@@ -33,7 +33,7 @@ the direction in which the origin basin is the smaller and less varied of
 the two (Section~\ref{subsec:asym}).
 
 
-\subsection{Tiling and training size}
+\subsection{Sensitivity to tiling and training-set size}
 \label{subsec:sens}
 
 Trained on the 1\,074
@@ -53,7 +53,7 @@ drawn from the whole of Davos, they keep the variety of its terrain: the
 test rules out the number of tiles, not the variety of the terrain seen in
 training.
 
-\subsection{What the transferred networks use}
+\subsection{Input importance of the transferred networks}
 \label{subsec:importance}
 
 The importance of each group of input channels is measured by permutation:
@@ -84,7 +84,7 @@ Izas. The satellite cloud channels contribute to no network. What
 each network carries to the other basin is therefore mostly its use of the
 1\,m terrain.
 
-\subsection{Why the transfer is asymmetric}
+\subsection{Asymmetry of the transfer}
 \label{subsec:asym}
 
 The \DtoI{} network is ahead of the RF and the \ItoD{} network is not.
@@ -113,7 +113,7 @@ are consistent with the results but are not tested separately; with two
 basins, the direction of the asymmetry cannot be attributed to a single
 property of either one.
 
-\subsection{Why removing the level may help in Davos}
+\subsection{Effect of the level-free target in Davos}
 \label{subsec:why_rel}
 
 The relative network is above the base network in all seeds in
@@ -145,7 +145,7 @@ is easier to estimate and removing it changes little.
   \label{fig:alpha}
 \end{figure}
 
-\subsection{Pattern against amplitude}
+\subsection{Spatial pattern versus amplitude}
 \label{subsec:amplitude}
 
 The network ranks better than the RF by \SPAEF{} and worse by
