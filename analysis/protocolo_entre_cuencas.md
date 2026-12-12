@@ -819,3 +819,20 @@ continuación se ejecuta una sola vez `scripts/run_entre_cuencas_confirmacion.sh
 Izas → Davos en el test de Davos (2024-2026) y Davos → Izas en Izas 2025-26,
 con los modelos de la tabla del apartado 8 (sin exploratorios, registro del
 7-12-2026). Después no se cambia ningún modelo, dato ni criterio.
+
+
+## Registro — 12-12-2026: semillas adicionales de la red B de Davos
+
+Decisión de Hernán Díaz (11-12-2026), posterior a la confirmación del 8-12-2026:
+tres semillas más (1, 2 y 3) de la red B de Davos, copia exacta de
+`ec_davos_B_s42.yaml` salvo la semilla, para tener seis semillas en la
+comparación con la red relativa en Davos. La confirmación del 8-12-2026 y su
+`CONGELADO.json` no cambian. Al terminar las tres, se congelan aparte
+(`scripts/entre_cuencas_congelar_extra.py` → `CONGELADO_semillas_extra.json`,
+con el HEAD de ese momento y las huellas de sus pesos) y
+`scripts/run_entre_cuencas_semillas_extra_test.sh` las evalúa con los mismos
+cálculos que las semillas 7, 42 y 123: desarrollo (Izas val, también con la
+norma de Davos; Davos val; Izas 2025) y test (Davos → Izas en Izas 2025-26, con
+la norma de Izas y con la de Davos; test de Davos como referencia dentro de la
+cuenca). Estos resultados de test son posteriores a la confirmación y se
+declaran como tales; no cambian ningún criterio ni decisión ya tomada.

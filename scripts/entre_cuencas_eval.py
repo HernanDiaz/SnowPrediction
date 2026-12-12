@@ -62,15 +62,18 @@ GRUPOS = {'topo1': [0, 1, 2, 3, 4], 'sx': list(range(5, 13)), 'topo5': list(rang
           'sat_nieve': [18, 20, 21, 22], 'sat_nubes': [19, 23, 24, 25]}
 
 
-def candado_confirmacion():
+def candado_confirmacion(fichero='CONGELADO.json', modelo=None):
     """La confirmacion (apartado 8) solo se abre si existe
     results/entre_cuencas/CONGELADO.json (lo escribe el usuario al congelar,
     registro del protocolo), su commit es el HEAD actual y el codigo no tiene
-    cambios sin comitear. Si no, se detiene sin leer ningun dato de test."""
+    cambios sin comitear. Si no, se detiene sin leer ningun dato de test.
+    Las semillas adicionales de la red B de Davos (registro del 12-12-2026)
+    tienen su propia congelacion, CONGELADO_semillas_extra.json, que solo abre
+    el test para los modelos que lista."""
     import subprocess
-    f = os.path.join(OUT, 'CONGELADO.json')
+    f = os.path.join(OUT, fichero)
     if not os.path.exists(f):
-        sys.exit('NO: falta results/entre_cuencas/CONGELADO.json (la confirmacion no se ha congelado)')
+        sys.exit(f'NO: falta results/entre_cuencas/{fichero} (la confirmacion no se ha congelado)')
     import hashlib
     import re
     c = json.load(open(f, encoding='utf-8'))
@@ -90,6 +93,8 @@ def candado_confirmacion():
         sys.exit('NO: hay cambios sin comitear en el codigo: ' + sucio.replace('\n', '; '))
     # huellas de lo que git no controla (pesos, RF, mejor canal, CSV de Davos...),
     # escritas por scripts/entre_cuencas_congelar.py al congelar
+    if 'modelos' in c and modelo not in c['modelos']:
+        sys.exit(f'NO: {modelo} no esta en {fichero} (solo {c["modelos"]})')
     huellas = c.get('huellas') or {}
     if not huellas:
         sys.exit('NO: CONGELADO.json sin huellas (usar scripts/entre_cuencas_congelar.py)')
@@ -203,11 +208,13 @@ def main():
     ap.add_argument('--permuta', default=None, choices=sorted(GRUPOS))
     ap.add_argument('--confirmacion', action='store_true',
                     help='abre el test de confirmacion (solo con CONGELADO.json, ver candado_confirmacion)')
+    ap.add_argument('--congelado', default='CONGELADO.json',
+                    help='fichero de congelacion (CONGELADO_semillas_extra.json para las semillas 1-3 de Davos)')
     a = ap.parse_args()
     if a.confirmacion:
         if a.split != 'test' or a.permuta:
             sys.exit('NO: --confirmacion es solo para --split test, sin permutaciones')
-        candado_confirmacion()
+        candado_confirmacion(a.congelado, a.modelo)
 
     dc = load_config(a.datos)
     dc['data']['root'] = str(_resolve(dc['data']['root']))
