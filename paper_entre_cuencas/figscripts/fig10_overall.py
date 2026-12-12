@@ -24,7 +24,7 @@ plt.rcParams.update({"font.family": "serif",
                      "ytick.labelsize": 8, "pdf.fonttype": 42})
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "figures"
-K_ANCHO = 1.175  # escala del lienzo: la figura recortada mide el ancho de linea (390 pt), letra a 8 pt
+K_ANCHO = 1.188  # escala del lienzo: la figura recortada mide el ancho de linea (390 pt), letra a 8 pt
 RES = HERE.parents[1] / "results" / "entre_cuencas"
 SEEDS = (7, 42, 123)
 NAME = {"davos": "Davos", "izas": "Izas"}
@@ -52,7 +52,7 @@ def main():
                  ("rf", "RF", f"rf_{dest}", False),
                  ("own", "ResUNet++", f"ec_{dest}_B", True),
                  ("conj", "Joint\nResUNet++", "ec_conj", True)]
-        xs = [0, 1.05, 2.3, 3.75, 5.0, 6.62]
+        xs = [0, 1, 2, 3.4, 4.4, 5.8]
         ax = axs[j]
         medias = {}
         for x, (k, lab, m, sem) in zip(xs, items):
@@ -69,15 +69,13 @@ def main():
             medias[(m, x)] = mu
         print(f"{orig}->{dest}:", {k[0]: round(v, 3) for k, v in medias.items()})
         # grupos por cuenca de entrenamiento (origen de cada modelo); banda gris: entrenados en el destino
-        ax.axvspan(3.1, 5.75, color="#f0f0f0", zorder=0, lw=0)
-        for a, b, lab in ((-0.5, 2.95, f"Origin ({NAME[orig]})"),
-                          (3.1, 5.75, f"Origin ({NAME[dest]})"), (5.9, 7.35, "Both")):
-            ax.text((a + b) / 2, -0.2, lab, transform=ax.get_xaxis_transform(),
+        ax.axvspan(2.75, 5.05, color="#f0f0f0", zorder=0, lw=0)
+        for a, b, lab in ((-0.5, 2.6, f"Origin ({NAME[orig]})"),
+                          (2.75, 5.05, f"Origin ({NAME[dest]})"), (5.2, 6.5, "Both")):
+            ax.text((a + b) / 2, -0.04, lab, transform=ax.get_xaxis_transform(),
                     ha="center", va="top", fontsize=8)
-        ax.set_xticks(xs)
-        ax.set_xticklabels([it[1] for it in items])
-        ax.tick_params(axis="x", length=0)
-        ax.set_xlim(-0.5, 7.35)
+        ax.set_xticks([])
+        ax.set_xlim(-0.5, 6.5)
         ax.set_ylim(0.4, 0.9)
         ax.grid(axis="y", color="#e5e5e5", lw=0.5, zorder=0)
         ax.set_axisbelow(True)
@@ -86,6 +84,12 @@ def main():
         ax.set_title(f"({'ab'[j]}) Destination {NAME[dest]}", fontsize=8, loc="left")
         if j == 0:
             ax.set_ylabel(r"Mean per-tile $r$ ($\bar{r}_t$)")
+    from matplotlib.lines import Line2D
+    h = [Line2D([], [], ls="", marker=MK["chan"], ms=6, mfc=COL["chan"], mec="k", mew=0.5),
+         Line2D([], [], ls="", marker=MK["rf"], ms=6, mfc=COL["rf"], mec="k", mew=0.5),
+         Line2D([], [], ls="", marker="o", ms=6, mfc="white", mec="k", mew=0.5)]
+    fig.legend(h, ["Best channel", "RF", "ResUNet++"], loc="upper center", ncol=3,
+               frameon=False, bbox_to_anchor=(0.5, 1.07), handletextpad=0.3, columnspacing=1.5)
     fig.savefig(OUT / "fig10_overall.pdf", bbox_inches="tight", pad_inches=0.01)
     fig.savefig(OUT / "fig10_overall.png", bbox_inches="tight", pad_inches=0.01, dpi=200)
     print("saved", OUT / "fig10_overall.pdf")
