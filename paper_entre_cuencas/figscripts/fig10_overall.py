@@ -24,7 +24,7 @@ plt.rcParams.update({"font.family": "serif",
                      "ytick.labelsize": 8, "pdf.fonttype": 42})
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "figures"
-K_ANCHO = 1.1865  # escala del lienzo: la figura recortada mide el ancho de linea (390 pt), letra a 8 pt
+K_ANCHO = 1.175  # escala del lienzo: la figura recortada mide el ancho de linea (390 pt), letra a 8 pt
 RES = HERE.parents[1] / "results" / "entre_cuencas"
 SEEDS = (7, 42, 123)
 NAME = {"davos": "Davos", "izas": "Izas"}
@@ -48,11 +48,11 @@ def main():
         # (clave de color, etiqueta, modelo o prefijo con semillas)
         items = [("chan", "Best\nchannel", f"canal_{orig}", False),
                  ("rf", "RF", f"rf_{orig}", False),
-                 ("net", "Network", f"ec_{orig}_B", True),
+                 ("net", "ResUNet++", f"ec_{orig}_B", True),
                  ("rf", "RF", f"rf_{dest}", False),
-                 ("own", "Network", f"ec_{dest}_B", True),
-                 ("conj", "Joint\nnetwork", "ec_conj", True)]
-        xs = [0, 1, 2, 3.4, 4.4, 5.8]
+                 ("own", "ResUNet++", f"ec_{dest}_B", True),
+                 ("conj", "Joint\nResUNet++", "ec_conj", True)]
+        xs = [0, 1.05, 2.3, 3.75, 5.0, 6.62]
         ax = axs[j]
         medias = {}
         for x, (k, lab, m, sem) in zip(xs, items):
@@ -69,15 +69,15 @@ def main():
             medias[(m, x)] = mu
         print(f"{orig}->{dest}:", {k[0]: round(v, 3) for k, v in medias.items()})
         # grupos por cuenca de entrenamiento (origen de cada modelo); banda gris: entrenados en el destino
-        ax.axvspan(2.8, 5.0, color="#f0f0f0", zorder=0, lw=0)
-        for a, b, lab in ((-0.5, 2.6, f"Origin ({NAME[orig]})"),
-                          (2.8, 5.0, f"Origin ({NAME[dest]})"), (5.2, 6.5, "Both")):
+        ax.axvspan(3.1, 5.75, color="#f0f0f0", zorder=0, lw=0)
+        for a, b, lab in ((-0.5, 2.95, f"Origin ({NAME[orig]})"),
+                          (3.1, 5.75, f"Origin ({NAME[dest]})"), (5.9, 7.35, "Both")):
             ax.text((a + b) / 2, -0.2, lab, transform=ax.get_xaxis_transform(),
                     ha="center", va="top", fontsize=8)
         ax.set_xticks(xs)
         ax.set_xticklabels([it[1] for it in items])
         ax.tick_params(axis="x", length=0)
-        ax.set_xlim(-0.5, 6.5)
+        ax.set_xlim(-0.5, 7.35)
         ax.set_ylim(0.4, 0.9)
         ax.grid(axis="y", color="#e5e5e5", lw=0.5, zorder=0)
         ax.set_axisbelow(True)
