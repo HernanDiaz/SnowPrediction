@@ -1,0 +1,24 @@
+{
+ "commit": "81ceaf97c006bebcd840514f2a542e3fb742853e",
+ "fecha": "2026-12-12T19:30:09",
+ "registro": "Registro - 12-12-2026: semillas adicionales de la red B de Davos",
+ "modelos": [
+  "ec_davos_B_s1",
+  "ec_davos_B_s2",
+  "ec_davos_B_s3"
+ ],
+ "huellas": {
+  "results/entre_cuencas/weights/ec_davos_B_s1.pth": "494a13f66f79ddeb996a549eb10d78ded65986021c2e9d33e9a49f9581f85fe4",
+  "results/entre_cuencas/weights/ec_davos_B_s2.pth": "9ee975167b205eba5016fdf55c15be295f52489abfc2a355825eca35db011bd1",
+  "results/entre_cuencas/weights/ec_davos_B_s3.pth": "b7317637a5d973aca7bcd44f8f08ef46b21a69d69b391c5c0a9644f989af3db8",
+  "results/entre_cuencas/rf/rf_izas.joblib": "a72af6e9861a981e0d2acd2f6f44e8a60cf9523bf52f9c9a6fac5284f147c865",
+  "results/entre_cuencas/rf/rf_davos.joblib": "0074feb203407466aef8d331debc68ca1c885912cf585d78d528df15e5bfd0fa",
+  "results/entre_cuencas/canal/canal_izas.json": "59c1d3319579b5f44cba2e6e51eaf17abccf429e028e92234a693b1f1030760e",
+  "results/entre_cuencas/canal/canal_davos.json": "10fed1dee06effb01b098099e726ca5004e37cd674bf4b43d93fe545461f180c",
+  "results/entre_cuencas/zona_comun_izas.npy": "b6d3344b48772841d6645499e23e62255061095c726c90b339317a5cecf109b0",
+  "dataset_davos_1m_v1/dataset_davos_1m_v1_sub.csv": "11503f11028829d76e6608b667818c975ff290bd4ce609c66adbdad2ebccdb56",
+  "dataset_davos_1m_v1/factor_imis.csv": "af3b9daae201d05fdda1131e52390292d4e69182bd157ba0d730e5e83f62c536",
+  "dataset_davos_1m_v1/media_fecha.csv": "6af204f71398dbef417e141ef9c72f555f2643bcb3cc266c70f9e6803969c03f",
+  "E:/PycharmProjects/SnowPrediction/data/davos/proc_imis/hs_en_vuelos.csv": "ab61e1db43825da1b8b073a10ae5207b6bfe675e8aac9123f5f2823be1ddb3c0"
+ }
+}

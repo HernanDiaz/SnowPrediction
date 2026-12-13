@@ -1,0 +1,10 @@
+[2026-12-11 12:19:16] empieza ec_davos_B_s1 (commit f202515)
+[2026-12-11 20:19:35] fin ec_davos_B_s1: estado 0, 480 min
+[2026-12-11 20:19:35] empieza ec_davos_B_s2 (commit f202515)
+[2026-12-11 21:16:43] PAUSA en ec_davos_B_s2 tras 57 min. Para seguir: rm results/entre_cuencas/PARAR y relanzar
+salta ec_davos_B_s1 (ya entrenada)
+[2026-12-12 04:20:43] reanuda ec_davos_B_s2 (commit f657589)
+[2026-12-12 11:28:52] fin ec_davos_B_s2: estado 0, 428 min
+[2026-12-12 11:28:52] empieza ec_davos_B_s3 (commit f657589)
+[2026-12-12 19:29:28] fin ec_davos_B_s3: estado 0, 480 min
+semillas extra terminadas

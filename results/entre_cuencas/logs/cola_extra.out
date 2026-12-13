@@ -1,0 +1,25 @@
+[2026-12-03 21:06:17] espera a la cola principal
+STOP: la cola principal se paro; no se sigue
+[2026-12-07 02:16:31] espera a la cola principal
+[2026-12-07 02:39:38] espera a la cola principal
+[2026-12-08 01:19:34] espera a la cola principal
+[2026-12-08 14:27:50] espera a la cola principal
+[2026-12-08 14:27:50] empieza (commit c6e3989)
+[2026-12-08 14:27:51] empieza ec_izas_sinsolape_B_s42 (intento 1, 26 GB libres)
+[2026-12-08 15:56:27] fin ec_izas_sinsolape_B_s42: estado 0, 88 min
+[2026-12-08 16:00:01] empieza ec_izas_sinsolape_B_s7 (intento 1, 27 GB libres)
+[2026-12-08 17:28:40] fin ec_izas_sinsolape_B_s7: estado 0, 88 min
+[2026-12-08 17:32:27] empieza ec_izas_sinsolape_B_s123 (intento 1, 27 GB libres)
+[2026-12-08 19:00:43] fin ec_izas_sinsolape_B_s123: estado 0, 88 min
+[2026-12-08 19:04:12] empieza ec_davos_n1074_B_s42 (intento 1, 27 GB libres)
+[2026-12-08 19:18:32] PARADA por peticion de Hernan (necesita GPU); ec_davos_n1074_B_s42 interrumpido, rehacer
+[2026-12-08 22:53:34] REANUDADA por peticion de Hernan (commit be71049); ec_davos_n1074_B_s42 se rehace desde cero
+[2026-12-08 22:53:37] espera a la cola principal
+[2026-12-08 22:53:37] empieza (commit be71049)
+[2026-12-08 22:53:42] empieza ec_davos_n1074_B_s42 (intento 1, 30 GB libres)
+[2026-12-09 00:07:12] fin ec_davos_n1074_B_s42: estado 0, 73 min
+[2026-12-09 00:10:40] empieza ec_davos_n1074_B_s7 (intento 1, 30 GB libres)
+[2026-12-09 01:27:11] fin ec_davos_n1074_B_s7: estado 0, 76 min
+[2026-12-09 01:30:45] empieza ec_davos_n1074_B_s123 (intento 1, 29 GB libres)
+[2026-12-09 02:43:36] fin ec_davos_n1074_B_s123: estado 0, 72 min
+extra terminada

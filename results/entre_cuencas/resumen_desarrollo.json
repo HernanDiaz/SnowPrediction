@@ -30,9 +30,25 @@
     "umbral_2sd": 0.0264,
     "cumplida": true
    },
-   "paso2_relativa": null,
+   "paso2_relativa": {
+    "por_semilla": {
+     "7": 0.4442,
+     "42": 0.4359,
+     "123": 0.4442
+    },
+    "media": 0.4414340648148604,
+    "sd": 0.004759772533147417
+   },
    "paso2_conjunta": null,
-   "paso2_relativa_propia": null,
+   "paso2_relativa_propia": {
+    "por_semilla": {
+     "7": 0.5959,
+     "42": 0.6301,
+     "123": 0.6314
+    },
+    "media": 0.6191253561815083,
+    "sd": 0.02014987476796895
+   },
    "H3_red_B_propia": {
     "por_semilla": {
      "7": 0.5974,
@@ -200,9 +216,25 @@
     "umbral_2sd": 0.0103,
     "cumplida": false
    },
-   "paso2_relativa": null,
+   "paso2_relativa": {
+    "por_semilla": {
+     "7": 0.4917,
+     "42": 0.4969,
+     "123": 0.4917
+    },
+    "media": 0.4934450193429707,
+    "sd": 0.0030345041651347097
+   },
    "paso2_conjunta": null,
-   "paso2_relativa_propia": null,
+   "paso2_relativa_propia": {
+    "por_semilla": {
+     "7": 0.7384,
+     "42": 0.7318,
+     "123": 0.7433
+    },
+    "media": 0.7378327062329801,
+    "sd": 0.005762083771624036
+   },
    "H3_red_B_propia": {
     "por_semilla": {
      "7": 0.7113,

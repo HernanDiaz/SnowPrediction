@@ -1,0 +1,70 @@
+{
+ "modelo": "canal_davos",
+ "datos": "configs/entre_cuencas/ec_izas_2026.yaml",
+ "split": "test",
+ "destino": "izas",
+ "norma": "v3",
+ "permuta": null,
+ "n_teselas": 423,
+ "n_teselas_eval": 423,
+ "r_tesela": 0.5561380557298536,
+ "spaef_tesela": NaN,
+ "r5_tesela": 0.5682367290743147,
+ "r10_tesela": 0.5598132368790191,
+ "r_tesela_por_fecha": {
+  "20251209": 0.4377,
+  "20260223": 0.5818,
+  "20260304": 0.5978,
+  "20260312": 0.5535,
+  "20260324": 0.5802,
+  "20260409": 0.5692,
+  "20260507": 0.4851,
+  "20260513": 0.5047
+ },
+ "r2_nivel": NaN,
+ "mae_nivel": NaN,
+ "sensibilidad_nivel": {
+  "0.0": {
+   "r2_media": NaN,
+   "r2_p5": NaN,
+   "r2_p95": NaN,
+   "mae_media": NaN,
+   "mae_p5": NaN,
+   "mae_p95": NaN
+  },
+  "0.1": {
+   "r2_media": NaN,
+   "r2_p5": NaN,
+   "r2_p95": NaN,
+   "mae_media": NaN,
+   "mae_p5": NaN,
+   "mae_p95": NaN
+  },
+  "0.2": {
+   "r2_media": NaN,
+   "r2_p5": NaN,
+   "r2_p95": NaN,
+   "mae_media": NaN,
+   "mae_p5": NaN,
+   "mae_p95": NaN
+  },
+  "0.3": {
+   "r2_media": NaN,
+   "r2_p5": NaN,
+   "r2_p95": NaN,
+   "mae_media": NaN,
+   "mae_p5": NaN,
+   "mae_p95": NaN
+  },
+  "0.4": {
+   "r2_media": NaN,
+   "r2_p5": NaN,
+   "r2_p95": NaN,
+   "mae_media": NaN,
+   "mae_p5": NaN,
+   "mae_p95": NaN
+  }
+ },
+ "r_tesela_zona_comun": 0.6025827566649354,
+ "n_teselas_zona_comun": 152
+}

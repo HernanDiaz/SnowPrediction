@@ -1,0 +1,31 @@
+{
+ "commit": "c6e3989356a4fcce196890b812c1d88c5c41108b",
+ "fecha": "2026-12-08T11:45:12",
+ "registro": "Registro - 8-12-2026: congelacion de la confirmacion",
+ "huellas": {
+  "results/entre_cuencas/weights/ec_izas_B_s7.pth": "7e6e4919c79ea335f1288436d50008da13b85ba6680cc40c55b17b628ed93dc1",
+  "results/entre_cuencas/weights/ec_izas_B_s42.pth": "c998b3cfdcda5363e715eb1fb10e117f19f4a2eed219c8a0bad22d3185e8eef6",
+  "results/entre_cuencas/weights/ec_izas_B_s123.pth": "f969c1d27a54692e0a40dbab2ed960bfcab38b7ac51385daabffb4ec71d6ba52",
+  "results/entre_cuencas/weights/ec_davos_B_s7.pth": "720f121d7f068d931cfa7c9686dba98dd86fd34e5c072c2811db6a9a1ecf2278",
+  "results/entre_cuencas/weights/ec_davos_B_s42.pth": "1b2cd3bfc80309a4f1c652eb33a5a9ea2cee50a5f1c69ec2c19a1995d2ff1596",
+  "results/entre_cuencas/weights/ec_davos_B_s123.pth": "14209722c3a06c51f2b2ad32f1749f7cc5eb0b3802cbb9422983cafa37f7589a",
+  "results/entre_cuencas/weights/ec_izas_rel_s7.pth": "6f9b244aa6d4d2edd636be2f048cc21c5676419d1f602e8dd298e1fd2af25286",
+  "results/entre_cuencas/weights/ec_izas_rel_s42.pth": "ec62d8ab8e325d9351c49a94458245ca7d8c22f35ccf0a294155bac25cb40f1c",
+  "results/entre_cuencas/weights/ec_izas_rel_s123.pth": "50e26105cf289771f8201fbd1010e50cab88021704e495ddb62fe4a8f93cf082",
+  "results/entre_cuencas/weights/ec_davos_rel_s7.pth": "b1cbc24806f57e01559cd52ce3126f14662d4c8c6549ec21c4aa2ba71007c71c",
+  "results/entre_cuencas/weights/ec_davos_rel_s42.pth": "69dd137506562921e47f81c7e18d8e316bc9a9ceb19ae01449806ded07bd4776",
+  "results/entre_cuencas/weights/ec_davos_rel_s123.pth": "e82211f956476b83662d2dc0047caa78a280da76dea40c9bc7c37693d90d3ce5",
+  "results/entre_cuencas/weights/ec_conj_s7.pth": "12d577c71ba0df56cc54d599986129a978de04ef753eab973b1b6b7c9d1736b9",
+  "results/entre_cuencas/weights/ec_conj_s42.pth": "d6e61dd2f608a8faf620361e68f380e18fffec36d53645a75cdd7035c896634d",
+  "results/entre_cuencas/weights/ec_conj_s123.pth": "67f0a4ae13940682dd476b2233e3a8daf6dd59988468b1841d5d08a4473b4202",
+  "results/entre_cuencas/rf/rf_izas.joblib": "a72af6e9861a981e0d2acd2f6f44e8a60cf9523bf52f9c9a6fac5284f147c865",
+  "results/entre_cuencas/rf/rf_davos.joblib": "0074feb203407466aef8d331debc68ca1c885912cf585d78d528df15e5bfd0fa",
+  "results/entre_cuencas/canal/canal_izas.json": "59c1d3319579b5f44cba2e6e51eaf17abccf429e028e92234a693b1f1030760e",
+  "results/entre_cuencas/canal/canal_davos.json": "10fed1dee06effb01b098099e726ca5004e37cd674bf4b43d93fe545461f180c",
+  "results/entre_cuencas/zona_comun_izas.npy": "b6d3344b48772841d6645499e23e62255061095c726c90b339317a5cecf109b0",
+  "dataset_davos_1m_v1/dataset_davos_1m_v1_sub.csv": "11503f11028829d76e6608b667818c975ff290bd4ce609c66adbdad2ebccdb56",
+  "dataset_davos_1m_v1/factor_imis.csv": "af3b9daae201d05fdda1131e52390292d4e69182bd157ba0d730e5e83f62c536",
+  "dataset_davos_1m_v1/media_fecha.csv": "6af204f71398dbef417e141ef9c72f555f2643bcb3cc266c70f9e6803969c03f",
+  "E:/PycharmProjects/SnowPrediction/data/davos/proc_imis/hs_en_vuelos.csv": "ab61e1db43825da1b8b073a10ae5207b6bfe675e8aac9123f5f2823be1ddb3c0"
+ }
+}
