@@ -22,7 +22,7 @@ $0.638\pm0.021$ in Izas and $0.606\pm0.007$ in Davos.
   \centering
   \caption{Performance within each basin on the test data: $\rt$, \SPAEF{},
   and $R^2$ and MAE (m) with the observed level. Networks: mean over
-  seeds ($\rt$ with standard deviation). Best value of each column in bold.}
+  seeds ($\rt$ with standard deviation).}
   \label{tab:within}
   \footnotesize
   \setlength{\tabcolsep}{2pt}
@@ -32,9 +32,9 @@ $0.638\pm0.021$ in Izas and $0.606\pm0.007$ in Davos.
     \cmidrule(lr){2-5}\cmidrule(lr){6-9}
     & $\rt$ & \SPAEF{} & $R^2$ & MAE & $\rt$ & \SPAEF{} & $R^2$ & MAE \\
     \midrule
-    Base network & 0.819$\pm$0.013 & \textbf{0.650} & \textbf{0.594} & \textbf{0.467} & 0.693$\pm$0.028 & 0.554 & 0.543 & 0.423 \\
-    Relative & 0.828$\pm$0.021 & 0.632 & 0.577 & 0.482 & \textbf{0.747$\pm$0.001} & \textbf{0.612} & \textbf{0.654} & \textbf{0.355} \\
-    Joint & \textbf{0.833$\pm$0.003} & 0.614 & 0.540 & 0.509 & 0.728$\pm$0.007 & 0.594 & 0.630 & 0.367 \\
+    Base network & 0.819$\pm$0.013 & 0.650 & 0.594 & 0.467 & 0.693$\pm$0.028 & 0.554 & 0.543 & 0.423 \\
+    Relative & 0.828$\pm$0.021 & 0.632 & 0.577 & 0.482 & 0.747$\pm$0.001 & 0.612 & 0.654 & 0.355 \\
+    Joint & 0.833$\pm$0.003 & 0.614 & 0.540 & 0.509 & 0.728$\pm$0.007 & 0.594 & 0.630 & 0.367 \\
     RF & 0.744 & 0.547 & 0.508 & 0.531 & 0.605 & 0.378 & 0.469 & 0.454 \\
     Best channel & 0.556 & -- & -- & -- & 0.524 & -- & -- & -- \\
     \bottomrule
@@ -44,8 +44,7 @@ $0.638\pm0.021$ in Izas and $0.606\pm0.007$ in Davos.
 \begin{table}[t]
   \centering
   \caption{Mean per-tile correlation $\rt$ in the destination basin, on the
-  validation (Val.) and test data. Best value among the models trained in
-  the origin basin in bold.}
+  validation (Val.) and test data.}
   \label{tab:main}
   \footnotesize
   \setlength{\tabcolsep}{4pt}
@@ -55,9 +54,9 @@ $0.638\pm0.021$ in Izas and $0.606\pm0.007$ in Davos.
     \cmidrule(lr){2-3}\cmidrule(lr){4-5}
     & Val. & Test & Val. & Test \\
     \midrule
-    Transferred network & \textbf{0.457~$\pm$~0.013} & \textbf{0.570~$\pm$~0.018} & 0.493~$\pm$~0.005 & 0.497~$\pm$~0.010 \\
-    RF & 0.415 & 0.541 & \textbf{0.503} & 0.503 \\
-    Best channel & 0.391 & 0.556 & 0.500 & \textbf{0.524} \\
+    Transferred network & 0.457~$\pm$~0.013 & 0.570~$\pm$~0.018 & 0.493~$\pm$~0.005 & 0.497~$\pm$~0.010 \\
+    RF & 0.415 & 0.541 & 0.503 & 0.503 \\
+    Best channel & 0.391 & 0.556 & 0.500 & 0.524 \\
     \midrule
     Destination network & 0.600~$\pm$~0.004 & 0.819~$\pm$~0.013 & 0.687~$\pm$~0.030 & 0.693~$\pm$~0.028 \\
     \bottomrule
@@ -108,7 +107,7 @@ Section~\ref{subsec:asym} discusses why.
 \begin{table}[t]
   \centering
   \caption{Secondary metrics in the destination basin (test data).
-  Network: mean over seeds. Better value of each pair in bold.}
+  Network: mean over seeds.}
   \label{tab:secondary}
   \small
   \begin{tabular}{lcccc}
@@ -117,12 +116,12 @@ Section~\ref{subsec:asym} discusses why.
     \cmidrule(lr){2-3}\cmidrule(lr){4-5}
     & Network & RF & Network & RF \\
     \midrule
-    \SPAEF{} & \textbf{0.374} & 0.315 & \textbf{0.363} & 0.313 \\
-    $\rt$ at 5\,m & \textbf{0.575} & 0.548 & \textbf{0.511} & 0.496 \\
-    $\rt$ at 10\,m & \textbf{0.563} & 0.541 & \textbf{0.500} & 0.478 \\
-    $R^2$, observed level & 0.203 & \textbf{0.240} & 0.223 & \textbf{0.318} \\
-    MAE, observed level (m) & 0.712 & \textbf{0.688} & 0.555 & \textbf{0.525} \\
-    $\rt$, Izas common area & \textbf{0.653} & 0.605 & -- & -- \\
+    \SPAEF{} & 0.374 & 0.315 & 0.363 & 0.313 \\
+    $\rt$ at 5\,m & 0.575 & 0.548 & 0.511 & 0.496 \\
+    $\rt$ at 10\,m & 0.563 & 0.541 & 0.500 & 0.478 \\
+    $R^2$, observed level & 0.203 & 0.240 & 0.223 & 0.318 \\
+    MAE, observed level (m) & 0.712 & 0.688 & 0.555 & 0.525 \\
+    $\rt$, Izas common area & 0.653 & 0.605 & -- & -- \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -227,13 +226,13 @@ is ahead in 58\% of the Izas tiles (Fig.~\ref{fig:rdist}).
     \toprule
     & \DtoI{} & \ItoD{} & Izas (own) & Davos (own) \\
     \midrule
-    Base network & \textbf{0.570~$\pm$~0.018} & 0.497~$\pm$~0.010 &
+    Base network & 0.570~$\pm$~0.018 & 0.497~$\pm$~0.010 &
       0.819~$\pm$~0.013 & 0.693~$\pm$~0.028 \\
     Relative network & 0.547~$\pm$~0.004 & 0.500~$\pm$~0.004 &
-      0.828~$\pm$~0.021 & \textbf{0.747~$\pm$~0.001} \\
-    Joint network & -- & -- & \textbf{0.833~$\pm$~0.003} & 0.728~$\pm$~0.007 \\
+      0.828~$\pm$~0.021 & 0.747~$\pm$~0.001 \\
+    Joint network & -- & -- & 0.833~$\pm$~0.003 & 0.728~$\pm$~0.007 \\
     \midrule
-    RF & 0.541 & \textbf{0.503} & 0.744 & 0.605 \\
+    RF & 0.541 & 0.503 & 0.744 & 0.605 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -265,8 +264,7 @@ $0.702\pm0.014$ in Davos, against 0.600 and 0.687 for the base network).
   as a reference, in Davos, with the level of each date taken from the
   survey (observed) or from the IMIS stations of Davos; test data
   (three dates). Bias, mean of prediction minus observation. Networks: mean
-  over seeds. Best value among the models that use no survey of
-  Davos in bold.}
+  over seeds.}
   \label{tab:stations}
   \small
   \setlength{\tabcolsep}{4pt}
@@ -276,8 +274,8 @@ $0.702\pm0.014$ in Davos, against 0.600 and 0.687 for the base network).
     \cmidrule(lr){2-3}\cmidrule(lr){4-6}
     Model & $R^2$ & MAE (m) & $R^2$ & MAE (m) & Bias (m) \\
     \midrule
-    Flat map (level only) & $-0.030$ & 0.670 & $-0.037$ & 0.704 & \textbf{0.165} \\
-    RF trained in Izas & \textbf{0.309} & \textbf{0.525} & \textbf{0.240} & \textbf{0.570} & 0.205 \\
+    Flat map (level only) & $-0.030$ & 0.670 & $-0.037$ & 0.704 & 0.165 \\
+    RF trained in Izas & 0.309 & 0.525 & 0.240 & 0.570 & 0.205 \\
     Network trained in Izas & 0.232 & 0.550 & 0.062 & 0.623 & 0.223 \\
     \midrule
     Network trained in Davos & 0.544 & 0.422 & 0.393 & 0.497 & 0.243 \\
