@@ -218,7 +218,10 @@ def main():
         be = semillas(f'ec_{cuenca}_esp_B', cuenca, split='val',
                       datos=f'{cuenca}_val_ec_{cuenca}_esp_B_s42')
         chk_lit(f'{cuenca} espacial media±sd', pm_txt(be), R)
-        chk_lit(f'{cuenca} espacial media (conclusiones)', None if be is None else f3(be.mean()), C)
+        bt = semillas(f'ec_{cuenca}_esp_B', cuenca, split='test',
+                      datos=f'{cuenca}_test_' + ('ec_izas_esp_B_s42' if cuenca == 'izas' else 'ec_davos_esp_test_datos'))
+        chk_lit(f'{cuenca} espacial test media±sd', pm_txt(bt), R)
+        chk_lit(f'{cuenca} espacial test media (conclusiones)', None if bt is None else f3(bt.mean()), C)
         # conjunta en validacion
         cj = semillas('ec_conj', cuenca, split='val')
         chk_lit(f'{cuenca} conjunta val media±sd', pm_txt(cj), R)

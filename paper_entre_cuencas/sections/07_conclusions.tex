@@ -6,25 +6,25 @@ transfers in part to another; the level does not, and has to come from
 other sources such as automatic stations. The models rank by the
 information they receive about the destination basin: training on both
 basins first, then training in the destination alone, then transfer. The
-pattern transfers better from the larger basin, with the wider range of
-elevation. The research questions are answered as follows.
+pattern transfers better from Davos to Izas than in the opposite
+direction. The research questions are answered as follows.
 
 \textit{RQ1. Can a deep network predict the spatial distribution of HS at 1\,m
 from terrain and satellite inputs alone, within a surveyed basin?}
 Yes. Trained and evaluated within each basin on held-out seasons, the
 network reaches a mean per-tile correlation of 0.819 in Izas and 0.693 in
-Davos, above an RF on the same inputs (0.744 and 0.605), and 0.638 and
-0.606 on areas not seen in training. Given the observed level of each
+Davos, above an RF on the same inputs (0.744 and 0.605), and 0.666 and
+0.654 on areas not seen in training. Given the observed level of each
 date, the maps reach an $R^2$ of 0.594 in Izas and 0.543 in Davos.
 
 \textit{RQ2. How much of the HS pattern of basin B does a network trained
 only in basin A reproduce, compared with an RF trained on the same data of
 A and with the best single input channel?}
 Part of it, and more in one direction. The network reaches a mean per-tile
-correlation of 0.570 from Davos to Izas and 0.497 from Izas to Davos. The
-pattern learned in Davos, the larger basin with the wider range of
-elevation, transfers better than that learned in Izas, whose surveyed area
-spans a narrow range of elevation that lies within that of Davos. The
+correlation of 0.570 from Davos to Izas and 0.497 from Izas to Davos, so
+the pattern transfers better from Davos to Izas than in the opposite
+direction; Section~\ref{subsec:asym} discusses possible reasons, such as
+the wider variety of terrain and elevation seen in Davos. The
 margins over the simple references are small. From Davos to Izas the
 network is above the RF (0.541) in all six seeds and above the best
 single channel (0.556) on average, by margins of the order of the spread

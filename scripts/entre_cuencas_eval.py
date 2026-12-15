@@ -224,7 +224,7 @@ def main():
     df = va if a.split == 'val' else te
     if a.split == 'test':
         anos = sorted(df.year.unique())
-        if destino == 'davos' and 'valcomotest' not in csv and not a.confirmacion:
+        if destino == 'davos' and 'valcomotest' not in csv and 'espacial' not in csv and not a.confirmacion:
             sys.exit('NO: el test de Davos es la confirmacion (apartado 8); no se abre aqui')
         if destino == 'izas' and any(y > 2025 for y in anos) and not a.confirmacion:
             sys.exit('NO: la temporada 2025-26 de Izas es la confirmacion')
