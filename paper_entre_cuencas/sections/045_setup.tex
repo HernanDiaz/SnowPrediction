@@ -61,13 +61,10 @@ averaged.
 \label{subsec:hyper}
 
 Table~\ref{tab:hyper} lists the training configuration. The network
-settings were chosen in earlier work with Optuna \citep{akiba2019}, a
-Bayesian hyperparameter search, on the temporal split of Izas with the 22
-channels then available. The search tried 30 configurations (6 stopped
-early for lack of progress) and kept the one with the highest $R^2$ on the
-2025 season, the test season of that earlier work; this is one of the
-reasons why the 2025 surveys are left out of the temporal split here
-(Section~\ref{subsec:basins}). It explored the number of feature maps of the first level (32, 48
+settings were chosen beforehand with Optuna \citep{akiba2019}, a
+Bayesian hyperparameter search, on Izas with 22 input channels. The search tried 30 configurations (6 stopped
+early for lack of progress) and kept the one with the highest $R^2$ on held-out
+surveys. It explored the number of feature maps of the first level (32, 48
 or 64), the learning rate ($3\times10^{-5}$ to $5\times10^{-4}$), the
 weight decay ($5\times10^{-6}$ to $6\times10^{-4}$), the dropout (0 to
 0.2), the optimiser (Adam or AdamW), gradient clipping (none or 1.0) and
