@@ -187,6 +187,8 @@ def main():
     for f in FIGS:
         cp(WT / 'paper_entre_cuencas/figscripts' / f, DST / 'paper/figscripts' / f)
     cp(WT / 'paper_entre_cuencas/verificar_numeros.py', DST / 'paper/verify_numbers.py')
+    for f in ('gen_tablas_supp.py', 'supp.tex'):
+        cp(WT / 'paper_entre_cuencas/supplementary' / f, DST / 'paper/supplementary' / f)
     for f in (WT / 'paper_entre_cuencas/sections').glob('*.tex'):
         cp(f, DST / 'paper/sections' / f.name)
     # pesos best-val de las redes del articulo (solo Zenodo: .gitignore los excluye de git)

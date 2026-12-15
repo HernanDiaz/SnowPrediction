@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\floatplacement{table}{H}
+\floatplacement{figure}{H}
+\usepackage{xcolor}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\externaldocument[A-]{../main}
+\graphicspath{{../figures/}}
+
+\newcommand{\rt}{\bar{r}_{\mathrm{t}}}
+\newcommand{\SPAEF}{\textsc{SPAEF}}
+\newcommand{\DtoI}{Davos$\rightarrow$Izas}
+\newcommand{\ItoD}{Izas$\rightarrow$Davos}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\title{Supplementary material\\[4pt]
+\large Deep learning snow depth mapping at 1\,m: transferring learned
+patterns between the Alps and the Pyrenees}
+\author{Moisés de Quel Laya, Hernán Díaz Rodríguez, Jesús Revuelto,
+\\ Juan Ignacio López-Moreno}
+\date{}
+
+\begin{document}
+\maketitle
+
+This document gives the main results of the article for each training
+seed and each test date, and the figures of the article on the
+validation data. All values are computed from the per-tile and per-date
+results of the code repository with the same definitions as in the article
+(Section~\ref{A-subsec:metrics}): $\rt$ is the mean per-tile Pearson
+correlation, and $R^2$ and MAE are computed after rescaling each predicted
+map to the observed level of the date. Test data are Davos 2024--2026 and
+Izas 2025--26; validation data are Davos 2022--2023 and Izas 2024.
+
+\section*{S1. Results for each training seed}
+
+Tables~\ref{tab:s_transfer} to~\ref{tab:s_sens} give each seed of the
+networks whose mean and standard deviation are reported in the article.
+
+\input{tablas_supp_1}
+
+\section*{S2. Results for each test date}
+
+Table~\ref{tab:s_dates} and Fig.~\ref{fig:s_dates} give $\rt$ on each test
+date. The network trained in the destination basin is the best on every
+date. The transferred network is above the RF on six of the eight Izas
+dates and on two of the three Davos dates. The mean HS
+predicted by the transferred network does not follow the seasonal course of
+the observations (Section~\ref{A-subsec:limits} of the article).
+Table~\ref{tab:s_stations} gives the level of each Davos test date and the
+error of the maps in metres with each level
+(Section~\ref{A-subsec:res_stations} of the article).
+
+\input{tablas_supp_2}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{fig06_by_date.pdf}
+  \caption{Results on each test date. (a, b) Mean per-tile correlation in
+  the destination basin; (c, d) mean HS observed and predicted over the
+  evaluated pixels. Networks: mean over seeds.}
+  \label{fig:s_dates}
+\end{figure}
+
+\section*{S3. Validation data}
+
+Figures~\ref{fig:s_rdist_val} and~\ref{fig:s_maps_val} repeat
+Figs.~\ref{A-fig:rdist} and~\ref{A-fig:maps} of the article on the
+validation data, with the tiles chosen by the same rule.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{fig05_r_distribution_val.pdf}
+  \caption{As Fig.~\ref{A-fig:rdist} of the article, on the validation data.}
+  \label{fig:s_rdist_val}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{fig07_prediction_maps_val.pdf}
+  \caption{As Fig.~\ref{A-fig:maps} of the article, on the validation data.}
+  \label{fig:s_maps_val}
+\end{figure}
+
+\section*{S4. Channel importance for each seed}
+
+\input{tablas_supp_3}
+
+\end{document}

@@ -1,0 +1,95 @@
+% generado por gen_tablas_supp.py; no editar a mano
+\begin{table}[H]
+  \centering
+  \caption{Mean per-tile correlation $\rt$ of the transferred base network for each training seed, and of the RF and the best single channel of the origin basin (Table~\ref{A-tab:main} of the article). Seeds 1, 2 and 3 were trained only for the Davos base network.}
+  \label{tab:s_transfer}
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    & \multicolumn{2}{c}{\DtoI{}} & \multicolumn{2}{c}{\ItoD{}} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Seed & Val. & Test & Val. & Test \\
+    \midrule
+    7 & 0.450 & 0.547 & 0.491 & 0.503 \\
+    42 & 0.473 & 0.595 & 0.489 & 0.485 \\
+    123 & 0.473 & 0.583 & 0.499 & 0.504 \\
+    1 & 0.455 & 0.554 & -- & -- \\
+    2 & 0.446 & 0.562 & -- & -- \\
+    3 & 0.443 & 0.577 & -- & -- \\
+    \midrule
+    RF & 0.415 & 0.541 & 0.503 & 0.503 \\
+    Best channel & 0.391 & 0.556 & 0.500 & 0.524 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Performance within each basin on the test data for each seed: $\rt$, \SPAEF{}, and $R^2$ and MAE (m) with the observed level (Table~\ref{A-tab:within} of the article).}
+  \label{tab:s_within}
+  \small
+  \begin{tabular}{lllcccc}
+    \toprule
+    Basin & Network & Seed & $\rt$ & \SPAEF{} & $R^2$ & MAE \\
+    \midrule
+    Izas & Base & 7 & 0.833 & 0.664 & 0.622 & 0.449 \\
+    Izas & Base & 42 & 0.808 & 0.621 & 0.576 & 0.483 \\
+    Izas & Base & 123 & 0.816 & 0.666 & 0.584 & 0.470 \\
+    Izas & Relative & 7 & 0.804 & 0.622 & 0.581 & 0.485 \\
+    Izas & Relative & 42 & 0.839 & 0.641 & 0.576 & 0.474 \\
+    Izas & Relative & 123 & 0.841 & 0.632 & 0.573 & 0.487 \\
+    Izas & Joint & 7 & 0.831 & 0.646 & 0.571 & 0.493 \\
+    Izas & Joint & 42 & 0.832 & 0.600 & 0.520 & 0.525 \\
+    Izas & Joint & 123 & 0.837 & 0.595 & 0.530 & 0.509 \\
+    \midrule
+    Davos & Base & 7 & 0.716 & 0.579 & 0.571 & 0.408 \\
+    Davos & Base & 42 & 0.655 & 0.501 & 0.503 & 0.444 \\
+    Davos & Base & 123 & 0.712 & 0.578 & 0.581 & 0.406 \\
+    Davos & Base & 1 & 0.682 & 0.541 & 0.516 & 0.437 \\
+    Davos & Base & 2 & 0.723 & 0.586 & 0.608 & 0.388 \\
+    Davos & Base & 3 & 0.669 & 0.538 & 0.481 & 0.455 \\
+    Davos & Relative & 7 & 0.745 & 0.613 & 0.651 & 0.355 \\
+    Davos & Relative & 42 & 0.748 & 0.613 & 0.659 & 0.354 \\
+    Davos & Relative & 123 & 0.747 & 0.611 & 0.652 & 0.357 \\
+    Davos & Joint & 7 & 0.732 & 0.595 & 0.638 & 0.362 \\
+    Davos & Joint & 42 & 0.732 & 0.598 & 0.634 & 0.363 \\
+    Davos & Joint & 123 & 0.721 & 0.590 & 0.619 & 0.374 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Mean per-tile correlation $\rt$ of the base network under the spatial split, for each seed: validation areas (which also select the epoch) and test areas.}
+  \label{tab:s_spatial}
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    & \multicolumn{2}{c}{Izas} & \multicolumn{2}{c}{Davos} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Seed & Val. & Test & Val. & Test \\
+    \midrule
+    7 & 0.638 & 0.669 & 0.614 & 0.661 \\
+    42 & 0.659 & 0.666 & 0.603 & 0.656 \\
+    123 & 0.617 & 0.662 & 0.601 & 0.644 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Sensitivity to tiling and training-set size (Section~\ref{A-subsec:sens} of the article), $\rt$ on the validation data for each seed: Izas network trained on 1\,074 non-overlapping tiles, and Davos network trained on 1\,074 tiles drawn at random.}
+  \label{tab:s_sens}
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    & \multicolumn{2}{c}{Izas, no overlap} & \multicolumn{2}{c}{Davos, 1\,074 tiles} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Seed & Izas & Davos & Davos & Izas \\
+    \midrule
+    7 & 0.596 & 0.494 & 0.579 & 0.453 \\
+    42 & 0.602 & 0.500 & 0.585 & 0.462 \\
+    123 & 0.609 & 0.498 & 0.598 & 0.427 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

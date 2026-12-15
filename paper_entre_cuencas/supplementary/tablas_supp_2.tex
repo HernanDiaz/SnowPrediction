@@ -1,0 +1,45 @@
+% generado por gen_tablas_supp.py; no editar a mano
+\begin{table}[H]
+  \centering
+  \caption{Mean per-tile correlation $\rt$ on each test date in the destination basin: transferred base network (mean over seeds), RF and best channel of the origin basin, and base network trained in the destination basin; and mean HS (m) observed and predicted by the transferred network over the evaluated pixels.}
+  \label{tab:s_dates}
+  \footnotesize
+  \begin{tabular}{llrcccccc}
+    \toprule
+    & & & \multicolumn{4}{c}{$\rt$} & \multicolumn{2}{c}{Mean HS (m)} \\
+    \cmidrule(lr){4-7}\cmidrule(lr){8-9}
+    Destination & Date & Tiles & Transf. & RF & Channel & Dest. & Obs. & Pred. \\
+    \midrule
+    Izas & 9 Dec. 2025 & 25 & 0.545 & 0.445 & 0.438 & 0.751 & 0.54 & 1.73 \\
+    Izas & 23 Feb. 2026 & 94 & 0.530 & 0.517 & 0.582 & 0.827 & 2.17 & 1.48 \\
+    Izas & 4 Mar. 2026 & 34 & 0.645 & 0.703 & 0.598 & 0.858 & 2.23 & 1.86 \\
+    Izas & 12 Mar. 2026 & 72 & 0.557 & 0.514 & 0.553 & 0.808 & 2.44 & 1.41 \\
+    Izas & 24 Mar. 2026 & 72 & 0.592 & 0.553 & 0.580 & 0.835 & 1.90 & 1.21 \\
+    Izas & 9 Apr. 2026 & 72 & 0.595 & 0.528 & 0.569 & 0.856 & 1.54 & 1.30 \\
+    Izas & 7 May 2026 & 29 & 0.539 & 0.522 & 0.485 & 0.775 & 0.99 & 2.12 \\
+    Izas & 13 May 2026 & 25 & 0.578 & 0.603 & 0.505 & 0.737 & 0.65 & 1.69 \\
+    \midrule
+    Davos & 11 Apr. 2024 & 932 & 0.572 & 0.561 & 0.605 & 0.745 & 2.02 & 1.10 \\
+    Davos & 10 Apr. 2025 & 930 & 0.441 & 0.469 & 0.488 & 0.670 & 0.92 & 1.16 \\
+    Davos & 5 Apr. 2026 & 942 & 0.480 & 0.478 & 0.480 & 0.663 & 1.23 & 1.05 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Level of each Davos test date (mean HS over all surveyed pixels, m): observed, from the IMIS stations, and calibrated station level (Eq.~\ref{A-eq:station_level} of the article); and MAE (m) of the base network trained in Izas (transferred) and in Davos with each level (mean over seeds).}
+  \label{tab:s_stations}
+  \footnotesize
+  \begin{tabular}{lccccccccc}
+    \toprule
+    & \multicolumn{3}{c}{Level (m)} & \multicolumn{3}{c}{MAE, Izas network} & \multicolumn{3}{c}{MAE, Davos network} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+    Date & Obs. & Stat. & Cal. & Obs. & Stat. & Cal. & Obs. & Stat. & Cal. \\
+    \midrule
+    11 Apr. 2024 & 1.96 & 2.29 & 1.95 & 0.710 & 0.809 & 0.709 & 0.558 & 0.658 & 0.557 \\
+    10 Apr. 2025 & 0.75 & 0.93 & 0.76 & 0.384 & 0.426 & 0.384 & 0.284 & 0.330 & 0.283 \\
+    5 Apr. 2026 & 1.19 & 1.42 & 1.20 & 0.531 & 0.605 & 0.534 & 0.404 & 0.479 & 0.406 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
