@@ -95,12 +95,12 @@ the 64 feature maps to one channel, the predicted HS in metres at 1\,m.
 \subsection{Baselines}
 \label{subsec:baselines}
 
-\paragraph{Random Forest} A Random Forest (RF) regressor
+\paragraph{Random Forest} An RF regressor
 \citep{breiman2001}, an average of regression trees, each grown on a
 bootstrap sample of the training pixels and choosing every split among a
 random subset of the inputs. It works pixel by pixel: the 26 normalised
 values of a pixel give its HS in metres, and the only information about the
-neighbourhood is what the channels themselves carry (TPI, Sx and the 5\,m
+neighbourhood is what the channels themselves carry (TPI, $S_x$ and the 5\,m
 terrain). The comparison with the network therefore measures what the
 convolutions add by learning spatial context. The RF is trained on the
 same training tiles as the network, with 150 random valid pixels per tile

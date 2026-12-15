@@ -16,7 +16,7 @@ predict HS maps from terrain and satellite inputs
 \citep{revuelto2020,daudt2023,betato2025mapunet}. The deep networks work at
 5 to 10\,m, and 1\,m maps still come only from the surveys themselves. All
 these models are trained and evaluated in the same basin, on new dates over surveyed terrain or on new
-areas of the same region, and an RF trained on terrain descriptors could
+areas of the same region, and a Random Forest (RF) trained on terrain descriptors could
 not reproduce the HS distribution at sites outside its training
 \citep{revuelto2020}. Examples of transfer to another site are few
 and at coarser resolution, such as a neural network on Sentinel-1
@@ -63,7 +63,7 @@ transfers, not which architecture predicts HS best. The research questions are:
   \item[RQ1.] Can a deep network predict the spatial distribution of HS at 1\,m
   from terrain and satellite inputs alone, within a surveyed basin?
   \item[RQ2.] How much of the HS pattern of basin B does a network trained
-  only in basin A reproduce, compared with a Random Forest (RF) trained on
+  only in basin A reproduce, compared with an RF trained on
   the same data of A and with the best single input channel?
   \item[RQ3.] How much is lost relative to a network trained in basin B?
   \item[RQ4.] Does a level-free target, or training on both basins, change

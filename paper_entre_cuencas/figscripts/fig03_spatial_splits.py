@@ -120,7 +120,7 @@ def main():
     panel(axs[1], *izas(), "(b) Izas", "UTM 30N", 500)
     handles = [Patch(fc=COL["train"], alpha=0.45, ec=COL["train"], label="Training"),
                Patch(fc=COL["val"], alpha=0.45, ec=COL["val"], label="Validation"),
-               Patch(fc=COL["test"], alpha=0.45, ec=COL["test"], label="Test (not used)"),
+               Patch(fc=COL["test"], alpha=0.45, ec=COL["test"], label="Test"),
                Patch(fill=False, hatch="/////", ec="#555555", label="Buffer (discarded)")]
     fig.legend(handles=handles, loc="outside lower center", ncol=4, fontsize=8,
                frameon=False)

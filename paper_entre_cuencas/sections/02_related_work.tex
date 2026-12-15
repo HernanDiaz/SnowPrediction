@@ -26,7 +26,7 @@ into daily 1\,m maps \citep{geissler2023}, to turn a few airborne LiDAR
 surveys into daily metre-scale maps with an RF in two basins, without
 testing transfer between them \citep{pan2026}, and to improve satellite HS at 100--500\,m
 \citep{dunmire2024,broxton2024}. Revuelto et
-al.~\citep{revuelto2020} reported that RF could not reproduce the HS
+al.~\citep{revuelto2020} reported that an RF could not reproduce the HS
 distribution at sites not included in training. Whether terrain--snow
 relationships learned in one basin hold in another remains untested at
 metre scale.
@@ -79,7 +79,7 @@ dominated by a global offset rather than by the pattern \citep{yadav2026}.
 At 500\,m in the Italian Alps, U-Net and transformer models of HS change
 from the same kind of data showed errors also dominated by an offset,
 within their training region \citep{barco2026}.
-A Random Forest trained on airborne lidar HS within narrow swaths, covering
+An RF trained on airborne LiDAR HS within narrow swaths, covering
 less than 10\% of a basin, extrapolated HS to the rest of the basin with a
 bias of 0.019\,m and a root mean square error of 0.21\,m when prior
 depth maps of the whole basin were available, in eight basins of Colorado
