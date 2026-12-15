@@ -289,9 +289,12 @@ def main():
         for (cu, t), S in V.sort_index().groupby(['cuenca', 'temp']):
             fe = list(S.index)
             fechas = dia(fe[0]) if len(fe) == 1 else f'{len(fe)}: {dia(fe[0])}--{dia(fe[-1])}'
-            fila = (f'{t} & {fechas} & {rg(S.area_km2, 2)} & {rg(S.hs_media, 2)} & '
-                    f'{rg(100 * S.frac_nieve, 0)} & {miles(int(S.teselas_ds.sum()))} \\\\')
-            chk_bool(f'tab:data {cu} {t}: {fila}', fila in t3)
+            # la columna de plataforma (codigos de drones) no sale de los datos: comodin
+            resto = (f'{rg(S.area_km2, 2)} & {rg(S.hs_media, 2)} & '
+                     f'{rg(100 * S.frac_nieve, 0)} & {miles(int(S.teselas_ds.sum()))} \\\\')
+            fila = f'{t} & {fechas} & <pl> & {resto}'
+            patron = re.escape(f'{t} & {fechas} & ') + r'[APXMW](, [APXMW])* & ' + re.escape(resto)
+            chk_bool(f'tab:data {cu} {t}: {fila}', re.search(patron, t3) is not None)
         chk_bool('tab:data: 15 temporadas (10 Davos + 5 Izas)', V.groupby(['cuenca', 'temp']).ngroups == 15)
         # 2024--25 solo aparece una vez (Davos test); Izas 2025 (solo split espacial) no esta
         chk_bool('tab:data: Izas 2025 (solo split espacial) fuera de la tabla', t3.count('2024--25 &') == 1)

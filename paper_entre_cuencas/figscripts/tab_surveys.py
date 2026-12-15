@@ -18,6 +18,12 @@ BS = chr(92)
 NOMBRE = {'train': 'training', 'val': 'validation', 'test': 'test'}
 GRUPOS = [('Davos', 'train'), ('Davos', 'val'), ('Davos', 'test'),
           ('Izas', 'train'), ('Izas', 'val'), ('Izas', 'test')]
+# plataforma por temporada (Izas: J. Revuelto, 15-12-2026; Davos: avion con
+# camara UltraCam, SLF). Entre parentesis, numero de vuelos si no son todos.
+PLAT = {'Davos': 'A',
+        ('Izas', '2020--21'): 'X, P', ('Izas', '2021--22'): 'X',
+        ('Izas', '2022--23'): 'X', ('Izas', '2023--24'): 'X, M',
+        ('Izas', '2025--26'): 'M, W'}
 MES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 
@@ -50,12 +56,13 @@ def main():
     for cuenca, sp in GRUPOS:
         G = T[(T.cuenca == cuenca) & (T.split == sp)].sort_values('fecha')
         L.append(f'{BS}midrule')
-        L.append(f'{BS}multicolumn{{5}}{{l}}{{{BS}textit{{{cuenca}, {NOMBRE[sp]}}}}} & '
+        L.append(f'{BS}multicolumn{{6}}{{l}}{{{BS}textit{{{cuenca}, {NOMBRE[sp]}}}}} & '
                  f'{BS}textit{{{miles(int(G.teselas.sum()))}}} {BS}{BS}')
         for t, S in G.groupby('temp', sort=True):
             fechas = dia(S.fecha.iloc[0]) if len(S) == 1 else \
                 f'{len(S)}: {dia(S.fecha.iloc[0])}--{dia(S.fecha.iloc[-1])}'
-            L.append(f'{t} & {fechas} & {rango(S.area_km2, lambda v: f"{v:.2f}")} & '
+            plat = PLAT['Davos'] if cuenca == 'Davos' else PLAT[(cuenca, t)]
+            L.append(f'{t} & {fechas} & {plat} & {rango(S.area_km2, lambda v: f"{v:.2f}")} & '
                      f'{rango(S.hs_media, lambda v: f"{v:.2f}")} & '
                      f'{rango(100 * S.frac_nieve, lambda v: f"{v:.0f}")} & '
                      f'{miles(int(S.teselas.sum()))} {BS}{BS}')
@@ -65,12 +72,15 @@ def main():
         f'  {BS}centering',
         f'  {BS}caption{{Snow depth surveys of the temporal split by winter season (ranges over',
         f'  the surveys of each season). Snow, area with HS above 0.01{BS},m; tiles, totals of',
-        f'  each split in italics.}}',
+        f'  each split in italics. Platform: A, aeroplane; P, senseFly eBee Plus; X, eBee X;',
+        f'  M, DJI Mavic 3E; W, WingtraOne Gen II. The five Izas surveys of 2025 (M), used only in the',
+        f'  spatial split, are not listed.}}',
         f'  {BS}label{{tab:data}}',
         f'  {BS}small',
-        f'  {BS}begin{{tabular}}{{llrrrr}}',
+        f'  {BS}setlength{{{BS}tabcolsep}}{{4pt}}',
+        f'  {BS}begin{{tabular}}{{lllrrrr}}',
         f'    {BS}toprule',
-        f'    Season & Dates & Area (km$^2$) & HS (m) & Snow ({BS}%) & Tiles {BS}{BS}',
+        f'    Season & Dates & Pl. & Area (km$^2$) & HS (m) & Snow ({BS}%) & Tiles {BS}{BS}',
     ]
     pie = [f'    {BS}bottomrule', f'  {BS}end{{tabular}}', f'{BS}end{{table}}', '']
     OUT.write_text('\n'.join(cab + ['    ' + x for x in L] + pie), encoding='utf-8', newline='\n')

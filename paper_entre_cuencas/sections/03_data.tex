@@ -13,6 +13,7 @@
 \label{sec:data}
 
 \subsection{Basins and snow depth maps}
+\label{subsec:basins}
 
 The two basins lie about 930\,km apart, in the eastern Swiss Alps and in
 the Central Pyrenees (Fig.~\ref{fig:sites}a); they differ in size,
@@ -49,14 +50,32 @@ seasons have data over 267\,km$^2$ between 1124 and 3227\,m a.s.l.
 
 \paragraph{Izas} The Izas experimental catchment (Central Spanish
 Pyrenees) is monitored by the Pyrenean Institute of Ecology (IPE--CSIC) and has a strongly wind-driven snowpack
-\citep{revuelto2014}. The maps of the training and validation seasons have
-data over 7.45\,km$^2$ between 1712 and 2312\,m a.s.l. (median 1993\,m),
-36 times less area than Davos. HS maps at 1\,m come
-from \todo{survey platform and sensor (drone LiDAR or drone
-photogrammetry), snow-free surface model subtracted, accuracy (RMSE) and
-reference; brief, as for Davos}. We use 27 surveys from February 2021
-to May 2025 at several dates per season; the 2025--26 season is used only
-as test data (Section~\ref{subsec:design}). The five surveys of 2025 were
+\citep{revuelto2014}. Snow depth maps are produced several times per
+winter by drone structure-from-motion (SfM) photogrammetry, following
+\citet{revuelto2021wrr}: images positioned with real-time kinematic (RTK)
+GNSS corrections, without ground control points, give a surface model of
+the snow-covered terrain, and HS is its difference from a snow-free model
+of the whole catchment surveyed with a senseFly eBee X on 26 June 2021,
+rasterised at 1\,m. Several drones were used for the snow-covered surveys
+(Table~\ref{tab:data}): the fixed-wing senseFly eBee Plus (one survey,
+2 February 2021) and eBee X (2021 to May 2024), a DJI Mavic 3 Enterprise
+multirotor (from March 2024) and, on one date of 2026, a WingtraOne Gen II.
+All carried RGB cameras of at least 20\,Mpx; the WingtraOne carried a
+full-frame Sony RX1R II of 42\,Mpx. The eBee images were processed with
+Pix4Dmapper, and the Mavic 3E and WingtraOne images with DJI Terra. With
+the eBee Plus in Izas, \citet{revuelto2021wrr} report a mean root mean square
+error of 0.19\,m against terrestrial laser scanning under good light, with
+larger errors where much of the terrain is in shadow. All surveys followed
+the same acquisition protocol, on days without clouds or with marginal
+cloud cover; the other drones have no separate accuracy assessment in
+Izas. There are 35 surveys from February 2021 to May 2026, four to eight
+per season from December to June, so that, unlike in Davos, the maps
+cover the accumulation and melt periods as well as the peak of winter.
+The surveyed area changes between dates (1.4 to 7.1\,km$^2$ per survey);
+the maps of the training and validation seasons have data over
+7.45\,km$^2$ between 1712 and 2312\,m a.s.l. (median 1993\,m), 36 times
+less area than Davos. The 2025--26 season is used only as test data
+(Section~\ref{subsec:design}). The five surveys of 2025 were
 the test season of our earlier experiments in Izas and were examined
 repeatedly during that work, so they are left out of the temporal split
 (Table~\ref{tab:data}) and used only in the spatial split
@@ -93,8 +112,11 @@ and 60 days.
 \end{figure}
 
 \subsubsection{Terrain at 1\,m (5 channels)}
-The elevation model $z$ is, in Izas, a 1\,m model \todo{origin of the Izas elevation model
-(e.g. airborne laser scanning, PNOA, own survey) and reference} and, in
+The elevation model $z$ is, in Izas, a 1\,m model from SfM photogrammetry of the snow-free survey of
+26 June 2021 (senseFly eBee X), the same that gives HS, completed outside
+the surveyed area with the second coverage of the PNOA airborne laser
+scanning of the Instituto Geográfico Nacional \todo{PNOA reference} so
+that $S_x$ can be computed up to 200\,m upwind, and, in
 Davos, swissALTI3D, the elevation model of Switzerland by the Federal Office
 of Topography (swisstopo) \citep{swissalti3d}, at 0.5\,m averaged over
 $2\times2$ cells. With the gradient $\nabla z=(\partial z/\partial E,
@@ -158,10 +180,13 @@ line, set 200\,m below the lowest 100\,m elevation band in which the first
 test finds more than 10\,\% snow. Pixels that the scene classification marks
 as snow are also snow.
 
-In Izas the snow maps, at 10\,m, were made in the same way as the snow
-cover maps of MAPunet \citep{betato2025mapunet}: Let-It-Snow
-applied to Sentinel-2 \citep{gascoin2019}, with clouds removed using the
-Sen2Cor scene classification.
+In Izas the snow maps, at 10\,m, come from the Sentinel-2 snow product of
+\citet{dominguez2026}, which follows \citet{gascoin2019}: on Level-2A
+reflectances, an observed pixel is snow if the NDSI exceeds 0.4 and the red
+reflectance exceeds 0.2, as in the first test in Davos, and
+clouds are masked with the s2cloudless cloud probability. The Izas snow
+maps start on 1 December of each season, so the windows of the December
+surveys hold few or no images.
 
 From the snow maps, eight channels are computed for a survey on
 day $t$. Two describe the most recent image within two days before the
@@ -171,7 +196,7 @@ the pixel was observed). The other six summarise the previous 15, 30 and
 share of the clear observations in which the pixel was snow,
 $n_{\mathrm{snow}}/n_{\mathrm{clear}}$ (0 when $n_{\mathrm{clear}}=0$), and
 the clear fraction, the share of the images in which it was observed,
-$n_{\mathrm{clear}}/n_{\mathrm{images}}$. Masks and counts are resampled
+$n_{\mathrm{clear}}/n_{\mathrm{images}}$ (0 when the window holds no image). Masks and counts are resampled
 bilinearly to 1\,m before the ratios are taken, and the results are
 clipped to $[0,1]$.
 
@@ -227,7 +252,7 @@ boundary; training uses the training strips in 2017--2021 and validation
 the validation strip in 2022--2023 (7\,513 and 963 tiles), and test the
 test strip in 2024--2026 (1\,288 tiles), so validation and test are new in
 both space and time. In
-Izas the 1\,m grid is cut into three east--west bands at the real position
+Izas the 1\,m grid is cut into three bands along the east--west axis at the real position
 of each tile: test to the west (446 tiles), validation in the centre (632)
 and training to the east (3\,070), with all surveys from 2021 to 2025 in
 each band; the 778 tiles that straddle a boundary are discarded, so no
@@ -251,9 +276,9 @@ under the Open Database Licence \citep{slf_envidat}, the swissALTI3D
 elevation model by swisstopo \citep{swissalti3d}, the IMIS station series
 by SLF \citep{imis}, and Sentinel-2 Level-2A reflectances are read from the
 Microsoft Planetary Computer \citep{planetarycomputer}. The Izas snow depth
-maps and elevation model belong to IPE--CSIC \todo{availability: on request
-/ repository}; the Izas snow-cover images are derived from Sentinel-2 as
-in MAPunet (Section~\ref{subsec:channels}).
+maps and elevation model belong to IPE--CSIC and are available on request;
+the Izas snow-cover maps come from the Sentinel-2 snow product of
+\citet{dominguez2026}.
 
 \begin{table}[t]
   \centering
@@ -269,9 +294,10 @@ in MAPunet (Section~\ref{subsec:channels}).
     Elevation model & Davos & 0.5\,m & swisstopo swissALTI3D \citep{swissalti3d} \\
     Station HS & Davos & daily & SLF IMIS network \citep{imis} \\
     Sentinel-2 L2A & Davos & 10--20\,m & Copernicus, via Microsoft Planetary Computer \citep{planetarycomputer} \\
-    Snow depth maps & Izas & 1\,m, 2021--2026 & IPE--CSIC \todo{reference} \\
-    Elevation model & Izas & 1\,m & IPE--CSIC \todo{reference} \\
-    Snow cover & Izas & 10\,m & Sentinel-2, Let-It-Snow as in MAPunet \citep{gascoin2019,betato2025mapunet} \\
+    Snow depth maps & Izas & 1\,m, 2021--2026 & IPE--CSIC, drone SfM \citep{revuelto2021wrr} \\
+    Elevation model & Izas & 1\,m & IPE--CSIC, drone SfM, 26 June 2021 \citep{revuelto2021wrr} \\
+    Elevation model, outside the surveyed area & Izas & \todo{res.} & IGN, PNOA airborne laser scanning, second coverage \todo{ref.} \\
+    Snow cover & Izas & 10\,m & Sentinel-2 snow product \citep{dominguez2026} \\
     \bottomrule
   \end{tabular}
 \end{table}

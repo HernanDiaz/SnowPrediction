@@ -11,8 +11,8 @@ surveys of both basins, is at the level of or above the base network
 trained in the destination basin alone ($\rt$ 0.833 against 0.819 in Izas
 and 0.728 against 0.693 in Davos). Both are well above the transferred
 network, which receives no snow information from the destination and loses
-about 0.2 of correlation. The networks are above the RF trained on the
-same data in all comparisons but one. Within each basin the network is
+about 0.2 of correlation. On the main metric, the networks are above the
+RF trained on the same data in all comparisons but one. Within each basin the network is
 ahead of the RF on all metrics (Table~\ref{tab:within}). Across basins the
 transferred network is ahead on the metrics of the spatial distribution in
 both directions, and on the main metric from Davos to Izas; the RF is ahead
@@ -137,11 +137,11 @@ is easier to estimate and removing it changes little.
 \begin{figure}[!t]
   \centering
   \includegraphics{fig09_variability.pdf}
-  \caption{Per-tile ratio $\alpha$ of the predicted to the observed
+  \caption{Per-tile ratio $\beta$ of the predicted to the observed
   coefficient of variation (CV) for the transferred network (all seeds)
   and the RF of the origin basin (test data). Box, interquartile range;
   line, median; whiskers, 5th and 95th percentiles; dashed line,
-  $\alpha=1$.}
+  $\beta=1$.}
   \label{fig:alpha}
 \end{figure}
 
@@ -153,10 +153,10 @@ $R^2$ with the observed level in both directions. Correlation and \SPAEF{}
 reward the arrangement of high and low values; this $R^2$ also
 penalises the amplitude of the deviations from the mean. Decomposing
 \SPAEF{} tile by tile shows where the two rankings part. Both models
-produce smoother maps than the observations, with a ratio $\alpha$ of the
+produce smoother maps than the observations, with a ratio $\beta$ of the
 predicted to the observed coefficient of variation below one in most tiles
 (Fig.~\ref{fig:alpha}),
-but the RF smooths much more: median $\alpha$ is 0.567 for the RF and
+but the RF smooths much more: median $\beta$ is 0.567 for the RF and
 0.803 for the network in \DtoI{}, and 0.608 against 0.894 in \ItoD{}
 (test data). The histogram term is also higher for the network (medians
 0.866 against 0.841, and 0.873 against 0.832). \SPAEF{} rewards a
@@ -164,7 +164,7 @@ variability close to the observed one, so the network gains on both terms.
 The squared error does the opposite: when a prediction correlates with the
 observations only at $r\approx0.5$, the amplitude that minimises the
 squared error is about $r$ times the observed one, and a smoother map loses
-less where the pattern is wrong. The RF, with $\alpha$ near that value,
+less where the pattern is wrong. The RF, with $\beta$ near that value,
 therefore obtains a higher $R^2$, and the network, closer
 to the observed variability, a higher \SPAEF{}. The two metrics answer
 different questions: whether the map looks like the observed one, and how
@@ -181,12 +181,15 @@ smoothed towards the mean lowers the squared error when the pattern is
 uncertain, but it underestimates the deepest drifts and the thinnest
 snow, which is the information the map is meant to give. In the limit, a
 uniform map at the observed level has no pattern at all and an $R^2$ of
-zero by construction (Eq.~\ref{eq:r2_level}); with $R^2$ between 0.203
+zero by construction (Eq.~\ref{eq:r2_level}; slightly below zero in
+Table~\ref{tab:stations}, where the level also includes the snow-free
+pixels); with $R^2$ between 0.203
 and 0.318, neither transferred model explains more than about a third of
 the variance in metres within a date. $R^2$ and MAE remain useful as the error in
 metres to expect at each pixel, and are reported for that reason.
 
 \subsection{Limitations}
+\label{subsec:limits}
 The study uses two basins, so the results concern this pair and these
 directions, not transfer between mountain ranges in general. The two
 basins also differ in more than climate: Davos has one survey per season
@@ -200,13 +203,18 @@ differently.
 
 The network gives the distribution of snow but not its level: the
 transferred network predicts the level of its origin basin. In Izas, the
-\DtoI{} network predicts a mean between 1.21 and 2.12\,m on dates with an
-observed mean between 0.54 and 2.44\,m, and it does not follow the
+\DtoI{} network predicts a mean between 1.21 and 2.12\,m on the eight test
+dates, whose observed mean over the evaluated pixels is between 0.54 and
+2.44\,m, and it does not follow the
 seasonal course of the observations. A map in metres of an unsurveyed basin
 therefore needs the level from another source, and this study tests
 only one, the automatic stations of Davos. The level is not evaluated
 in Izas, where no reliable independent level is available for all
 years, so the conclusions on the level rest on Davos only.
+
+The test data are one season in Izas (eight surveys, 423 tiles) and three
+dates in Davos, so the conclusions on Izas depend on the conditions of that
+winter.
 
 Each configuration is trained with three seeds, the base network of Davos
 with six. In the \DtoI{} direction

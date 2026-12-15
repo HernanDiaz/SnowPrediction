@@ -1,4 +1,4 @@
-"""Figure - Per-tile ratio alpha of the predicted to the observed coefficient
+"""Figure - Per-tile ratio beta of the predicted to the observed coefficient
 of variation (SPAEF term) for the transferred base network and the RF of the
 origin basin, in both directions (test data; network: all three seeds).
 
@@ -43,7 +43,7 @@ def main():
         b.set_facecolor(COL[k]); b.set_alpha(0.85)
     ax.axhline(1, color="k", lw=0.8, ls="--")
     ax.set_xticks([1.4, 3.4], ["Davos $\\rightarrow$ Izas", "Izas $\\rightarrow$ Davos"])
-    ax.set_ylabel(r"$\alpha$ (predicted / observed CV)")
+    ax.set_ylabel(r"$\beta$ (predicted / observed CV)")
     ax.set_ylim(0, 2.0)
     ax.legend(handles=[Patch(fc=COL["net"], label="Transferred network"),
                        Patch(fc=COL["rf"], label="RF (origin)")],

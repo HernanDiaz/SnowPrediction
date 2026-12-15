@@ -29,6 +29,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+MESES = ["January", "February", "March", "April", "May", "June", "July",
+         "August", "September", "October", "November", "December"]
 plt.rcParams.update({"font.family": "serif",
                      "font.serif": ["Times New Roman", "DejaVu Serif"],
                      "mathtext.fontset": "stix", "font.size": 8,
@@ -112,7 +114,7 @@ def main():
             vmax = np.percentile(obs[ok], 98)
             d = t.split("_")[0]
             rows.append((f"{NAME[orig]} $\\rightarrow$ {NAME[dest]}\n"
-                         f"{d[6:8]}/{d[4:6]}/{d[:4]}, P{q}", panels, vmax))
+                         f"{int(d[6:8])} {MESES[int(d[4:6]) - 1]} {d[:4]}, P{q}", panels, vmax))
 
     nr, nc = len(rows), 4
     fig, axes = plt.subplots(nr, nc + 1, figsize=(K_ANCHO * 5.4, K_ANCHO * (1.32 * nr + 0.35)),

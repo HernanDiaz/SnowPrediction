@@ -21,8 +21,9 @@ We decompose the target as
 where $L_{b,d}$ is the mean observed HS of the date (level) and $S_{b,d}$
 the relative pattern. The pixels over which the level is averaged depend
 on its use and are given with each one (Sections~\ref{subsec:variants},
-\ref{subsec:stations_method} and~\ref{subsec:metrics}). The level depends on the weather of each winter and
-is not inferable from terrain; the transfer test concerns the pattern
+\ref{subsec:stations_method} and~\ref{subsec:metrics}). The level depends on the weather of each winter: it
+is not inferable from terrain alone, and what a network learns of it
+within one basin does not transfer (Section~\ref{subsec:limits}); the transfer test concerns the pattern
 (Section~\ref{subsec:metrics}).
 
 \begin{figure}[!t]
@@ -126,7 +127,11 @@ the target or the training data of the base network.
 $S_{b,d}=M_{b,d}/L_{b,d}$ (Eq.~\ref{eq:level_pattern}), so that it learns
 only the pattern. The level $L_{b,d}$ used for this target is the mean
 observed HS of the date over all valid pixels of its tiles, snow-free ones
-included, with negative values set to zero.
+included, with negative values set to zero. Since $S$ has a mean of one on
+every date, its spread is larger on dates with patchy snow: in the Izas
+training seasons the variance of $S$ ranges from about 0.4 at the peak of
+winter to 5.1 on the melt-season date with 54\,\% snow cover, so such
+dates weigh more in the squared-error loss.
 
 \paragraph{Joint network} The relative network trained on the union of
 the training sets of both basins, each with its own normalisation. Its
@@ -164,4 +169,7 @@ that is what the stations estimate; the results with the observed level
 therefore differ slightly from those of Section~\ref{subsec:metrics}.
 $R^2$ (per date, averaged), mean absolute error (MAE) and bias (mean of
 prediction minus observation) are computed as in
-Section~\ref{subsec:metrics}.
+Section~\ref{subsec:metrics}, on the pixels with HS above 0.01\,m. As the
+level includes the snow-free pixels and these metrics do not, the bias
+differs between models and the flat map at the observed level has an
+$R^2$ slightly below zero.

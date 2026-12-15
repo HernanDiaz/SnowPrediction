@@ -89,7 +89,7 @@ basin (destination network). The base network of Davos applied to Izas reaches $
 and 0.577). It is above the Davos RF (0.541) in all six seeds, by 0.029
 on average, and above the best single channel (0.556) in four of the six
 seeds. The base network of Izas applied to Davos reaches $0.497\pm0.010$, at the
-level of the Izas RF (0.503; two seeds marginally above it and one below)
+level of the Izas RF (0.503; seeds 0.503, 0.485 and 0.504)
 and below the best single channel (0.524) in all seeds. The same ordering
 appears on the validation data, where the \DtoI{} margin over the RF is
 larger (0.457 against 0.415) and the \ItoD{} network is again slightly
@@ -134,7 +134,9 @@ The secondary metrics split into two groups (Table~\ref{tab:secondary}).
 Those that compare the spatial distribution of HS favour the transferred
 network in both directions: \SPAEF{} (\DtoI{} 0.374 against 0.315 for the
 RF; \ItoD{} 0.363 against 0.313) and $\rt$ on coarser grids and on the
-common area of Izas, described below. Those that measure the error in
+common area of Izas, described below; the common area is covered almost
+entirely on six of the eight test dates, and to 93\,\% and 82\,\% on the
+other two. Those that measure the error in
 metres at each pixel, after both models are given the observed level of
 the date, favour the RF: $R^2$ (0.203 against 0.240; 0.223 against 0.318)
 and MAE (0.712 against 0.688\,m; 0.555 against 0.525\,m).
@@ -303,7 +305,8 @@ test dates: 2.29 against 1.96\,m in 2024, 0.93 against 0.75\,m in 2025 and
 1.42 against 1.19\,m in 2026. The IMIS stations are sited for
 avalanche warning, so the snow they record is not representative of the
 whole basin. With the station level all models therefore
-overestimate HS, with a bias between 0.17 (flat map) and 0.25\,m, and their
+overestimate HS, with a bias between 0.17 (flat map) and 0.25\,m (relative network
+trained in Davos, not in the table), and their
 errors grow. With the station level, the network trained in Davos reaches
 0.497\,m and $R^2=0.393$, against 0.422\,m and 0.544 with the observed
 level: even with a good pattern, the station level adds about 0.08\,m to

@@ -63,15 +63,18 @@ averaged.
 Table~\ref{tab:hyper} lists the training configuration. The network
 settings were chosen in earlier work with Optuna \citep{akiba2019}, a
 Bayesian hyperparameter search, on the temporal split of Izas with the 22
-channels then available. The search tried 30 configurations (6 stopped
-early for lack of progress) and kept the one with the lowest validation
-loss. It explored the number of feature maps of the first level (32, 48
+channels and the channel normalisation then available. The search tried
+30 configurations (6 stopped early for lack of progress) and kept the one
+with the highest $R^2$ on the 2025 season, the test season of that earlier
+work; this is one of the reasons why the 2025 surveys are left out of the
+temporal split here (Section~\ref{subsec:basins}). It explored the number of feature maps of the first level (32, 48
 or 64), the learning rate ($3\times10^{-5}$ to $5\times10^{-4}$), the
 weight decay ($5\times10^{-6}$ to $6\times10^{-4}$), the dropout (0 to
 0.2), the optimiser (Adam or AdamW), gradient clipping (none or 1.0) and
-the batch size, which is 8 for networks with 48 or more feature maps to
-fit in GPU memory. These settings are used unchanged in both basins and
-for all networks, so that no setting is tuned on the destination. Training
+the batch size (8 or 16). The selected configuration used 16 in the
+search; the networks here are trained with 8 to fit in GPU memory. The
+same settings are used in both basins and for all networks, so that no
+setting is tuned on the destination. Training
 runs for 50 epochs without early stopping and keeps the weights of the
 epoch with the lowest validation loss of the origin basin (best-val).
 Three seeds are trained per configuration, and six for the base network
@@ -99,9 +102,9 @@ prediction and measures only the pattern.
 \paragraph{Secondary metrics}
 \begin{itemize}
   \item \SPAEF{} per tile \citep{koch2018},
-  $\SPAEF = 1-\sqrt{(\rho-1)^2+(\alpha-1)^2+(\beta-1)^2}$, with $\rho$ the
-  Pearson correlation, $\alpha$ the ratio of the coefficients of variation
-  (predicted over observed) and $\beta$ the intersection of the histograms
+  $\SPAEF = 1-\sqrt{(\alpha-1)^2+(\beta-1)^2+(\gamma-1)^2}$, with $\alpha$ the
+  Pearson correlation, $\beta$ the ratio of the coefficients of variation
+  (predicted over observed) and $\gamma$ the intersection of the histograms
   (100 bins) of the z-scored maps; negative predictions are set to zero;
   averaged over tiles.
   \item $R^2$ and MAE (m) with the observed level. A
@@ -130,4 +133,6 @@ prediction and measures only the pattern.
 \end{itemize}
 All metrics are reported per seed and as mean and standard deviation over
 seeds ($n-1$). The difference between two networks is tested with a
-two-sided exact Mann--Whitney test, with the seed as the unit.
+two-sided exact Mann--Whitney test, with the seed as the unit. With three
+seeds against three the smallest attainable $p$ is 0.10, so no such
+comparison can reach the 5\,\% level; with three against six it is 0.024.
