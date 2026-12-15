@@ -187,6 +187,13 @@ def main():
     for f in FIGS:
         cp(WT / 'paper_entre_cuencas/figscripts' / f, DST / 'paper/figscripts' / f)
     cp(WT / 'paper_entre_cuencas/verificar_numeros.py', DST / 'paper/verify_numbers.py')
+    for f in (WT / 'paper_entre_cuencas/sections').glob('*.tex'):
+        cp(f, DST / 'paper/sections' / f.name)
+    # pesos best-val de las redes del articulo (solo Zenodo: .gitignore los excluye de git)
+    wr = re.compile(r'^ec_(izas|davos)_(B|rel|esp_B|n1074_B|sinsolape_B)_s\d+\.pth$|^ec_conj_s\d+\.pth$')
+    for f in sorted((WT / 'results/entre_cuencas/weights').iterdir()):
+        if wr.match(f.name):
+            cp(f, DST / 'results/entre_cuencas/weights' / f.name)
     for f in glob.glob(str(Path(__file__).parent / 'plantilla/**/*'), recursive=True):
         if os.path.isfile(f):
             cp(f, DST / os.path.relpath(f, Path(__file__).parent / 'plantilla'))

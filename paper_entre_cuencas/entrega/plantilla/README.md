@@ -23,7 +23,8 @@ and check every number of the text against those results.
 | `data_prep/davos/` | Davos 1 m data set: swissALTI3D mosaics, terrain channels, HS maps, Sentinel-2 snow and cloud channels, 256 × 256 tiles, IMIS station HS on the survey dates. |
 | `dataset_v4_ms_sx200/`, `dataset_davos_1m_v1/` | Split files (tile, date, partition); no snow depth values. |
 | `results/entre_cuencas/eval/<model>__<data>/` | `tesela.csv` (one row per tile: r, SPAEF, R², MAE, …) and `fecha.csv` (one row per date) for every model and data set in the article. |
-| `paper/` | `figscripts/` (one script per figure or table) and `verify_numbers.py`, which recomputes every number of the text from `results/`. |
+| `results/entre_cuencas/weights/` | Weights of the 30 networks of the article (epoch with the lowest validation loss); not in the git repository, only in the Zenodo record. |
+| `paper/` | `sections/` (LaTeX text of the submitted article), `figscripts/` (one script per figure or table) and `verify_numbers.py`, which recomputes every number of the text from `results/` and looks for it in `sections/`. |
 
 Folder and variable names are in Spanish (`tesela` = tile, `fecha` = date,
 `semilla` = seed, `franja` = strip, `nivel` = level, `cuenca` = basin).
@@ -50,7 +51,7 @@ repository. To reproduce outside it, set `SIN_CANDADO=1`.
 
 ## Checking the numbers of the article
 
-Run from the repository root (needs only `results/` and the split files):
+Run from the repository root (needs only `results/`, the split files and `paper/sections/`):
 
     python paper/verify_numbers.py
 
@@ -65,7 +66,7 @@ see `requirements.txt`. The experiments ran on one NVIDIA GeForce RTX 5060 Ti
 
 ## Licence
 
-TODO
+Code: MIT (see `LICENSE`). Input data keep the licences of their sources (see Data).
 
 ## Citation
 
