@@ -178,7 +178,6 @@ def main():
     for ds, fs in SPLITS.items():
         for f in fs:
             cp(WT / ds / f, DST / ds / f)
-    cp(MAIN / 'data/davos/proc_imis/hs_en_vuelos.csv', DST / 'data_prep/davos/proc_imis/hs_en_vuelos.csv')
     for d in eval_dirs():
         for f in d.glob('*.csv'):
             cp(f, DST / 'results/entre_cuencas/eval' / d.name / f.name)
