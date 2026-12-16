@@ -2,7 +2,7 @@
 
 Code, configurations and per-tile results of the article
 
-> de Quel Laya, M., Díaz Rodríguez, H., Revuelto, J., López-Moreno, J. I.
+> Martínez de Quel Laya, M., Díaz Rodríguez, H., Revuelto, J., López-Moreno, J. I.
 > *Deep learning snow depth mapping at 1 m: transferring learned patterns
 > between the Alps and the Pyrenees*
 > (submitted to Computers & Geosciences).
