@@ -17,6 +17,7 @@ and check every number of the text against those results.
 
 | Folder | What it holds |
 |---|---|
+| `supplementary_material.pdf` | Supplementary material of the article: results for each training seed and each test date, figures of the results on the validation data, channel importance for each seed. |
 | `main.py`, `data/`, `models/`, `training/`, `utils/` | Training and evaluation of the networks (`python main.py --config <yaml> --mode train`). The architecture used in the article is `resunetpp` (group normalisation, masked MSE loss); the package also holds the other architectures of the shared code base, not used here. `data/` also holds the Izas tile generation (`generate_dataset_v4_ms_sx200.py`, `regen_mapas_2024.py`, `gen_teselas_2026.py`, `patch_sat_channels.py`, `make_spatial_split_real.py`) and the wind-shelter index $S_x$ (`sx_maxus.py`, `patch_sx_maxus.py`). |
 | `configs/entre_cuencas/` | One YAML per trained network: base (`B`), relative (`rel`), spatial split (`esp_B`), Davos with 1 074 tiles (`n1074_B`), Izas without overlap (`sinsolape_B`); seeds 7, 42, 123 (Davos base also 1, 2, 3). |
 | `scripts/` | `run_paper.sh` (every training and evaluation of the article, in order); joint network, Random Forest, best single channel, cross-basin evaluation and permutation importance (`entre_cuencas_eval.py`), station-derived level, SPAEF components, elevation ranges, and the Davos splits (`davos_split_temporal.py`, `davos_split_espacial.py`, `davos_split_espacial_test.py`, `entre_cuencas_davos_n1074.py`; Izas without overlap: `entre_cuencas_izas_sinsolape.py`). |
@@ -24,7 +25,7 @@ and check every number of the text against those results.
 | `dataset_v4_ms_sx200/`, `dataset_davos_1m_v1/` | Split files (tile, date, partition); no snow depth values. |
 | `results/entre_cuencas/eval/<model>__<data>/` | `tesela.csv` (one row per tile: r, SPAEF, R², MAE, …) and `fecha.csv` (one row per date) for every model and data set in the article. |
 | `results/entre_cuencas/weights/` | Weights of the 30 networks of the article (epoch with the lowest validation loss); not in the git repository, only in the Zenodo record. |
-| `paper/` | `sections/` (LaTeX text of the submitted article), `figscripts/` (one script per figure or table) and `verify_numbers.py`, which recomputes every number of the text from `results/` and looks for it in `sections/`. |
+| `paper/` | `sections/` (LaTeX text of the submitted article), `figscripts/` (one script per figure or table), `supplementary/` (source of `supplementary_material.pdf`) and `verify_numbers.py`, which recomputes every number of the text from `results/` and looks for it in `sections/`. |
 
 Folder and variable names are in Spanish (`tesela` = tile, `fecha` = date,
 `semilla` = seed, `franja` = strip, `nivel` = level, `cuenca` = basin).
