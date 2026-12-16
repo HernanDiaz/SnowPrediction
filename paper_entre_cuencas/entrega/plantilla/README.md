@@ -74,4 +74,5 @@ Code: MIT (see `LICENSE`). Input data keep the licences of their sources (see Da
 
 ## Citation
 
-TODO (article DOI once published).
+If you use this code or these results, please cite the article above and this
+Zenodo record (see "Cite as" on the record page).
