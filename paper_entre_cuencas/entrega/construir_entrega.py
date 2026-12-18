@@ -39,7 +39,8 @@ SCRIPTS = ['entre_cuencas_eval.py', 'entre_cuencas_rf.py', 'entre_cuencas_mejor_
            'entre_cuencas_spaef_componentes.py', 'entre_cuencas_davos_n1074.py',
            'entre_cuencas_izas_sinsolape.py', 'entre_cuencas_altitudes.py',
            'entre_cuencas_control_carga.py', 'entre_cuencas_congelar.py',
-           'entre_cuencas_congelar_extra.py', 'davos_split_espacial.py']
+           'entre_cuencas_congelar_extra.py', 'davos_split_espacial.py',
+           'entre_cuencas_descriptores.py']
 FIGS = ['fig01_study_areas.py', 'fig02_channels.py', 'fig03_spatial_splits.py',
         'fig04_architecture_full.py', 'fig05_r_distribution.py', 'fig07_full_map_izas.py',
         'fig07_prediction_maps.py', 'fig08_importance.py', 'fig09_variability.py',
@@ -60,7 +61,7 @@ SPLITS = {  # dentro de la carpeta de cada conjunto, como esperan las configurac
 RES_FILES = ['CONGELADO.json', 'CONGELADO_semillas_extra.json', 'canal/canal_izas.json',
              'canal/canal_davos.json', 'nivel_estaciones_test.csv', 'nivel_estaciones_test_fecha.csv',
              'nivel_estaciones_val.csv', 'spaef_componentes_test.csv', 'altitudes.json',
-             'rf/rf_izas.json', 'rf/rf_davos.json']
+             'rf/rf_izas.json', 'rf/rf_davos.json', 'descriptores.json']
 
 
 def eval_dirs():
@@ -133,11 +134,12 @@ def run_paper():
             if re.match(r'ec_davos_B_s[123]$', mod):
                 args += ' --congelado CONGELADO_semillas_extra.json'
         L.append(f'$PY scripts/entre_cuencas_eval.py {args}')
-    L += ['', '# 4. Station-derived level, SPAEF components, elevation ranges',
+    L += ['', '# 4. Station-derived level, SPAEF components, elevation ranges, terrain descriptors',
           '$PY scripts/entre_cuencas_nivel_estaciones.py --split val',
           '$PY scripts/entre_cuencas_nivel_estaciones.py --split test',
           '$PY scripts/entre_cuencas_spaef_componentes.py --split test',
-          '$PY scripts/entre_cuencas_altitudes.py', '',
+          '$PY scripts/entre_cuencas_altitudes.py',
+          '$PY scripts/entre_cuencas_descriptores.py', '',
           '# 5. Check every number of the text', '$PY paper/verify_numbers.py', '']
     (DST / 'scripts/run_paper.sh').write_text('\n'.join(L), encoding='utf-8', newline='\n')
 
