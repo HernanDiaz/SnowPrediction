@@ -81,7 +81,20 @@ examined repeatedly while the network settings were selected
 (Table~\ref{tab:data}) and used only in the spatial split
 (Section~\ref{subsec:splits}).
 
+Table~\ref{tab:sites} compares the terrain of the two surveyed areas.
+Davos spans more than three times the elevation range of Izas and is
+steeper, with 43\,\% of its surveyed area above 30$^\circ$ against
+18\,\% in Izas. The standard deviation of the topographic position index
+(TPI, the elevation of a cell minus the mean of its surroundings;
+Section~\ref{subsec:channels}) measures how rugged the terrain is at the
+scale of its window; it is larger in Davos at both 31 and 155\,m. On the
+survey dates of the training and validation seasons, the snow covered
+89 to 100\,\% of the surveyed area in Davos and 38 to 100\,\% in Izas
+(Table~\ref{tab:data}).
+
+
 \input{sections/tab_surveys}
+\input{sections/tab_sites}
 
 \subsection{Input channels}
 \label{subsec:channels}
@@ -168,7 +181,7 @@ and weeks before the survey. Each Sentinel-2 image is first turned into a
 snow map that labels every pixel as snow, snow-free or not observed (cloud
 or no data).
 
-In Davos the snow maps are made with a simplified version of the
+In Davos, the snow maps are made with a simplified version of the
 Let-It-Snow algorithm \citep{gascoin2019}, applied to Level-2A reflectances
 at 20\,m. It uses the normalised difference snow index (NDSI) between the
 green and shortwave-infrared bands (Sentinel-2 bands 3 and 11). A pixel is
@@ -180,11 +193,11 @@ line, set 200\,m below the lowest 100\,m elevation band in which the first
 test finds more than 10\,\% snow. Pixels that the scene classification marks
 as snow are also snow.
 
-In Izas the snow maps, at 10\,m, come from the Sentinel-2 snow product of
+In Izas, the snow maps at 10\,m come from the Sentinel-2 snow product of
 \citet{dominguez2026}, which follows \citet{gascoin2019}: on Level-2A
 reflectances, an observed pixel is snow if the NDSI exceeds 0.4 and the red
-reflectance exceeds 0.2, as in the first test in Davos, and
-clouds are masked with the s2cloudless cloud probability. The Izas snow
+reflectance exceeds 0.2, following the same NDSI and reflectance limits
+as the first test in Davos, and clouds are masked with the s2cloudless cloud probability. The Izas snow
 maps start on 1 December of each season, so the windows of the December
 surveys hold few or no images.
 
@@ -245,7 +258,7 @@ trained on 1\,074 tiles (Section~\ref{subsec:sens}).
 
 For the within-basin references, each basin also has a spatial split
 in which the validation and test areas are never seen in training
-(Fig.~\ref{fig:splits}). In Davos the surveyed area is cut into
+(Fig.~\ref{fig:splits}). In Davos, the surveyed area is cut into
 north--south strips, from west to east training, validation, training,
 test and training, with one column of tiles (256\,m) discarded at each
 boundary; training uses the training strips in 2017--2021 and validation
@@ -256,7 +269,15 @@ Izas the 1\,m grid is cut into three bands along the east--west axis at the real
 of each tile: test to the west (446 tiles), validation in the centre (632)
 and training to the east (3\,070), with all surveys from 2021 to 2025 in
 each band; the 778 tiles that straddle a boundary are discarded, so no
-terrain is shared between bands.
+terrain is shared between bands. Contiguous strips and bands are used
+instead of randomly drawn pixels or tiles because terrain and snow depth
+are spatially autocorrelated: a random split would place validation and
+test pixels next to training pixels with almost the same terrain and
+snow, and would give optimistic scores for areas that are not new
+\citep{roberts2017,ploton2020}. The price is that the test area of each
+basin may differ from its training area more or less than in the other
+basin, so the within-basin scores of Davos and Izas are not strictly
+comparable with each other.
 
 \begin{figure}[t]
   \centering

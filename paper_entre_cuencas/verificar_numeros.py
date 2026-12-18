@@ -512,6 +512,30 @@ def main():
         chk_lit(f'RF pixeles entrenamiento {nom}', None if n is None else str(n),
                 '04_methods.tex', ctx='\\num{{}} ' + ('pixels in Izas' if cu == 'izas' else 'in Davos'))
 
+    # --- tabla de descriptores del terreno (tab_sites.tex) -------------------
+    # desde results/entre_cuencas/descriptores.json (scripts/entre_cuencas_descriptores.py,
+    # rasters originales; tarda unos 15 min, no se recalcula aqui)
+    pd_ = os.path.join(RES, 'descriptores.json')
+    D = json.load(open(pd_)) if os.path.exists(pd_) else None
+    for clave, fmt, nom in (('pendiente_media', '{:.1f}', 'pendiente media'),
+                            ('frac_pendiente_gt30', None, 'pendiente > 30'),
+                            ('tpi31_sd', '{:.2f}', 'TPI 31 s.d.'),
+                            ('tpi155_sd', '{:.2f}', 'TPI 155 s.d.')):
+        lits = None
+        if D is not None:
+            f = (lambda v: f'{100 * v:.0f}') if fmt is None else fmt.format
+            lits = f(D['davos'][clave]) + ' & ' + f(D['izas'][clave])
+        chk_lit(f'tabla cuencas {nom}', lits, 'tab_sites.tex')
+    if D is not None:
+        f = lambda v: f'{100 * v:.0f}'
+        chk_lit('texto cuencas pendiente > 30', f"{f(D['davos']['frac_pendiente_gt30'])}\\,\\% of its surveyed area above 30$^\\circ$ against {f(D['izas']['frac_pendiente_gt30'])}\\,\\% in Izas", '03_data.tex')
+        rd = 3227 - 1124
+        ri = 2312 - 1712
+        chk_bool(f'Davos mas de tres veces el rango de altitud de Izas ({rd} / {ri})',
+                 rd > 3 * ri and 'more than three times the elevation range' in (texto('03_data.tex') or ''))
+        chk_bool('TPI mayor en Davos a 31 y 155 m',
+                 D['davos']['tpi31_sd'] > D['izas']['tpi31_sd'] and D['davos']['tpi155_sd'] > D['izas']['tpi155_sd'])
+
     # --- conformidad: sin restos del protocolo ni marcas \dev --------------
     for sec in ('00_abstract.tex', '01_introduction.tex', '02_related_work.tex', '03_data.tex',
                 '04_methods.tex', '045_setup.tex', R, AN, C):

@@ -105,10 +105,16 @@ Izas 1.9 to 7.1\,km$^2$ on 15 dates, so
 the Izas network sees few distinct terrain configurations and many
 repetitions of them. The surveyed area of Izas also spans a much narrower range of elevation,
 about 600\,m against about 2100\,m in Davos, and lies within the range of
-Davos (Section~\ref{sec:data}). The Davos network has therefore been
+Davos (Table~\ref{tab:sites}). The Davos network has therefore been
 trained on elevations like those it meets in Izas, while the Izas network
 meets in Davos elevations, and the terrain that goes with them, that it has
-never seen. These explanations
+never seen. The two basins also differ in their snowpack. Izas is lower
+and further south, its snowpack is shallower, and parts of it are
+snow-free on many survey dates (Table~\ref{tab:data}), closer to the
+marginal snowpacks described by \citet{lopezmoreno2024}, in which
+accumulation and melt alternate during the winter. Such a snowpack
+changes more between dates and its distribution is harder to learn, which
+may add to the asymmetry. These explanations
 are consistent with the results but are not tested separately; with two
 basins, the direction of the asymmetry cannot be attributed to a single
 property of either one.
@@ -187,6 +193,19 @@ pixels); with $R^2$ between 0.203
 and 0.318, neither transferred model explains more than about a third of
 the variance in metres within a date. $R^2$ and MAE remain useful as the error in
 metres to expect at each pixel, and are reported for that reason.
+
+What these errors mean depends on the use of the map. For water
+resources, the volume of snow in a basin is set by the level, which the
+network does not provide (Section~\ref{subsec:res_stations}); the pattern
+adds where that volume is stored, for instance on which slopes the snow
+lasts longest. For avalanche forecasting and ecology, what matters is
+where snow accumulates and where it is scoured, such as wind-loaded lee
+slopes or ridges that melt out first, and this is what the correlation
+measures: the transferred network places the main accumulation and scour
+areas where the observed maps have them but misses single features
+(Fig.~\ref{fig:maps}). A transferred map is therefore a first estimate of
+the distribution in an unsurveyed basin, not a substitute for a survey
+where the depth at a given point matters.
 
 \subsection{Limitations}
 \label{subsec:limits}
